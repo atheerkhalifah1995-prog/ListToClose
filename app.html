@@ -141,6 +141,92 @@ td input[type=text],td input[type=number]{padding:6px 8px;min-height:38px;margin
 @media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.col{min-height:0}.slide{aspect-ratio:auto;min-height:300px}.s-cover{flex-direction:column}.s-cover svg{height:150px;flex:none}.sp,.stats{grid-template-columns:minmax(0,1fr)}.mk{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr);align-items:start}.tl li{grid-template-columns:4em 14px minmax(0,1fr);gap:10px}.rt{grid-column:3;flex-direction:row;align-items:center;justify-content:space-between}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+textarea{display:block;width:100%;margin-top:4px;font:16px/1.45 Inter,system-ui;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.sw button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-checked=true]{box-shadow:0 0 0 3px var(--ink)}
+.upl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;cursor:pointer;font-size:14px;font-weight:600;min-height:48px;position:relative}
+.upl:hover{border-color:var(--red)}
+.upl input{position:absolute;opacity:0;width:1px;height:1px}
+.upl em{font-style:normal;color:var(--red);white-space:nowrap}
+.sl{flex:0 0 100%;scroll-snap-align:start;width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;background:#fff;color:#17171a;font-family:Inter,system-ui,sans-serif;font-size:calc(var(--u)*1.55);line-height:1.45;border-radius:14px;border:1px solid var(--line)}
+.sl *{box-sizing:border-box}
+#xstage{position:fixed;left:-20000px;top:0;width:1600px;--u:16px}
+#xstage .sl,#printStage .sl{width:1600px;height:900px;aspect-ratio:auto;border:0;border-radius:0;--u:16px}
+#printStage{display:none}
+.sl .pad{position:absolute;inset:0;padding:calc(var(--u)*5) calc(var(--u)*5.5) calc(var(--u)*7)}
+.sl h3{font:800 calc(var(--u)*4)/1.04 Archivo,system-ui;letter-spacing:-.02em;margin:0 0 calc(var(--u)*2.6);color:#17171a}
+.sl .lb{font-size:calc(var(--u)*1.25);font-weight:600;color:var(--ac);margin:0 0 calc(var(--u)*.8)}
+.sl p{margin:0}
+.sl .mu{color:#6b665e}
+.sl .sf{position:absolute;left:calc(var(--u)*5.5);right:calc(var(--u)*5.5);bottom:calc(var(--u)*2.4);display:flex;justify-content:space-between;gap:calc(var(--u)*2);font-size:calc(var(--u)*1.05);color:#8a857c;border-top:1px solid #ece6dc;padding-top:calc(var(--u)*1)}
+.sl.dk .sf{color:rgba(255,255,255,.65);border-color:rgba(255,255,255,.2)}
+.sl:has(.two) .sf{left:calc(42% + var(--u)*4.5)}
+.cv{background:#141416;color:#fff}
+.cv .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.cv .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,12,14,.9) 0%,rgba(12,12,14,.6) 42%,rgba(12,12,14,.08) 78%)}
+.cv .ill{position:absolute;right:0;bottom:0;width:58%;height:88%}
+.cv .ct{position:absolute;left:calc(var(--u)*5.5);top:calc(var(--u)*4.6);bottom:calc(var(--u)*4.6);width:56%;display:flex;flex-direction:column}
+.cv .ttl{font:800 calc(var(--u)*6.4)/.97 Archivo,system-ui;letter-spacing:-.03em;margin:auto 0 calc(var(--u)*1.4)}
+.cv .rl{width:calc(var(--u)*6);height:calc(var(--u)*.45);background:var(--ac);margin:0 0 calc(var(--u)*1.8)}
+.cv .ag{margin-top:auto;display:flex;align-items:center;gap:calc(var(--u)*1.4)}
+.hs{width:calc(var(--u)*5.2);height:calc(var(--u)*5.2);border-radius:50%;background:var(--ac) center/cover;flex:none;display:grid;place-items:center;color:#fff;font:800 calc(var(--u)*1.8) Archivo,system-ui}
+.lg{max-height:calc(var(--u)*4);max-width:calc(var(--u)*14);object-fit:contain}
+.two{position:absolute;inset:0;display:grid;grid-template-columns:42% 1fr}
+.two .lf{background:var(--ac) center/cover;position:relative}
+.two .rt2{padding:calc(var(--u)*5) calc(var(--u)*5.5) calc(var(--u)*7) calc(var(--u)*4.5);display:flex;flex-direction:column}
+.bigini{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.9);font:800 calc(var(--u)*12) Archivo,system-ui}
+.stt{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2);margin-top:auto}
+.stt b{display:block;font:800 calc(var(--u)*4.4)/1 Archivo,system-ui;color:var(--ac);letter-spacing:-.03em}
+.stt span{font-size:calc(var(--u)*1.2);color:#6b665e}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.2)}
+.facts div{background:#f5f2ed;border-radius:calc(var(--u)*.9);padding:calc(var(--u)*1.3) calc(var(--u)*1.5)}
+.facts b{display:block;font:800 calc(var(--u)*2.6)/1.05 Archivo,system-ui}
+.facts span{font-size:calc(var(--u)*1.15);color:#6b665e}
+.hl{list-style:none;padding:0;margin:calc(var(--u)*2.2) 0 0;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.9) calc(var(--u)*2)}
+.hl li{padding-left:calc(var(--u)*2);position:relative;font-size:calc(var(--u)*1.4)}
+.hl li:before{content:"";position:absolute;left:0;top:calc(var(--u)*.55);width:calc(var(--u)*.8);height:calc(var(--u)*.8);border-radius:50%;background:var(--ac)}
+.tb{width:100%;border-collapse:collapse;font-size:calc(var(--u)*1.4);margin:0}
+.tb th{text-align:left;font-size:calc(var(--u)*1.1);font-weight:600;color:#6b665e;padding:0 0 calc(var(--u)*1);border-bottom:2px solid #17171a}
+.tb td{padding:calc(var(--u)*1.05) 0;border-bottom:1px solid #ece6dc}
+.tb .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tb tr.av td{font-weight:700;border-bottom:0;color:var(--ac)}
+.prc{display:grid;grid-template-columns:1fr 1.15fr;gap:calc(var(--u)*5);align-items:center;height:calc(100% - calc(var(--u)*7))}
+.prc .p{font:800 calc(var(--u)*7.2)/1 Archivo,system-ui;letter-spacing:-.035em;color:var(--ac);margin:calc(var(--u)*.6) 0 calc(var(--u)*1.2)}
+.rg{position:relative;height:calc(var(--u)*1.2);border-radius:999px;background:linear-gradient(90deg,#f1ece4,var(--ac),#f1ece4);margin:calc(var(--u)*5) 0 calc(var(--u)*5)}
+.rg i{position:absolute;top:50%;width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);border-radius:50%;background:#fff;border:calc(var(--u)*.45) solid #17171a;transform:translate(-50%,-50%)}
+.rg span{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:calc(var(--u)*1.2);text-align:center}
+.rg .tp{bottom:calc(var(--u)*2.4)}.rg .bt{top:calc(var(--u)*2.4)}
+.bars .r2{display:grid;grid-template-columns:38% 1fr calc(var(--u)*8);gap:calc(var(--u)*1.2);align-items:center;font-size:calc(var(--u)*1.25);padding:calc(var(--u)*.55) 0}
+.bars .tk{height:calc(var(--u)*1);background:#f1ece4;border-radius:999px;overflow:hidden}
+.bars .tk i{display:block;height:100%;background:#17171a;border-radius:999px}
+.bars .me .tk i{background:var(--ac)}
+.bars em{font-style:normal;font-weight:700;text-align:right;white-space:nowrap}
+.mk2{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.6)}
+.mk2 div{border:1px solid #ece6dc;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.8)}
+.mk2 svg{width:calc(var(--u)*3.2);height:calc(var(--u)*3.2);color:var(--ac);display:block;margin-bottom:calc(var(--u)*1)}
+.mk2 b{display:block;font:800 calc(var(--u)*1.65)/1.2 Archivo,system-ui;margin-bottom:calc(var(--u)*.4)}
+.mk2 span{font-size:calc(var(--u)*1.2);color:#6b665e}
+.tln{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*7)}
+.tln:before{content:"";position:absolute;left:0;right:0;top:calc(var(--u)*1.1);height:calc(var(--u)*.35);background:#ece6dc}
+.tln div{position:relative;padding-top:calc(var(--u)*3.6)}
+.tln div:before{content:"";position:absolute;left:0;top:0;width:calc(var(--u)*2.5);height:calc(var(--u)*2.5);border-radius:50%;background:#fff;border:calc(var(--u)*.45) solid var(--ac)}
+.tln div.k:before{background:var(--ac)}
+.tln b{display:block;font:800 calc(var(--u)*1.6)/1.15 Archivo,system-ui}
+.tln small{display:block;font-size:calc(var(--u)*1.1);color:var(--ac);font-weight:700;margin-bottom:calc(var(--u)*.4)}
+.tln span{font-size:calc(var(--u)*1.2);color:#6b665e}
+.net{display:grid;grid-template-columns:1.2fr 1fr;gap:calc(var(--u)*5);align-items:start}
+.net .tot{background:#17171a;color:#fff;border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*3)}
+.net .tot b{display:block;font:800 calc(var(--u)*5.6)/1 Archivo,system-ui;letter-spacing:-.03em;color:#fff;margin:calc(var(--u)*1) 0}
+.nx{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*1)}
+.nx div{border-top:calc(var(--u)*.45) solid var(--ac);padding-top:calc(var(--u)*1.4)}
+.nx b{display:block;font:800 calc(var(--u)*1.7)/1.2 Archivo,system-ui;margin:calc(var(--u)*.3) 0}
+.nx span{font-size:calc(var(--u)*1.2);color:#6b665e}
+.ctc{display:flex;align-items:center;gap:calc(var(--u)*1.8);margin-top:auto;background:#f5f2ed;border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.8) calc(var(--u)*2.2)}
+.ctc .hs{width:calc(var(--u)*6.4);height:calc(var(--u)*6.4)}
+.ctc b{font:800 calc(var(--u)*2)/1.2 Archivo,system-ui;display:block}
+@media print{body>*:not(#printStage){display:none!important}#printStage{display:block!important}#printStage .sl{width:16in;height:9in;--u:.16in;break-after:page;page-break-after:always}@page{size:16in 9in;margin:0}html,body{background:#fff}}
+
 .who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
 .who b{color:var(--ink)}
 .avatar{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700}
@@ -271,12 +357,30 @@ select{font:16px Inter,system-ui;min-height:44px;padding:0 10px;border-radius:10
 
 <!-- PITCH -->
 <section id="v-pitch" hidden>
-  <h1>Win the listing</h1>
-  <p class="sub">Type the home's details and your comps, or start from one of your deals. The seller presentation builds itself.</p>
-  <div class="pitch">
+  <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:6px">
+    <div><h1>Win the listing</h1><p class="sub" style="margin:0">Fill in the home, your comps and your brand. The presentation builds itself and downloads as a ready PDF.</p></div>
+  </div>
+  <div class="pitch" style="margin-top:18px">
     <form class="panel" id="pform" onsubmit="return false">
       <label class="f" for="pf-deal" style="margin-top:0">Start from a deal<select id="pf-deal" style="display:block;width:100%;margin-top:4px"></select></label>
-      <h2 style="margin-top:18px">The home</h2>
+
+      <h2 style="margin-top:20px">Your brand</h2>
+      <p class="note" style="margin:0 0 6px">Brand color</p>
+      <div class="sw" id="swatches" role="radiogroup" aria-label="Brand color"></div>
+      <div class="g2">
+        <label class="upl" for="f-headshot"><input type="file" id="f-headshot" accept="image/*" data-img="headshot"><span>Your photo</span><em id="st-headshot">Add</em></label>
+        <label class="upl" for="f-logo"><input type="file" id="f-logo" accept="image/*" data-img="logo"><span>Brokerage logo</span><em id="st-logo">Add</em></label>
+      </div>
+      <label class="f" for="f-phone">Phone<input type="text" id="f-phone" data-k="phone"></label>
+      <label class="f" for="f-bio">Short bio<textarea id="f-bio" data-k="bio" rows="3"></textarea></label>
+      <div class="g3">
+        <label class="f" for="f-sold">Sold, 12 mo<input type="number" id="f-sold" data-k="sold"></label>
+        <label class="f" for="f-dom">Avg days<input type="number" id="f-dom" data-k="dom"></label>
+        <label class="f" for="f-ratio">Sale/list %<input type="number" id="f-ratio" data-k="ratio" step="0.1"></label>
+      </div>
+
+      <h2 style="margin-top:22px">The home</h2>
+      <label class="upl" for="f-photo"><input type="file" id="f-photo" accept="image/*" data-img="photo"><span>Home photo, shown on the cover</span><em id="st-photo">Add</em></label>
       <label class="f" for="f-addr">Street address<input type="text" id="f-addr" data-k="addr"></label>
       <label class="f" for="f-city">City, state, ZIP<input type="text" id="f-city" data-k="city"></label>
       <label class="f" for="f-client">Prepared for<input type="text" id="f-client" data-k="client"></label>
@@ -286,21 +390,30 @@ select{font:16px Inter,system-ui;min-height:44px;padding:0 10px;border-radius:10
         <label class="f" for="f-sqft">Sq ft<input type="number" id="f-sqft" data-k="sqft" min="0"></label>
         <label class="f" for="f-year">Year built<input type="number" id="f-year" data-k="year"></label>
       </div>
+      <label class="f" for="f-lot">Lot size<input type="text" id="f-lot" data-k="lot"></label>
+      <label class="f" for="f-hl">Highlights, one per line<textarea id="f-hl" data-k="hl" rows="4"></textarea></label>
+
       <h2 style="margin-top:22px">Closed comps</h2>
-      <table><thead><tr><th style="text-align:left">Address</th><th style="text-align:left">Sq ft</th><th style="text-align:left">Sold $</th><th></th></tr></thead><tbody id="comps"></tbody></table>
+      <div class="scroll"><table><thead><tr><th style="text-align:left">Address</th><th style="text-align:left">Sq ft</th><th style="text-align:left">Sold $</th><th style="text-align:left">Days</th><th></th></tr></thead><tbody id="comps"></tbody></table></div>
       <button type="button" id="addc" style="margin-top:8px">Add comp</button>
-      <h2 style="margin-top:22px">You</h2>
+
+      <h2 style="margin-top:22px">Seller net sheet</h2>
       <div class="g3">
-        <label class="f" for="f-sold">Sold, 12 mo<input type="number" id="f-sold" data-k="sold"></label>
-        <label class="f" for="f-dom">Avg days<input type="number" id="f-dom" data-k="dom"></label>
-        <label class="f" for="f-ratio">Sale/list %<input type="number" id="f-ratio" data-k="ratio" step="0.1"></label>
+        <label class="f" for="f-comm">Commission %<input type="number" id="f-comm" data-k="comm" step="0.1" min="0"></label>
+        <label class="f" for="f-cc">Closing %<input type="number" id="f-cc" data-k="cc" step="0.1" min="0"></label>
+        <label class="f" for="f-payoff">Loan payoff $<input type="number" id="f-payoff" data-k="payoff" min="0"></label>
       </div>
-      <p class="note">Enter your own figures; the samples are placeholders.</p>
+      <p class="note">Sample figures are placeholders; enter your own.</p>
     </form>
     <div class="prev">
       <div class="deckwrap"><div class="deck" id="deck" tabindex="0" aria-label="Presentation slides"></div></div>
-      <div class="deckbar"><div class="dots" id="dots"></div><div class="row"><button type="button" class="pri" id="won">Mark as won</button></div></div>
-      <p class="note">Seller share links and read tracking arrive with the full launch.</p>
+      <div class="deckbar"><div class="dots" id="dots"></div></div>
+      <div class="row" style="margin-top:12px">
+        <button type="button" class="pri" id="pdfBtn">Download PDF</button>
+        <button type="button" id="printBtn">Print</button>
+        <button type="button" id="won">Mark as won</button>
+      </div>
+      <p class="note" id="pdfNote">9 slides, 16:9. The PDF is made in your browser.</p>
     </div>
   </div>
 </section>
@@ -330,10 +443,14 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 /* ---------- storage ---------- */
 const KEY='listtoclose:v2';
 let S=null;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(_){return false}};
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){return null}};
-const defaultPitch=()=>({addr:'2418 Cedar Elm Ln',city:'Austin, TX 78745',client:'the Nguyen family',beds:3,baths:2,sqft:1860,year:1998,sold:24,dom:14,ratio:99.1,
-  comps:[{addr:'2390 Cedar Elm Ln',sqft:1790,price:498000},{addr:'6104 Hollow Oak Dr',sqft:1950,price:529500},{addr:'2507 Pecan Grove Rd',sqft:1720,price:471000},{addr:'2211 Juniper Trl',sqft:1905,price:515000}]});
+const defaultPitch=()=>({addr:'2418 Cedar Elm Ln',city:'Austin, TX 78745',client:'the Nguyen family',beds:3,baths:2,sqft:1860,year:1998,lot:'0.18 acre',sold:24,dom:14,ratio:99.1,
+  accent:'#cf3519',phone:'(512) 555-0148',photo:null,headshot:null,logo:null,
+  bio:'I help South Austin families sell with a clear price, sharp marketing and calm, organized closings. Every deadline after signing is tracked for you.',
+  hl:'Updated kitchen with quartz counters\nPrimary suite on the main floor\nLarge shaded backyard\nWalk to Cedar Elm Park\nTop-rated elementary nearby',
+  comm:5.5,cc:1.5,payoff:210000,
+  comps:[{addr:'2390 Cedar Elm Ln',sqft:1790,price:498000,dom:12},{addr:'6104 Hollow Oak Dr',sqft:1950,price:529500,dom:9},{addr:'2507 Pecan Grove Rd',sqft:1720,price:471000,dom:21},{addr:'2211 Juniper Trl',sqft:1905,price:515000,dom:14}]});
 const sampleDeal=()=>({id:'sample',sample:true,addr:'5117 Rosedale Ave',city:'Austin, TX 78756',price:684000,buyer:'Priya & Sam Okafor',seller:'Linda Brandt',eff:iso(addD(today,-5)),opt:7,fee:500,em:6840,fin:21,survey:5,close:iso(addD(today,34)),done:{},file:null,created:Date.now(),extract:null});
 const log=t=>{S.activity.unshift({t,at:Date.now()});S.activity=S.activity.slice(0,12)};
 
@@ -414,7 +531,7 @@ function renderDeal(){
   $('#delDeal').textContent='Delete deal';$('#delDeal').dataset.arm='';
 }
 
-/* ---------- pitch ---------- */
+/* ---------- pitch: professional listing presentation ---------- */
 const house=`<svg viewBox="0 0 300 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
 <circle cx="250" cy="70" r="26" fill="#ffd9cf" opacity=".5"/>
 <rect x="0" y="206" width="300" height="34" fill="#a92a12"/>
@@ -426,34 +543,123 @@ const house=`<svg viewBox="0 0 300 240" preserveAspectRatio="xMidYMax meet" aria
 <rect x="131" y="142" width="2" height="24" fill="#f1ece4"/><rect x="215" y="142" width="2" height="24" fill="#f1ece4"/>
 <rect x="262" y="150" width="5" height="58" fill="#fff"/><rect x="262" y="154" width="30" height="4" fill="#fff"/><rect x="266" y="162" width="28" height="18" rx="2" fill="#fff"/>
 <text x="280" y="175" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="9" fill="#cf3519">SOLD</text></svg>`;
+const ACCENTS=[['#cf3519','Signal red'],['#1d3557','Harbor navy'],['#1f5f4a','Live oak green'],['#17171a','Charcoal']];
 function calc(){const P=S.pitch,c=P.comps.filter(x=>x.sqft>0&&x.price>0);const pp=c.length?c.reduce((s,x)=>s+x.price/x.sqft,0)/c.length:0;const sug=Math.round(pp*P.sqft/1000)*1000;
-  return{c,pp,sug,lo:Math.round(sug*.97/5000)*5000,hi:Math.round(sug*1.03/5000)*5000,mx:Math.max(1,...c.map(x=>x.price/x.sqft))}}
-const SL=['Cover','Price','Marketing','Timeline','Why me'];
-function renderDeck(){
-  const p=S.pitch,u=S.user,k=calc(),deck=$('#deck'),sl=deck.scrollLeft;
-  deck.innerHTML=`
-  <div class="slide s-cover"><div class="t"><span class="sm">Listing presentation for ${esc(p.client)}</span><h3>${esc(p.addr)}</h3><p>${esc(p.city)}</p><p class="sm">${esc(p.beds)} bd · ${esc(p.baths)} ba · ${Number(p.sqft||0).toLocaleString('en-US')} sq ft · built ${esc(p.year)}</p><p class="ag">${esc(u.name)}<br><span class="sm">${esc(u.brok)}</span></p></div>${house}</div>
-  <div class="slide"><div class="sp"><div><span class="sm">Suggested list price</span><b class="big">${money(k.sug)}</b><p>Range ${money(k.lo)} to ${money(k.hi)}</p><p class="sm" style="margin-top:1.5cqw">${k.c.length} closed comps nearby, averaging ${money(k.pp)} per sq ft, applied to ${Number(p.sqft||0).toLocaleString('en-US')} sq ft.</p></div>
-  <div>${k.c.map(x=>`<div class="r"><span>${esc(x.addr)}</span><span class="tr"><i style="width:${(x.price/x.sqft/k.mx*100).toFixed(1)}%"></i></span><em>${money(x.price/x.sqft)}/ft</em></div>`).join('')||'<p class="sm">Add comps to price this home.</p>'}</div></div></div>
-  <div class="slide"><h3>How we'll sell ${esc(p.addr)}</h3><div class="mk">
-  <div><b>Pro photos & 3D tour</b><span>Shot in week one, twilight exterior</span></div><div><b>Coming soon on social</b><span>Seven-day buzz before MLS</span></div><div><b>MLS & syndication</b><span>Zillow, Realtor.com, Redfin</span></div>
-  <div><b>Open house weekend</b><span>First Saturday and Sunday live</span></div><div><b>Targeted buyer ads</b><span>Buyers searching near ${esc(String(p.city).split(' ').pop())}</span></div><div><b>Weekly seller report</b><span>Showings, feedback, online views</span></div></div></div>
-  <div class="slide"><h3>From signing to sold</h3><div class="steps">
-  <div><b>Week 1</b><span>Prep, staging, photos</span></div><div><b>Week 2</b><span>Coming soon, then live</span></div><div><b>Weeks 2–3</b><span>Showings and offers</span></div><div><b>Day 0</b><span>Under contract, deadlines tracked for you</span></div><div><b>30–45 days</b><span>Closing day</span></div></div></div>
-  <div class="slide"><h3>Why ${esc(String(u.name).split(' ')[0])}</h3><div class="stats">
-  <div><b>${esc(p.sold)}</b><span class="sm">homes sold in 12 months</span></div><div><b>${esc(p.dom)}</b><span class="sm">average days on market</span></div><div><b>${esc(p.ratio)}%</b><span class="sm">of list price, on average</span></div></div><p class="sm">${esc(u.name)} · ${esc(u.brok)}</p></div>`;
-  deck.scrollLeft=sl;
+  const dom=c.filter(x=>x.dom>0);return{c,pp,sug,lo:Math.round(sug*.97/5000)*5000,hi:Math.round(sug*1.03/5000)*5000,mx:Math.max(1,...c.map(x=>x.price/x.sqft)),avgDom:dom.length?Math.round(dom.reduce((s,x)=>s+x.dom,0)/dom.length):null}}
+const SL=['Cover','About','Home','Market','Price','Marketing','Timeline','Net sheet','Next'];
+const ICON={cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',meg:'<path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',web:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>',door:'<path d="M6 20V4h12v16M3 20h18"/><circle cx="14.5" cy="12" r="1"/>',tgt:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',rep:'<path d="M5 20V10M10 20V5M15 20v-7M20 20V8"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+const initials=n=>String(n||'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const bg=u=>u?` style="background-image:url('${esc(u)}')"`:'';
+function slidesHTML(){
+  const p=S.pitch,u=S.user,k=calc(),N=SL.length,date=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const foot=(i,dk)=>`<div class="sf"><span>${esc(p.addr)}</span><span>${esc(u.name)}${u.brok?' · '+esc(u.brok):''}</span><span>${i} / ${N}</span></div>`;
+  const hs=(cls='hs')=>`<span class="${cls}"${bg(p.headshot)}>${p.headshot?'':esc(initials(u.name))}</span>`;
+  const logo=p.logo?`<img class="lg" src="${esc(p.logo)}" alt="">`:'';
+  const hl=String(p.hl||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6);
+  const net=k.sug,comm=net*(+p.comm||0)/100,cc=net*(+p.cc||0)/100,po=+p.payoff||0,proceeds=net-comm-cc-po;
+  const fact=(v,l)=>`<div><b>${esc(v)}</b><span>${l}</span></div>`;
+  return `
+<div class="sl cv dk"><div class="ph"${p.photo?bg(p.photo):' style="background:linear-gradient(135deg,var(--ac),#141416 70%)"'}></div>${p.photo?'':`<div class="ill">${house}</div>`}<div class="sh"></div>
+ <div class="ct"><p style="font-size:calc(var(--u)*1.3);opacity:.8">Listing presentation · ${esc(date)}</p>${logo?`<div style="margin-top:calc(var(--u)*1.6)">${logo}</div>`:''}
+ <p class="ttl">${esc(p.addr)}</p><div class="rl"></div><p style="font-size:calc(var(--u)*1.8)">${esc(p.city)}</p><p style="font-size:calc(var(--u)*1.35);opacity:.8;margin-top:calc(var(--u)*.6)">Prepared for ${esc(p.client)}</p>
+ <div class="ag">${hs()}<div><b style="font:800 calc(var(--u)*1.8)/1.2 Archivo,system-ui;display:block">${esc(u.name)}</b><span style="font-size:calc(var(--u)*1.3);opacity:.8">${esc(u.brok)}${p.phone?' · '+esc(p.phone):''}</span></div></div></div></div>
+
+<div class="sl"><div class="two"><div class="lf"${bg(p.headshot)}>${p.headshot?'':`<span class="bigini">${esc(initials(u.name))}</span>`}</div><div class="rt2">
+ <p class="lb">Your agent</p><h3>Meet ${esc(u.name)}</h3><p style="font-size:calc(var(--u)*1.6);max-width:36em;color:#3d3a35">${esc(p.bio)}</p>
+ <div class="stt"><div><b>${esc(p.sold)}</b><span>homes sold, last 12 months</span></div><div><b>${esc(p.dom)}</b><span>average days on market</span></div><div><b>${esc(p.ratio)}%</b><span>of list price, on average</span></div></div></div></div>${foot(2)}</div>
+
+<div class="sl">${p.photo?`<div class="two"><div class="lf"${bg(p.photo)}></div><div class="rt2">`:'<div class="pad">'}
+ <p class="lb">The home</p><h3>${esc(p.addr)}</h3>
+ <div class="facts">${fact(p.beds,'bedrooms')}${fact(p.baths,'bathrooms')}${fact(Number(p.sqft||0).toLocaleString('en-US'),'square feet')}${fact(p.year,'year built')}${fact(p.lot||'—','lot size')}${fact(k.pp?money(k.pp):'—','area $ / sq ft')}</div>
+ ${hl.length?`<ul class="hl">${hl.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}${p.photo?'</div></div>':'</div>'}${foot(3)}</div>
+
+<div class="sl"><div class="pad"><p class="lb">Market snapshot</p><h3>What homes like yours sold for</h3>
+ <table class="tb"><thead><tr><th>Recently sold</th><th class="n">Sq ft</th><th class="n">Sold price</th><th class="n">$ / sq ft</th><th class="n">Days on market</th></tr></thead><tbody>
+ ${k.c.map(x=>`<tr><td>${esc(x.addr)}</td><td class="n">${Number(x.sqft).toLocaleString('en-US')}</td><td class="n">${money(x.price)}</td><td class="n">${money(x.price/x.sqft)}</td><td class="n">${x.dom>0?esc(x.dom):'—'}</td></tr>`).join('')}
+ <tr class="av"><td>Average of ${k.c.length} sales</td><td class="n"></td><td class="n">${k.c.length?money(k.c.reduce((s,x)=>s+x.price,0)/k.c.length):'—'}</td><td class="n">${money(k.pp)}</td><td class="n">${k.avgDom??'—'}</td></tr></tbody></table></div>${foot(4)}</div>
+
+<div class="sl"><div class="pad"><p class="lb">Pricing strategy</p><h3>Where we list ${esc(p.addr)}</h3>
+ <div class="prc"><div><p class="mu">Suggested list price</p><p class="p">${money(k.sug)}</p><p style="font-size:calc(var(--u)*1.45)">${money(k.pp)} per sq ft, the average of ${k.c.length} nearby sales, applied to ${Number(p.sqft||0).toLocaleString('en-US')} sq ft. The range allows for condition and timing.</p></div>
+ <div><div class="rg"><i style="left:8%"></i><i style="left:50%;border-color:var(--ac)"></i><i style="left:92%"></i>
+  <span class="tp" style="left:8%"><b>${money(k.lo)}</b><br>low</span><span class="tp" style="left:50%"><b style="color:var(--ac)">${money(k.sug)}</b><br>list</span><span class="tp" style="left:92%"><b>${money(k.hi)}</b><br>high</span></div>
+  <div class="bars">${k.c.map(x=>`<div class="r2"><span>${esc(x.addr)}</span><span class="tk"><i style="width:${(x.price/x.sqft/k.mx*100).toFixed(1)}%"></i></span><em>${money(x.price/x.sqft)}</em></div>`).join('')}
+  <div class="r2 me"><span><b>${esc(p.addr)}</b></span><span class="tk"><i style="width:${(k.pp/k.mx*100).toFixed(1)}%"></i></span><em style="color:var(--ac)">${money(k.pp)}</em></div></div></div></div></div>${foot(5)}</div>
+
+<div class="sl"><div class="pad"><p class="lb">Marketing plan</p><h3>How we'll bring buyers to ${esc(p.addr)}</h3><div class="mk2">
+ <div>${ic('cam')}<b>Professional photos & 3D tour</b><span>Shot in week one, with twilight exteriors and a floor plan.</span></div>
+ <div>${ic('meg')}<b>Coming soon campaign</b><span>A week of social and email buzz before the MLS goes live.</span></div>
+ <div>${ic('web')}<b>MLS & syndication</b><span>Live on Zillow, Realtor.com, Redfin and every brokerage site.</span></div>
+ <div>${ic('door')}<b>Open house weekend</b><span>Saturday and Sunday of the first week, with follow-up on every visitor.</span></div>
+ <div>${ic('tgt')}<b>Targeted buyer ads</b><span>Paid social aimed at buyers searching ${esc(String(p.city).split(',')[0])}.</span></div>
+ <div>${ic('rep')}<b>Weekly seller report</b><span>Showings, feedback and online views, every Monday.</span></div></div></div>${foot(6)}</div>
+
+<div class="sl"><div class="pad"><p class="lb">Timeline</p><h3>From signing to sold</h3><div class="tln">
+ <div><small>Week 1</small><b>Prepare</b><span>Staging advice, repairs, photography</span></div>
+ <div><small>Week 2</small><b>Coming soon</b><span>Social preview and agent network</span></div>
+ <div class="k"><small>Week 2</small><b>Go live</b><span>MLS, open house, buyer ads</span></div>
+ <div><small>Weeks 2–4</small><b>Offers</b><span>Showings, negotiation, best terms</span></div>
+ <div class="k"><small>Day 0</small><b>Under contract</b><span>Every deadline tracked for you</span></div>
+ <div><small>30–45 days</small><b>Closing</b><span>Keys handed over, funds wired</span></div></div></div>${foot(7)}</div>
+
+<div class="sl"><div class="pad"><p class="lb">Seller net sheet</p><h3>What you could walk away with</h3><div class="net">
+ <table class="tb"><tbody><tr><td>Sale price (suggested list)</td><td class="n">${money(net)}</td></tr><tr><td>Commission (${esc(p.comm)}%)</td><td class="n">− ${money(comm)}</td></tr>
+ <tr><td>Title and closing costs (est. ${esc(p.cc)}%)</td><td class="n">− ${money(cc)}</td></tr><tr><td>Mortgage payoff</td><td class="n">− ${money(po)}</td></tr></tbody></table>
+ <div class="tot"><p style="opacity:.75">Estimated net proceeds</p><b>${money(proceeds)}</b><p style="font-size:calc(var(--u)*1.15);opacity:.7">An estimate for discussion. Final figures come from the title company's settlement statement.</p></div></div></div>${foot(8)}</div>
+
+<div class="sl"><div class="pad" style="display:flex;flex-direction:column"><p class="lb">Next steps</p><h3>Let's get ${esc(p.addr)} sold</h3><div class="nx">
+ <div><span>Today</span><b>Sign the listing agreement</b><span>We agree on price, terms and launch date.</span></div>
+ <div><span>This week</span><b>Prepare and photograph</b><span>I coordinate staging, repairs and the photo shoot.</span></div>
+ <div><span>Next week</span><b>Go live</b><span>Coming soon, then MLS, open house and ads.</span></div></div>
+ <div class="ctc">${hs()}<div style="flex:1"><b>${esc(u.name)}</b><span class="mu">${esc(u.brok)}</span><p style="margin-top:calc(var(--u)*.4)">${p.phone?esc(p.phone)+' · ':''}${esc(u.email)}</p></div>${logo}</div></div>${foot(9)}</div>`;
 }
+function renderDeck(){const deck=$('#deck'),sl=deck.scrollLeft;deck.style.setProperty('--ac',S.pitch.accent);deck.innerHTML=slidesHTML();deck.scrollLeft=sl;sizeDeck()}
+const sizeDeck=()=>{const d=$('#deck');if(d.clientWidth)d.style.setProperty('--u',(d.clientWidth/100)+'px')};
+const deckRO=new ResizeObserver(sizeDeck);deckRO.observe($('#deck'));
 function renderPitchForm(){
-  document.querySelectorAll('[data-k]').forEach(el=>{if(document.activeElement!==el)el.value=S.pitch[el.dataset.k]});
+  const P=S.pitch;
+  document.querySelectorAll('[data-k]').forEach(el=>{if(document.activeElement!==el)el.value=P[el.dataset.k]??''});
   $('#pf-deal').innerHTML='<option value="">Choose a deal…</option>'+S.deals.map(d=>`<option value="${esc(d.id)}">${esc(d.addr)}</option>`).join('');
-  $('#comps').innerHTML=S.pitch.comps.map((c,i)=>`<tr><td><input type="text" aria-label="Comp ${i+1} address" data-ci="${i}" data-cf="addr" value="${esc(c.addr)}"></td><td><input type="number" aria-label="Comp ${i+1} sq ft" data-ci="${i}" data-cf="sqft" value="${esc(c.sqft)}"></td><td><input type="number" aria-label="Comp ${i+1} sold price" data-ci="${i}" data-cf="price" value="${esc(c.price)}"></td><td><button type="button" class="x" data-rm="${i}" aria-label="Remove comp ${i+1}">×</button></td></tr>`).join('');
+  $('#swatches').innerHTML=ACCENTS.map(a=>`<button type="button" role="radio" aria-checked="${P.accent===a[0]}" aria-label="${a[1]}" data-acc="${a[0]}" style="background:${a[0]}"></button>`).join('');
+  ['photo','headshot','logo'].forEach(k=>{$('#st-'+k).textContent=P[k]?'Remove':'Add'});
+  $('#comps').innerHTML=P.comps.map((c,i)=>`<tr><td><input type="text" aria-label="Comp ${i+1} address" data-ci="${i}" data-cf="addr" value="${esc(c.addr)}"></td><td><input type="number" aria-label="Comp ${i+1} sq ft" data-ci="${i}" data-cf="sqft" value="${esc(c.sqft)}"></td><td><input type="number" aria-label="Comp ${i+1} sold price" data-ci="${i}" data-cf="price" value="${esc(c.price)}"></td><td><input type="number" aria-label="Comp ${i+1} days on market" data-ci="${i}" data-cf="dom" value="${esc(c.dom??'')}" style="width:4.5em"></td><td><button type="button" class="x" data-rm="${i}" aria-label="Remove comp ${i+1}">×</button></td></tr>`).join('');
   $('#dots').innerHTML=SL.map((s,i)=>`<button type="button" data-go="${i}">${s}</button>`).join('');
 }
 const goSlide=i=>{const d=$('#deck'),s=d.children[i];if(s)d.scrollTo({left:s.offsetLeft-d.offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 const curSlide=()=>{const d=$('#deck');return Math.round(d.scrollLeft/Math.max(1,d.clientWidth+14))};
 const markDot=()=>{const c=curSlide();document.querySelectorAll('#dots button').forEach((b,i)=>b.classList.toggle('on',i===c))};
 function pitchFromDeal(D){Object.assign(S.pitch,{addr:D.addr,city:D.city,client:'the '+String(D.seller).split(/\s+and\s+|\s*&\s*|,/)[0].trim().split(' ').pop()+' family'});S.pitchStage='pitch';save()}
+/* images: resize in the browser so they fit in storage */
+function readImg(file,max,png){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=()=>no();fr.onload=()=>{const im=new Image();im.onerror=()=>no();im.onload=()=>{const r=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);
+  const x=c.getContext('2d');if(!png){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL(png?'image/png':'image/jpeg',.84))};im.src=fr.result};fr.readAsDataURL(file)})}
+document.addEventListener('change',async e=>{const t=e.target;if(!S||!t.dataset||!t.dataset.img)return;const k=t.dataset.img,f=t.files[0];t.value='';if(!f)return;
+  try{S.pitch[k]=await readImg(f,k==='photo'?1800:k==='logo'?600:700,k==='logo');renderDeck();renderPitchForm();if(!save())toast('Image added. It is too large to keep after you close the page.');}catch(_){toast('That image could not be read.')}});
+document.addEventListener('click',e=>{if(!S)return;const l=e.target.closest('.upl');if(l){const k=l.querySelector('input').dataset.img;if(S.pitch[k]){e.preventDefault();S.pitch[k]=null;renderDeck();renderPitchForm();save()}}
+  const a=e.target.closest('[data-acc]');if(a){S.pitch.accent=a.dataset.acc;renderDeck();renderPitchForm();save()}});
+/* export */
+const loadScript=src=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no({message:'Could not load the PDF tools. Check your connection.'});document.head.appendChild(s)});
+async function waitImgs(root){await Promise.all([...root.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));if(document.fonts&&document.fonts.ready)await document.fonts.ready}
+async function exportPDF(){
+  const b=$('#pdfBtn'),note=$('#pdfNote');if(b.disabled)return;b.disabled=true;const old=b.textContent;
+  let stage=null;
+  try{
+    b.textContent='Preparing…';
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    stage=document.createElement('div');stage.id='xstage';stage.style.setProperty('--ac',S.pitch.accent);stage.innerHTML=slidesHTML();document.body.appendChild(stage);
+    await waitImgs(stage);
+    const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'landscape',unit:'px',format:[1600,900],hotfixes:['px_scaling'],compress:true});
+    const sl=[...stage.children];
+    for(let i=0;i<sl.length;i++){b.textContent='Slide '+(i+1)+' of '+sl.length+'…';
+      const c=await window.html2canvas(sl[i],{scale:1.5,backgroundColor:'#ffffff',width:1600,height:900,useCORS:true,logging:false});
+      if(i)pdf.addPage([1600,900],'landscape');pdf.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,1600,900)}
+    const name='Listing Presentation - '+String(S.pitch.addr).replace(/[^\w\s-]/g,'').trim()+'.pdf';
+    pdf.save(name);note.textContent='Downloaded “'+name+'”.';log('Presentation PDF · '+S.pitch.addr);save();renderHome();
+  }catch(err){note.textContent=(err&&err.message)||'The PDF could not be made. Try Print, then Save as PDF.'}
+  finally{if(stage)stage.remove();b.disabled=false;b.textContent=old}
+}
+$('#pdfBtn').addEventListener('click',exportPDF);
+$('#printBtn').addEventListener('click',async()=>{let ps=$('#printStage');if(!ps){ps=document.createElement('div');ps.id='printStage';document.body.appendChild(ps)}ps.style.setProperty('--ac',S.pitch.accent);ps.innerHTML=slidesHTML();await waitImgs(ps);try{window.print()}catch(_){$('#pdfNote').textContent='Printing is blocked here. Use Download PDF.'}});
 
 /* ---------- router ---------- */
 const VIEWS=['home','upload','deal','pitch'];
@@ -475,7 +681,7 @@ $('#loginForm').addEventListener('submit',()=>{
   if(!/^\S+@\S+\.\S+$/.test(email)){$('#li-err').textContent='Enter a valid email.';return}
   const prev=load();
   S=prev&&prev.user&&prev.user.email===email?prev:{user:null,deals:[sampleDeal()],cur:'sample',pitch:defaultPitch(),pitchStage:'pitch',listings:[],activity:[]};
-  const isNew=!(prev&&prev.user&&prev.user.email===email);S.user={name,email,brok:brok||''};S.signedIn=true;if(isNew){autoDone(S.deals[0]);log('Account created')}
+  const isNew=!(prev&&prev.user&&prev.user.email===email);S.pitch=Object.assign(defaultPitch(),S.pitch||{});S.user={name,email,brok:brok||''};S.signedIn=true;if(isNew){autoDone(S.deals[0]);log('Account created')}
   save();renderAll();location.hash='#home';route();
 });
 $('#signout').addEventListener('click',()=>{if(S){S.signedIn=false;save()}S=null;$('#li-err').textContent='';route()});
@@ -495,7 +701,7 @@ document.addEventListener('click',e=>{if(!S)return;const a=e.target.closest('[da
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.rm){S.pitch.comps.splice(+b.dataset.rm,1);renderPitchForm();renderDeck();save()}
   else if(b.dataset.go){goSlide(+b.dataset.go)}});
-$('#addc').addEventListener('click',()=>{S.pitch.comps.push({addr:'New comp',sqft:1800,price:500000});renderPitchForm();renderDeck();save()});
+$('#addc').addEventListener('click',()=>{S.pitch.comps.push({addr:'New comp',sqft:1800,price:500000,dom:''});renderPitchForm();renderDeck();save()});
 $('#won').addEventListener('click',()=>{S.listings.unshift({addr:S.pitch.addr,at:Date.now()});S.pitchStage='won';log('Listing won · '+S.pitch.addr);save();renderHome();toast('Won! '+S.pitch.addr+' moved to Listed');location.hash='#home'});
 $('#usePitch').addEventListener('click',()=>{const D=curDeal();if(!D)return;pitchFromDeal(D);renderPitchForm();renderDeck();renderHome();location.hash='#pitch'});
 $('#delDeal').addEventListener('click',()=>{const b=$('#delDeal'),D=curDeal();if(!D)return;
@@ -621,7 +827,7 @@ async function handleFile(f){
 /* ---------- boot ---------- */
 S=load();if(S&&(!S.user||!S.signedIn))S=null;
 {const p=load();if(!S&&p&&p.user){$('#li-name').value=p.user.name||'';$('#li-email').value=p.user.email||'';$('#li-brok').value=p.user.brok||''}}
-if(S){S.deals=S.deals||[];S.activity=S.activity||[];S.listings=S.listings||[];S.pitch=S.pitch||defaultPitch();renderAll()}
+if(S){S.deals=S.deals||[];S.activity=S.activity||[];S.listings=S.listings||[];S.pitch=Object.assign(defaultPitch(),S.pitch||{});renderAll()}
 route();
 }
 </script>
