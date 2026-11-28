@@ -245,6 +245,38 @@ textarea{display:block;width:100%;margin-top:4px;font:16px/1.45 Inter,system-ui;
 select{font:16px Inter,system-ui;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
 .empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
 .danger{color:var(--late);border-color:var(--late)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 10px}
+@media(max-width:800px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tabs a{cursor:pointer}
+.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btnlink:hover{border-color:var(--ink)}
+.task{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.task input{width:22px;height:22px;accent-color:var(--ok)}
+.task.done span{color:var(--mute);text-decoration:line-through}
+.phase{margin:16px 0 2px;font:800 15px/1.2 Archivo,system-ui;color:var(--mute)}
+.task button,.doc button{min-height:34px;padding:0 10px;font-size:13px}
+.doc{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important}
+.mkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:900px){.mkgrid{grid-template-columns:minmax(0,1fr)}}
+.posts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:600px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.post{display:flex;flex-direction:column;gap:6px}
+.post canvas{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#ddd}
+.post button{min-height:36px;font-size:13px;padding:0 10px}
+.flyprev{width:min(100%,300px);height:auto;border-radius:6px;border:1px solid var(--line);background:#fff;display:block}
+.reelprev{width:160px;height:auto;border-radius:12px;border:1px solid var(--line);background:#111;display:block}
+.lshead{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lshead h2{font-size:28px;margin:0}
+.status{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--panel)}
+#ofTable{width:100%;border-collapse:collapse;font-size:15px}
+#ofTable th,#ofTable td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+#ofTable th:first-child,#ofTable td:first-child{text-align:left}
+#ofTable tr.best td{background:color-mix(in srgb,var(--ok) 10%,transparent);font-weight:600}
+#ofTable button{min-height:34px;padding:0 12px;font-size:13px}
+.stars{color:var(--warn);letter-spacing:1px;white-space:nowrap}
+.svc.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sv.sm{min-height:250px}
+
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:8px}
 .sv{display:flex;flex-direction:column;gap:8px;padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s;min-height:300px}
 .sv:hover{border-color:var(--red);transform:translateY(-3px)}
@@ -312,6 +344,8 @@ select{font:16px Inter,system-ui;min-height:44px;padding:0 10px;border-radius:10
     <a id="n-upload" href="#upload">Upload contract</a>
     <a id="n-deal" href="#deal">Deals</a>
     <a id="n-pitch" href="#pitch">Win the listing</a>
+    <a id="n-listings" href="#listings">Listings</a>
+    <a id="n-market" href="#market">Marketing</a>
   </nav>
   <div class="who"><span class="avatar" id="u-av"></span><span><b id="u-name"></b><br><span id="u-brok"></span></span><button type="button" id="signout" style="min-height:36px;padding:0 12px;font-size:13px">Sign out</button></div>
 </header>
@@ -321,13 +355,25 @@ select{font:16px Inter,system-ui;min-height:44px;padding:0 10px;border-radius:10
 <section id="v-start" hidden>
   <h1 id="startHello">What would you like to do today?</h1>
   <p class="sub">Choose a service. You can switch at any time from Services at the top.</p>
-  <div class="svc">
+  <div class="svc four">
     <a class="sv" href="#pitch">
       <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="6" y="10" width="78" height="52" rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><rect x="14" y="18" width="34" height="36" rx="3" fill="var(--red)"/><path d="M54 22h22M54 30h22M54 38h14" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"/><rect x="36" y="22" width="78" height="52" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><path d="M48 60l12-14 9 9 7-6 14 11z" fill="var(--red)"/><circle cx="96" cy="36" r="5" fill="var(--warn)"/></svg>
       <span class="tagfree">Your first one is free</span>
       <b>Build a listing presentation</b>
       <span>House photos, comps, pricing and a seller net sheet, exported as a ready PDF to win the listing.</span>
       <em>Start a presentation</em>
+    </a>
+    <a class="sv" href="#market">
+      <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="8" y="8" width="44" height="64" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><rect x="14" y="16" width="32" height="30" rx="3" fill="var(--red)"/><path d="M14 54h24M14 62h16" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"/><rect x="60" y="14" width="52" height="52" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><path d="M80 30v20l16-10z" fill="var(--red)"/></svg>
+      <b>Market a listing</b>
+      <span>Description, social posts, flyer, property website and a reel video, all from your house photos.</span>
+      <em>Open the marketing kit</em>
+    </a>
+    <a class="sv" href="#listings">
+      <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="8" y="10" width="104" height="60" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><path d="M20 28h34M20 40h26M20 52h30" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"/><rect x="66" y="22" width="34" height="10" rx="5" fill="var(--ok)"/><rect x="66" y="38" width="24" height="10" rx="5" fill="var(--warn)"/><rect x="66" y="54" width="30" height="10" rx="5" fill="var(--red)"/></svg>
+      <b>Manage listings</b>
+      <span>Prep checklist, showings with feedback, offers side by side with the seller's net. Accept one and the deal starts.</span>
+      <em>Open listings</em>
     </a>
     <a class="sv" href="#upload">
       <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="22" y="4" width="54" height="72" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><path d="M32 18h34M32 28h34M32 38h24M32 48h30" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"/><rect x="62" y="30" width="52" height="40" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><path d="M72 44h32M72 56h20" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="104" cy="56" r="6" fill="var(--ok)"/></svg>
@@ -390,6 +436,51 @@ select{font:16px Inter,system-ui;min-height:44px;padding:0 10px;border-radius:10
   <div id="dealEmpty" class="empty" hidden>No deals yet. <a href="#upload">Upload a contract</a> to create your first deal.</div>
   <div id="dealBody">
     <div id="dhead"></div>
+
+    <div class="tabs" role="tablist" aria-label="Deal workspace" id="dtabs">
+      <a href="#deal" data-dt="timeline">Timeline</a>
+      <a href="#deal" data-dt="tasks">Tasks</a>
+      <a href="#deal" data-dt="docs">Documents</a>
+      <a href="#deal" data-dt="emails">Emails</a>
+      <a href="#deal" data-dt="share">Calendar & client</a>
+    </div>
+    <div data-dp="tasks" hidden>
+      <div class="panel"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Tasks to closing</h2><span class="note" id="taskCount"></span></div>
+        <div id="taskList"></div>
+        <form class="row" id="taskForm" onsubmit="return false" style="margin-top:12px"><label for="taskNew" class="note" style="position:absolute;width:1px;height:1px;overflow:hidden">New task</label><input type="text" id="taskNew" placeholder="Add a task" style="flex:1;margin:0"><button type="submit">Add</button></form>
+      </div>
+    </div>
+    <div data-dp="docs" hidden>
+      <div class="panel"><h2>Documents</h2>
+        <label class="upl" for="docIn"><input type="file" id="docIn" multiple><span>Add documents: addenda, inspection report, amendments, disclosures</span><em>Upload</em></label>
+        <ul class="list" id="docList" style="margin-top:10px"></ul>
+        <p class="note">Files stay in this browser.</p></div>
+    </div>
+    <div data-dp="emails" hidden>
+      <div class="split" style="margin-top:0">
+        <div class="panel"><h2>Parties</h2>
+          <div class="g2">
+            <label class="f" for="p-buyerEmail">Buyer email<input type="text" id="p-buyerEmail" data-pk="buyerEmail"></label>
+            <label class="f" for="p-otherAgent">Other agent email<input type="text" id="p-otherAgent" data-pk="otherAgent"></label>
+            <label class="f" for="p-lender">Lender name<input type="text" id="p-lender" data-pk="lender"></label>
+            <label class="f" for="p-lenderEmail">Lender email<input type="text" id="p-lenderEmail" data-pk="lenderEmail"></label>
+            <label class="f" for="p-title">Title company<input type="text" id="p-title" data-pk="title"></label>
+            <label class="f" for="p-titleEmail">Title email<input type="text" id="p-titleEmail" data-pk="titleEmail"></label>
+          </div></div>
+        <div class="panel"><h2>Email templates</h2><select id="emSel" style="width:100%"></select>
+          <label class="f" for="emTo">To<input type="text" id="emTo"></label>
+          <label class="f" for="emSub">Subject<input type="text" id="emSub"></label>
+          <label class="f" for="emBody">Message<textarea id="emBody" rows="11"></textarea></label>
+          <div class="row" style="margin-top:10px"><button type="button" class="pri" id="emCopy">Copy message</button><a id="emOpen" class="btnlink" href="#">Open in email app</a></div></div>
+      </div>
+    </div>
+    <div data-dp="share" hidden>
+      <div class="split" style="margin-top:0">
+        <div class="panel"><h2>Calendar</h2><p class="note" style="margin-top:0">Every deadline as an all-day event with a reminder two days before. Opens in Google Calendar, Outlook and Apple Calendar.</p><button type="button" class="pri" id="icsBtn">Download calendar file (.ics)</button></div>
+        <div class="panel"><h2>Client status page</h2><p class="note" style="margin-top:0">A one-page file your buyers can open on any phone: progress, next steps and your contact details.</p><button type="button" class="pri" id="cpBtn">Download client page</button></div>
+      </div>
+    </div>
+    <div data-dp="timeline">
     <div class="deal">
       <div><ol class="tl" id="tl"></ol>
         <p class="note" style="margin-top:12px">Deadline math follows Texas TREC 1-4 Family conventions; dates on a weekend or federal holiday move to the next business day. Confirm dates with your broker.</p></div>
@@ -407,6 +498,62 @@ select{font:16px Inter,system-ui;min-height:44px;padding:0 10px;border-radius:10
         </div>
         <div class="panel"><h2>What your buyers see</h2><p class="note" style="margin:0">Their live status page for this deal.</p><div class="phone" id="phone"></div></div>
       </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section id="v-market" hidden>
+  <div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1>Market the listing</h1><p class="sub" style="margin:0">Everything below is made from the home, photos and brand in your presentation.</p></div><a href="#pitch" class="note" style="font-weight:600;color:var(--red)">Edit home & photos</a></div>
+  <p class="note" id="mkMissing" style="margin-top:10px"></p>
+  <div class="mkgrid">
+    <div class="panel"><h2>Listing description</h2>
+      <textarea id="mkDesc" rows="9"></textarea>
+      <div class="row" style="margin-top:10px"><button type="button" id="mkRegen">Write another version</button><button type="button" class="pri" id="mkCopyDesc">Copy</button></div></div>
+    <div class="panel"><h2>Social posts</h2>
+      <div class="g3"><label class="f" for="mkOhDate">Open house date<input type="date" id="mkOhDate"></label><label class="f" for="mkOhTime">Time<input type="text" id="mkOhTime" value="1 – 4 pm"></label><label class="f" for="mkPrice">Price shown<input type="text" id="mkPrice"></label></div>
+      <div class="posts" id="mkPosts"></div></div>
+    <div class="panel"><h2>Flyer</h2><p class="note" style="margin-top:0">US Letter, print-ready PDF with photos, details, highlights and your contact.</p><canvas id="mkFlyerPrev" width="510" height="660" class="flyprev" aria-label="Flyer preview"></canvas><div class="row" style="margin-top:10px"><button type="button" class="pri" id="mkFlyer">Download flyer PDF</button></div></div>
+    <div class="panel"><h2>Property website</h2><p class="note" style="margin-top:0">A single-page site for the home: photo gallery, details, description and a contact button. Upload it to any host or attach it.</p><button type="button" class="pri" id="mkSite">Download website</button>
+      <h2 style="margin-top:24px">Reel video</h2><p class="note" style="margin-top:0">A vertical 1080×1920 video from your photos with gentle motion and text. Recording runs in real time, about 3 seconds a photo.</p>
+      <canvas id="mkReelPrev" width="270" height="480" class="reelprev" aria-label="Reel preview"></canvas>
+      <div class="row" style="margin-top:10px"><button type="button" class="pri" id="mkReel">Make reel video</button><span class="note" id="mkReelNote"></span></div></div>
+  </div>
+</section>
+
+<!-- LISTINGS -->
+<section id="v-listings" hidden>
+  <div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1>Listings</h1><p class="sub" style="margin:0">Prepare, show and sell. Accept an offer and it becomes a deal with every deadline scheduled.</p></div>
+    <div class="row"><select id="lsSel" aria-label="Listing"></select><button type="button" class="pri" id="lsNew">New listing from presentation</button></div></div>
+  <div id="lsEmpty" class="empty" style="margin-top:18px" hidden>No listings yet. Build a presentation, then press “New listing from presentation”.</div>
+  <div id="lsBody" style="margin-top:18px">
+    <div class="lshead" id="lsHead"></div>
+    <div class="tabs" role="tablist" aria-label="Listing" id="ltabs"><a href="#listings" data-lt="prep">Prep checklist</a><a href="#listings" data-lt="showings">Showings</a><a href="#listings" data-lt="offers">Offers</a></div>
+    <div data-lp="prep"><div class="panel"><div id="prepList"></div></div></div>
+    <div data-lp="showings" hidden>
+      <div class="split" style="margin-top:0">
+        <form class="panel" id="shForm" onsubmit="return false"><h2>Log a showing</h2>
+          <div class="g2"><label class="f" for="shDate">Date<input type="date" id="shDate"></label><label class="f" for="shAgent">Buyer's agent<input type="text" id="shAgent"></label></div>
+          <label class="f" for="shScore">Buyer interest<select id="shScore" style="display:block;width:100%;margin-top:4px"><option value="5">5 · Writing an offer</option><option value="4">4 · Very interested</option><option value="3" selected>3 · Considering</option><option value="2">2 · Not likely</option><option value="1">1 · Not for them</option></select></label>
+          <label class="f" for="shFb">Feedback<textarea id="shFb" rows="3"></textarea></label>
+          <button type="submit" class="pri" style="margin-top:10px">Add showing</button></form>
+        <div class="panel"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Showings</h2><button type="button" id="shReport">Copy seller report</button></div><ul class="list" id="shList" style="margin-top:8px"></ul></div>
+      </div></div>
+    <div data-lp="offers" hidden>
+      <form class="panel" id="ofForm" onsubmit="return false"><h2>Add an offer</h2>
+        <div class="g4">
+          <label class="f" for="ofBuyer">Buyer<input type="text" id="ofBuyer"></label>
+          <label class="f" for="ofPrice">Price $<input type="number" id="ofPrice"></label>
+          <label class="f" for="ofFin">Financing<select id="ofFin" style="display:block;width:100%;margin-top:4px"><option>Conventional</option><option>Cash</option><option>FHA</option><option>VA</option></select></label>
+          <label class="f" for="ofConc">Seller concessions $<input type="number" id="ofConc" value="0"></label>
+          <label class="f" for="ofEm">Earnest money $<input type="number" id="ofEm"></label>
+          <label class="f" for="ofOpt">Option days<input type="number" id="ofOpt" value="7"></label>
+          <label class="f" for="ofFee">Option fee $<input type="number" id="ofFee" value="300"></label>
+          <label class="f" for="ofClose">Closing date<input type="date" id="ofClose"></label>
+        </div>
+        <button type="submit" class="pri" style="margin-top:12px">Add offer</button></form>
+      <div class="panel" style="margin-top:16px"><h2>Compare offers</h2><div class="scroll"><table id="ofTable"></table></div><p class="note">Net uses commission, closing costs and loan payoff from your presentation's net sheet.</p></div>
     </div>
   </div>
 </section>
@@ -559,7 +706,7 @@ function renderHome(){
   const card=(D)=>`<a class="card${items(D).some(i=>st(D,i)==='late'||st(D,i)==='soon')?' flag':''}" href="#deal" data-open="${esc(D.id)}"><b>${esc(D.addr)}</b><span>${esc(next(D))}</span>${D.sample?'<div class="chipline"><span class="tag">Sample</span></div>':''}</a>`;
   const P=S.pitch,cols=[
     ['Pitching',S.pitchStage==='pitch'?[`<a class="card" href="#pitch"><b>${esc(P.addr)}</b><span>Presentation draft</span></a>`]:[]],
-    ['Listed',S.listings.map(l=>`<div class="card"><b>${esc(l.addr)}</b><span>Listing won ${esc(new Date(l.at).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</span></div>`)],
+    ['Listed',S.listings.filter(l=>l.status==='Preparing'||l.status==='Active').map(l=>`<a class="card" href="#listings" data-lsopen="${esc(l.id)}"><b>${esc(l.addr)}</b><span>${esc(l.status)} · ${l.showings.length} showing${l.showings.length===1?'':'s'} · ${l.offers.length} offer${l.offers.length===1?'':'s'}</span></a>`)],
     ['Under contract',open.map(card)],
     ['Closed',S.deals.filter(isClosed).map(card)]];
   $('#board').innerHTML=cols.map(c=>`<div class="col"><h3><span>${c[0]}</span><span>${c[1].length}</span></h3>${c[1].join('')||(c[0]==='Under contract'?'<p class="note" style="margin:12px 4px">No deals. <a href="#upload">Upload a contract</a></p>':'')}</div>`).join('');
@@ -596,7 +743,7 @@ function renderDeal(){
   <div class="prog"><i style="width:${done/L.length*100}%"></i></div><p class="note" style="margin:0">${done} of ${L.length} steps done</p>
   <ul>${open.slice(0,3).map(i=>`<li><span>${esc(i.name)}</span><time>${md(i.d)}</time></li>`).join('')||'<li>You’re all set.</li>'}</ul>
   <p class="note" style="margin:12px 0 0">Questions? ${esc(S.user.name)}${S.user.brok?' · '+esc(S.user.brok):''}</p>`;
-  showExtract(D);
+  showExtract(D);renderDealX();
   $('#delDeal').textContent='Delete deal';$('#delDeal').dataset.arm='';
 }
 
@@ -770,17 +917,266 @@ function useCredit(){const f=freeState();if(f.st!=='free')return;const c=getCred
 $('#pdfBtn').addEventListener('click',()=>{if(gate())exportPDF()});
 $('#printBtn').addEventListener('click',async()=>{if(!gate())return;useCredit();let ps=$('#printStage');if(!ps){ps=document.createElement('div');ps.id='printStage';document.body.appendChild(ps)}ps.style.setProperty('--ac',S.pitch.accent);ps.innerHTML=slidesHTML();await waitImgs(ps);try{window.print()}catch(_){$('#pdfNote').textContent='Printing is blocked here. Use Download PDF.'}});
 
+/* ================= MARKETING KIT ================= */
+const dl=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)};
+const safeName=s=>String(s||'listing').replace(/[^\w\s-]/g,'').trim()||'listing';
+const IMGEL=new Map();
+const imgEl=src=>{if(!src)return Promise.resolve(null);if(IMGEL.has(src))return IMGEL.get(src);const p=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});IMGEL.set(src,p);return p};
+const fontsReady=async()=>{try{await Promise.all([document.fonts.load('800 80px Archivo'),document.fonts.load('600 40px Inter'),document.fonts.load('400 40px Inter')])}catch(_){}};
+function cover(ctx,img,x,y,w,h,zoom=1,px=.5,py=.5){if(!img){return}const r=Math.max(w/img.width,h/img.height)*zoom,iw=img.width*r,ih=img.height*r;ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(img,x+(w-iw)*px,y+(h-ih)*py,iw,ih);ctx.restore()}
+function wrap(ctx,text,maxW){const words=String(text||'').split(/\s+/),lines=[];let line='';words.forEach(w=>{const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t});if(line)lines.push(line);return lines}
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+const facts=p=>`${p.beds} bd · ${p.baths} ba · ${Number(p.sqft||0).toLocaleString('en-US')} sq ft`;
+const cityShort=p=>String(p.city||'').split(',')[0];
+const hlList=p=>String(p.hl||'').split('\n').map(x=>x.trim()).filter(Boolean);
+function genDesc(v){
+  const p=S.pitch,u=S.user,h=hlList(p).map(x=>x.charAt(0).toLowerCase()+x.slice(1));
+  const hs=h.length>1?h.slice(0,-1).join(', ')+' and '+h[h.length-1]:h[0]||'';
+  const call=`Call ${u.name}${p.phone?' at '+p.phone:''} to schedule a private showing.`;
+  const T=[
+    `Welcome to ${p.addr}, a ${p.beds}-bedroom, ${p.baths}-bath home with ${Number(p.sqft||0).toLocaleString('en-US')} square feet in ${cityShort(p)}. ${hs?'Highlights include '+hs+'. ':''}Built in ${p.year}${p.lot?' on a '+p.lot+' lot':''}, it is ready for its next owners. ${call}`,
+    `Light, space and an easy layout define ${p.addr}. With ${p.beds} bedrooms, ${p.baths} baths and ${Number(p.sqft||0).toLocaleString('en-US')} square feet, this ${p.year} home in ${cityShort(p)} has room to live and grow. ${hs?'You will love the '+hs+'. ':''}${call}`,
+    `${p.addr} is now available. This ${p.beds} bed, ${p.baths} bath home offers ${Number(p.sqft||0).toLocaleString('en-US')} square feet${p.lot?' on a '+p.lot+' lot':''} in ${cityShort(p)}. ${hs?'Standout features: '+hs+'. ':''}Homes like this move quickly. ${call}`];
+  return T[v%T.length];
+}
+async function claudeDesc(){
+  try{const s=window.claude?.use?await window.claude.use('sample'):null;if(!s)return null;const p=S.pitch;
+    const r=await s(`Write an MLS listing description (110-140 words, plain prose, no emojis, no headings) for ${p.addr}, ${p.city}: ${p.beds} bedrooms, ${p.baths} baths, ${p.sqft} sq ft, built ${p.year}, lot ${p.lot}. Highlights: ${hlList(p).join('; ')}. Follow US fair housing rules: describe the property, never the ideal buyer. End by inviting readers to contact ${S.user.name}${p.phone?' at '+p.phone:''}. Return only the description.`,{modelTier:'quick'});
+    return String(r.text||'').trim()||null}catch(_){return null}}
+const POSTS=[{k:'just',l:'Just listed',w:1080,h:1080},{k:'story',l:'Just listed · story',w:1080,h:1920},{k:'open',l:'Open house',w:1080,h:1080},{k:'sold',l:'Sold',w:1080,h:1080}];
+async function drawPost(cv,kind){
+  const p=S.pitch,u=S.user,G=gal(),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,ac=p.accent||'#cf3519';
+  const img=await imgEl(G[kind==='open'?(G[1]?1:0):kind==='sold'?(G[2]?2:0):0]);
+  ctx.fillStyle='#141416';ctx.fillRect(0,0,W,H);
+  if(img)cover(ctx,img,0,0,W,H);else{const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,ac);g.addColorStop(1,'#141416');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+  const sh=ctx.createLinearGradient(0,H*.35,0,H);sh.addColorStop(0,'rgba(10,10,12,0)');sh.addColorStop(1,'rgba(10,10,12,.92)');ctx.fillStyle=sh;ctx.fillRect(0,0,W,H);
+  const M=72,label=kind==='open'?'Open house':kind==='sold'?'Sold':'Just listed';
+  ctx.font='800 46px Archivo, sans-serif';const lw=ctx.measureText(label).width+56;rrect(ctx,M,M,lw,84,42);ctx.fillStyle=ac;ctx.fill();ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.fillText(label,M+28,M+44);
+  const logo=await imgEl(p.logo);if(logo){const lh=90,lw2=Math.min(260,logo.width*lh/logo.height);rrect(ctx,W-M-lw2-24,M-3,lw2+24,lh+18,16);ctx.fillStyle='rgba(255,255,255,.92)';ctx.fill();ctx.drawImage(logo,W-M-lw2-12,M+6,lw2,lh)}
+  ctx.textBaseline='alphabetic';let y=H-M-120;
+  ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='600 34px Inter, sans-serif';ctx.fillText(`${u.name}${p.phone?'  ·  '+p.phone:''}`,M,H-M);
+  ctx.font='400 28px Inter, sans-serif';ctx.fillStyle='rgba(255,255,255,.65)';ctx.fillText(u.brok||'',M,H-M+0-44);
+  y=H-M-110;
+  if(kind==='open'){const d=$('#mkOhDate').value?new Date($('#mkOhDate').value+'T12:00'):addD(today,7);ctx.font='800 50px Archivo, sans-serif';ctx.fillStyle=ac;ctx.fillText(d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})+'  ·  '+($('#mkOhTime').value||''),M,y);y-=70}
+  else if(kind!=='sold'){ctx.font='800 64px Archivo, sans-serif';ctx.fillStyle='#fff';ctx.fillText($('#mkPrice').value||money(calc().sug),M,y);y-=80}
+  ctx.font='600 36px Inter, sans-serif';ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillText(facts(p)+'  ·  '+cityShort(p),M,y);y-=40;
+  ctx.font=`800 ${kind==='story'?108:96}px Archivo, sans-serif`;ctx.fillStyle='#fff';const lines=wrap(ctx,p.addr,W-M*2).slice(0,2);
+  for(let i=lines.length-1;i>=0;i--){y-=kind==='story'?100:90;ctx.fillText(lines[i],M,y+60)}
+}
+function buildPosts(){if($('#mkPosts').children.length)return;$('#mkPosts').innerHTML=POSTS.map(x=>`<div class="post"><canvas width="${x.w}" height="${x.h}" data-post="${x.k}" aria-label="${x.l} preview"></canvas><button type="button" data-postdl="${x.k}">${x.l} PNG</button></div>`).join('')}
+async function drawFlyer(cv){
+  const p=S.pitch,u=S.user,G=gal(),ctx=cv.getContext('2d'),s=cv.width/1275,ac=p.accent||'#cf3519';ctx.setTransform(s,0,0,s,0,0);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,1275,1650);
+  const hero=await imgEl(G[0]);if(hero)cover(ctx,hero,0,0,1275,640);else{ctx.fillStyle=ac;ctx.fillRect(0,0,1275,640)}
+  rrect(ctx,60,60,250,64,32);ctx.fillStyle=ac;ctx.fill();ctx.fillStyle='#fff';ctx.font='800 32px Archivo, sans-serif';ctx.textBaseline='middle';ctx.fillText('For sale',92,93);ctx.textBaseline='alphabetic';
+  {const ims=(await Promise.all(G.slice(1,4).map(imgEl))).filter(Boolean);const n=ims.length,gw=n?(1155-(n-1)*20)/n:0;ims.forEach((im,i)=>cover(ctx,im,60+i*(gw+20),665,gw,210))}
+  ctx.fillStyle=ac;ctx.font='800 76px Archivo, sans-serif';ctx.fillText($('#mkPrice').value||money(calc().sug),60,975);
+  ctx.fillStyle='#17171a';ctx.font='800 50px Archivo, sans-serif';ctx.fillText(p.addr,60,1040);
+  ctx.fillStyle='#5f5c57';ctx.font='400 28px Inter, sans-serif';ctx.fillText(p.city+'   ·   '+facts(p)+(p.year?'   ·   Built '+p.year:''),60,1088);
+  ctx.fillStyle='#17171a';ctx.font='400 25px Inter, sans-serif';const desc=wrap(ctx,$('#mkDesc').value||genDesc(0),620).slice(0,9);desc.forEach((l,i)=>ctx.fillText(l,60,1150+i*36));
+  const hl=hlList(p).slice(0,6);ctx.font='800 30px Archivo, sans-serif';ctx.fillText('Highlights',720,1150-4);ctx.font='400 25px Inter, sans-serif';
+  hl.forEach((h,i)=>{ctx.fillStyle=ac;ctx.beginPath();ctx.arc(732,1188+i*46-8,7,0,7);ctx.fill();ctx.fillStyle='#17171a';ctx.fillText(wrap(ctx,h,470)[0],752,1188+i*46)});
+  ctx.fillStyle='#17171a';ctx.fillRect(0,1480,1275,170);
+  const hs=await imgEl(p.headshot);if(hs){ctx.save();ctx.beginPath();ctx.arc(130,1565,58,0,7);ctx.clip();cover(ctx,hs,72,1507,116,116);ctx.restore()}else{ctx.fillStyle=ac;ctx.beginPath();ctx.arc(130,1565,58,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 40px Archivo, sans-serif';ctx.textAlign='center';ctx.fillText(initials(u.name),130,1580);ctx.textAlign='left'}
+  ctx.fillStyle='#fff';ctx.font='800 36px Archivo, sans-serif';ctx.fillText(u.name,215,1553);ctx.font='400 26px Inter, sans-serif';ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillText([u.brok,p.phone,u.email].filter(Boolean).join('   ·   '),215,1598);
+  const lg=await imgEl(p.logo);if(lg){const lh=90,lw=Math.min(260,lg.width*lh/lg.height);ctx.fillStyle='#fff';rrect(ctx,1275-60-lw-24,1520,lw+24,lh+16,12);ctx.fill();ctx.drawImage(lg,1275-60-lw-12,1528,lw,lh)}
+  ctx.setTransform(1,0,0,1,0,0);
+}
+function siteHTML(){
+  const p=S.pitch,u=S.user,G=gal(),ac=p.accent||'#cf3519',price=$('#mkPrice').value||money(calc().sug),desc=$('#mkDesc').value||genDesc(0);
+  const ph=G.map((g,i)=>`<img src="${esc(g)}" alt="${esc(p.addr)} photo ${i+1}" loading="lazy">`).join('');
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.addr)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.6 Inter,system-ui,sans-serif;color:#17171a;background:#fff}
+.hero{position:relative;min-height:78vh;background:#141416 center/cover;display:flex;align-items:flex-end;color:#fff}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.8))}
+.in{position:relative;z-index:1;width:min(1100px,100%);margin:0 auto;padding:40px 20px}
+.tag{display:inline-block;background:${ac};padding:6px 16px;border-radius:999px;font-weight:600}
+h1{font:800 clamp(40px,7vw,84px)/1 Archivo,sans-serif;margin:16px 0 8px;letter-spacing:-.02em}
+.price{font:800 clamp(28px,4vw,44px) Archivo,sans-serif}
+.wrap{width:min(1100px,100%);margin:0 auto;padding:48px 20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 32px}
+.facts div{background:#f5f2ed;border-radius:14px;padding:16px}.facts b{display:block;font:800 30px Archivo,sans-serif}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:32px}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+ul{padding-left:20px}.cta{background:#17171a;color:#fff}.cta a{display:inline-block;margin:8px 10px 0 0;background:${ac};color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px}
+</style></head><body>
+<section class="hero" style="background-image:url('${esc(G[0]||'')}')"><div class="in"><span class="tag">For sale</span><h1>${esc(p.addr)}</h1><p style="margin:0;font-size:20px">${esc(p.city)}</p><p class="price">${esc(price)}</p></div></section>
+<section class="wrap"><div class="facts"><div><b>${esc(p.beds)}</b>Bedrooms</div><div><b>${esc(p.baths)}</b>Bathrooms</div><div><b>${esc(Number(p.sqft||0).toLocaleString('en-US'))}</b>Square feet</div><div><b>${esc(p.year)}</b>Year built</div><div><b>${esc(p.lot||'—')}</b>Lot</div></div>
+<p style="font-size:19px;max-width:46em">${esc(desc)}</p>${hlList(p).length?`<h2 style="font:800 28px Archivo,sans-serif">Highlights</h2><ul>${hlList(p).map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}<div class="gal">${ph}</div></section>
+<section class="cta"><div class="wrap"><h2 style="font:800 36px Archivo,sans-serif;margin:0">Schedule a private showing</h2><p style="margin:6px 0 0">${esc(u.name)}${u.brok?' · '+esc(u.brok):''}</p>
+${p.phone?`<a href="tel:${esc(String(p.phone).replace(/[^\d+]/g,''))}">Call ${esc(p.phone)}</a>`:''}<a href="mailto:${esc(u.email)}?subject=${encodeURIComponent('Showing request: '+p.addr)}">Email ${esc(u.email)}</a></div></section>
+</body></html>`;
+}
+async function renderMarket(){
+  if(!S)return;PLAN=null;buildPosts();await fontsReady();
+  if(!$('#mkPrice').value)$('#mkPrice').value=money(calc().sug);
+  if(!$('#mkDesc').value)$('#mkDesc').value=S.pitch.desc||genDesc(0);
+  if(!$('#mkOhDate').value)$('#mkOhDate').value=iso(addD(today,(6-today.getDay()+7)%7||7));
+  $('#mkMissing').textContent=gal().length?gal().length+' photos from your presentation · '+S.pitch.addr:'No house photos yet. Add them in Win the listing for the best results.';
+  for(const cv of document.querySelectorAll('[data-post]'))await drawPost(cv,cv.dataset.post);
+  await drawFlyer($('#mkFlyerPrev'));
+  const rc=$('#mkReelPrev'),rx=rc.getContext('2d');await reelFrame(rx,270,480,0);
+}
+/* reel */
+async function reelPlan(){const p=S.pitch,G=gal();const imgs=(await Promise.all(G.slice(0,10).map(imgEl))).filter(Boolean);const hl=hlList(p);
+  const segs=[];if(!imgs.length)return segs;segs.push({t:'intro',img:imgs[0],d:3});imgs.forEach((im,i)=>segs.push({t:'photo',img:im,d:3,cap:i===0?facts(p):hl[(i-1)%Math.max(1,hl.length)]||''}));segs.push({t:'outro',img:imgs[imgs.length-1],d:3.5});return segs}
+let PLAN=null;
+async function reelFrame(ctx,W,H,t){
+  const p=S.pitch,u=S.user,ac=p.accent||'#cf3519';if(!PLAN||!PLAN.length)PLAN=await reelPlan();ctx.fillStyle='#141416';ctx.fillRect(0,0,W,H);
+  if(!PLAN.length){ctx.fillStyle='#fff';ctx.font=`600 ${W*.05}px Inter, sans-serif`;ctx.fillText('Add photos first',W*.08,H/2);return}
+  let acc=0,i=0;while(i<PLAN.length-1&&t>=acc+PLAN[i].d){acc+=PLAN[i].d;i++}const sg=PLAN[i],lt=Math.min(1,(t-acc)/sg.d),k=W/1080;
+  cover(ctx,sg.img,0,0,W,H,1.04+lt*.1,.5+(i%2?-.04:.04)*lt,.5);
+  const fade=Math.min(1,(t-acc)/.4);if(fade<1&&i>0){ctx.fillStyle=`rgba(20,20,22,${1-fade})`;ctx.fillRect(0,0,W,H)}
+  const g=ctx.createLinearGradient(0,H*.45,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.85)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#fff';ctx.textBaseline='alphabetic';
+  if(sg.t==='intro'){ctx.font=`800 ${44*k}px Archivo, sans-serif`;const lw=ctx.measureText('Just listed').width+50*k;rrect(ctx,70*k,H-600*k,lw,76*k,38*k);ctx.fillStyle=ac;ctx.fill();ctx.fillStyle='#fff';ctx.fillText('Just listed',95*k,H-548*k);
+    ctx.font=`800 ${100*k}px Archivo, sans-serif`;wrap(ctx,p.addr,W-140*k).slice(0,2).forEach((l,j)=>ctx.fillText(l,70*k,H-400*k+j*105*k));ctx.font=`800 ${70*k}px Archivo, sans-serif`;ctx.fillText($('#mkPrice').value||money(calc().sug),70*k,H-150*k)}
+  else if(sg.t==='photo'){if(sg.cap){ctx.font=`800 ${64*k}px Archivo, sans-serif`;wrap(ctx,sg.cap,W-140*k).slice(0,3).forEach((l,j,a)=>ctx.fillText(l,70*k,H-170*k-(a.length-1-j)*74*k))}}
+  else{ctx.fillStyle='rgba(20,20,22,.6)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font=`800 ${86*k}px Archivo, sans-serif`;ctx.fillText('Book a showing',70*k,H/2-40*k);ctx.font=`600 ${48*k}px Inter, sans-serif`;ctx.fillText(u.name,70*k,H/2+50*k);ctx.font=`400 ${42*k}px Inter, sans-serif`;ctx.fillText([p.phone,u.brok].filter(Boolean).join(' · '),70*k,H/2+120*k)}
+}
+async function makeReel(){
+  const note=$('#mkReelNote'),b=$('#mkReel');if(b.disabled)return;PLAN=await reelPlan();if(!PLAN.length){note.textContent='Add house photos first.';return}
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){note.textContent='This browser cannot record video. Try Chrome.';return}
+  if(!gate())return;b.disabled=true;await fontsReady();
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const ctx=cv.getContext('2d'),pv=$('#mkReelPrev').getContext('2d');
+  const type=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'video/webm';
+  const rec=new MediaRecorder(cv.captureStream(30),{mimeType:type,videoBitsPerSecond:8e6}),chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  const total=PLAN.reduce((s,x)=>s+x.d,0);await reelFrame(ctx,1080,1920,0);rec.start(250);const t0=performance.now();
+  await new Promise(done=>{const tick=async()=>{const t=(performance.now()-t0)/1000;if(t>=total){done();return}await reelFrame(ctx,1080,1920,t);pv.drawImage(cv,0,0,270,480);note.textContent='Recording '+Math.ceil(total-t)+' s… keep this tab open';requestAnimationFrame(tick)};tick()});
+  await new Promise(r=>{rec.onstop=r;rec.stop()});const ext=type.includes('mp4')?'mp4':'webm';
+  dl(new Blob(chunks,{type:type.split(';')[0]}),'Reel - '+safeName(S.pitch.addr)+'.'+ext);useCredit();note.textContent='Downloaded ('+ext.toUpperCase()+').'+(ext==='webm'?' Convert to MP4 for Instagram if needed.':'');b.disabled=false;
+}
+/* events */
+document.addEventListener('click',async e=>{if(!S)return;const b=e.target.closest('[data-postdl]');if(!b)return;if(!gate())return;
+  const k=b.dataset.postdl,x=POSTS.find(p=>p.k===k),cv=document.createElement('canvas');cv.width=x.w;cv.height=x.h;await fontsReady();await drawPost(cv,k);cv.toBlob(bl=>{dl(bl,x.l.replace(/\W+/g,'-')+' - '+safeName(S.pitch.addr)+'.png');useCredit()},'image/png')});
+$('#mkRegen').addEventListener('click',async()=>{const b=$('#mkRegen');b.disabled=true;b.textContent='Writing…';const c=await claudeDesc();MK.v=(MK.v||0)+1;$('#mkDesc').value=c||genDesc(MK.v);S.pitch.desc=$('#mkDesc').value;save();b.disabled=false;b.textContent='Write another version';drawFlyer($('#mkFlyerPrev'))});
+const MK={v:0};
+$('#mkDesc').addEventListener('input',()=>{S.pitch.desc=$('#mkDesc').value;save()});
+$('#mkCopyDesc').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#mkDesc').value);toast('Description copied')}catch(_){$('#mkDesc').select();toast('Select all and copy')}});
+['mkOhDate','mkOhTime','mkPrice'].forEach(id=>$('#'+id).addEventListener('input',()=>{clearTimeout(MK.h);MK.h=setTimeout(renderMarket,300)}));
+$('#mkFlyer').addEventListener('click',async()=>{if(!gate())return;const b=$('#mkFlyer'),old=b.textContent;b.disabled=true;b.textContent='Preparing…';
+  try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');await fontsReady();const cv=document.createElement('canvas');cv.width=2550;cv.height=3300;await drawFlyer(cv);
+    const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'pt',format:'letter',compress:true});pdf.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',0,0,612,792);pdf.save('Flyer - '+safeName(S.pitch.addr)+'.pdf');useCredit()}
+  catch(err){toast((err&&err.message)||'The flyer could not be made')}finally{b.disabled=false;b.textContent=old}});
+$('#mkSite').addEventListener('click',()=>{if(!gate())return;dl(new Blob([siteHTML()],{type:'text/html'}),safeName(S.pitch.addr)+' - website.html');useCredit();toast('Website downloaded')});
+$('#mkReel').addEventListener('click',()=>{makeReel().catch(()=>{$('#mkReelNote').textContent='The video could not be recorded.';$('#mkReel').disabled=false})});
+
+/* ================= LISTINGS ================= */
+const PREP=['Sign the listing agreement','Seller completes the disclosure notice','Pre-listing repairs and touch-ups','Staging consultation','Professional photos and 3D tour','Write the listing description','Coming soon post on social','Go live on the MLS','Sign and lockbox installed','Schedule the first open house'];
+const LSTAT=['Preparing','Active','Under contract','Sold'];
+const newListing=(addr,city,price)=>({id:uid(),addr:addr||'New listing',city:city||'',price:price||0,status:'Preparing',at:Date.now(),prep:PREP.map(t=>({id:uid(),t,done:false})),showings:[],offers:[]});
+const curL=()=>S.listings.find(l=>l.id===S.curL)||S.listings[0]||null;
+const netOf=o=>{const p=S.pitch,pr=+o.price||0;return pr-pr*(+p.comm||0)/100-pr*(+p.cc||0)/100-(+o.conc||0)-(+p.payoff||0)};
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+function listingFromPitch(){const p=S.pitch;let L=S.listings.find(l=>normA(l.addr)===normA(p.addr));
+  if(!L){L=newListing(p.addr,p.city,calc().sug);S.listings.unshift(L);log('Listing created · '+L.addr)}S.curL=L.id;S.pitchStage='won';save();return L}
+function renderListings(){
+  if(!S)return;const L=curL();
+  $('#lsSel').innerHTML=S.listings.map(l=>`<option value="${esc(l.id)}"${L&&l.id===L.id?' selected':''}>${esc(l.addr)}</option>`).join('');$('#lsSel').hidden=!S.listings.length;
+  $('#lsEmpty').hidden=!!L;$('#lsBody').hidden=!L;if(!L)return;
+  const sc=L.showings.map(s=>+s.score),avg=sc.length?(sc.reduce((a,b)=>a+b,0)/sc.length).toFixed(1):'—';
+  $('#lsHead').innerHTML=`<div><h2>${esc(L.addr)}</h2><p class="note" style="margin:2px 0 0">${esc(L.city)} · list ${money(L.price)} · ${L.showings.length} showing${L.showings.length===1?'':'s'} · avg interest ${avg}/5 · ${L.offers.length} offer${L.offers.length===1?'':'s'}</p></div>
+  <label class="row" for="lsStatus"><span class="note">Status</span><select id="lsStatus">${LSTAT.map(s=>`<option${s===L.status?' selected':''}>${s}</option>`).join('')}</select></label>`;
+  const tab=S.lsTab||'prep';document.querySelectorAll('[data-lt]').forEach(a=>a.dataset.lt===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelectorAll('[data-lp]').forEach(d=>d.hidden=d.dataset.lp!==tab);
+  const dn=L.prep.filter(x=>x.done).length;
+  $('#prepList').innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">Getting ${esc(L.addr)} ready</h2><span class="note">${dn} of ${L.prep.length} done</span></div>`+L.prep.map(x=>`<label class="task${x.done?' done':''}"><input type="checkbox" data-prep="${esc(x.id)}"${x.done?' checked':''}><span>${esc(x.t)}</span><span></span></label>`).join('');
+  $('#shList').innerHTML=L.showings.length?L.showings.map(s=>`<li style="grid-template-columns:5.5em minmax(0,1fr) auto"><time>${esc(new Date(s.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</time><span><b>${esc(s.agent||'Buyer agent')}</b> <span class="stars" aria-label="${s.score} of 5">${stars(+s.score)}</span><br><span class="note">${esc(s.fb||'No feedback yet')}</span></span><button type="button" class="x" data-shrm="${esc(s.id)}" aria-label="Remove showing">×</button></li>`).join(''):'<li><span></span><span class="note">No showings logged yet.</span><span></span></li>';
+  const best=L.offers.length?Math.max(...L.offers.map(netOf)):null;
+  $('#ofTable').innerHTML=L.offers.length?`<thead><tr><th>Buyer</th><th>Price</th><th>Financing</th><th>Concessions</th><th>Earnest</th><th>Option</th><th>Closing</th><th>Net to seller</th><th></th></tr></thead><tbody>${L.offers.map(o=>`<tr class="${netOf(o)===best&&L.offers.length>1?'best':''}"><td>${esc(o.buyer||'Buyer')}</td><td>${money(o.price)}</td><td>${esc(o.fin)}</td><td>${money(o.conc)}</td><td>${money(o.em)}</td><td>${esc(o.opt)} d · ${money(o.fee)}</td><td>${o.close?esc(md(parse(o.close))):'—'}</td><td><b>${money(netOf(o))}</b></td><td><button type="button" class="pri" data-ofok="${esc(o.id)}">Accept</button> <button type="button" class="x" data-ofrm="${esc(o.id)}" aria-label="Remove offer">×</button></td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="note" style="text-align:left">No offers yet.</td></tr></tbody>';
+  if(!$('#shDate').value)$('#shDate').value=iso(today);if(!$('#ofClose').value)$('#ofClose').value=iso(addD(today,30));if(!$('#ofPrice').value)$('#ofPrice').value=L.price||'';
+}
+document.addEventListener('click',e=>{if(!S)return;
+  const lt=e.target.closest('[data-lt]');if(lt){e.preventDefault();S.lsTab=lt.dataset.lt;save();renderListings();return}
+  const L=curL();if(!L)return;
+  const r=e.target.closest('[data-shrm]');if(r){L.showings=L.showings.filter(s=>s.id!==r.dataset.shrm);save();renderListings()}
+  const ro=e.target.closest('[data-ofrm]');if(ro){L.offers=L.offers.filter(o=>o.id!==ro.dataset.ofrm);save();renderListings()}
+  const ok=e.target.closest('[data-ofok]');if(ok){const o=L.offers.find(x=>x.id===ok.dataset.ofok);if(!o)return;
+    const D={id:uid(),addr:L.addr,city:L.city,price:+o.price||0,buyer:o.buyer||'Buyer',seller:'Your seller',eff:iso(today),opt:+o.opt||0,fee:+o.fee||0,em:+o.em||0,fin:o.fin==='Cash'?10:21,survey:5,close:o.close||iso(addD(today,30)),done:{eff:true},file:null,created:Date.now(),extract:null,fromListing:L.id};
+    S.deals=S.deals.filter(d=>!d.sample);S.deals.unshift(D);S.cur=D.id;L.status='Under contract';L.dealId=D.id;log('Offer accepted · '+L.addr+' · '+money(o.price));save();renderAll();toast('Offer accepted. Deadlines scheduled.');location.hash='#deal'}});
+document.addEventListener('change',e=>{if(!S)return;const t=e.target,L=curL();
+  if(t.id==='lsSel'){S.curL=t.value;save();renderListings();return}
+  if(!L)return;
+  if(t.id==='lsStatus'){L.status=t.value;log(L.addr+' · '+t.value);save();renderListings();renderHome()}
+  if(t.dataset.prep){const x=L.prep.find(p=>p.id===t.dataset.prep);x.done=t.checked;if(x.t==='Go live on the MLS'&&t.checked&&L.status==='Preparing'){L.status='Active';toast(L.addr+' is now Active');log(L.addr+' went live')}save();renderListings();renderHome()}});
+$('#shForm').addEventListener('submit',()=>{const L=curL();if(!L)return;L.showings.unshift({id:uid(),date:$('#shDate').value||iso(today),agent:$('#shAgent').value.trim(),score:+$('#shScore').value,fb:$('#shFb').value.trim()});$('#shAgent').value='';$('#shFb').value='';save();renderListings();toast('Showing added')});
+$('#ofForm').addEventListener('submit',()=>{const L=curL();if(!L)return;const v=id=>$('#'+id).value;if(!(+v('ofPrice')>0)){$('#ofPrice').focus();return}
+  L.offers.push({id:uid(),buyer:v('ofBuyer').trim(),price:+v('ofPrice'),fin:v('ofFin'),conc:+v('ofConc')||0,em:+v('ofEm')||0,opt:+v('ofOpt')||0,fee:+v('ofFee')||0,close:v('ofClose')});$('#ofBuyer').value='';save();renderListings();toast('Offer added')});
+$('#shReport').addEventListener('click',async()=>{const L=curL();if(!L)return;const wk=L.showings.filter(s=>days(parse(s.date))>=-7),sc=L.showings.map(s=>+s.score);
+  const txt=`Weekly update: ${L.addr}\n\nShowings so far: ${L.showings.length} (last 7 days: ${wk.length})\nAverage buyer interest: ${sc.length?(sc.reduce((a,b)=>a+b,0)/sc.length).toFixed(1):'—'} / 5\nOffers received: ${L.offers.length}\n\nFeedback:\n${L.showings.map(s=>`- ${s.date} · ${s.agent||'Buyer agent'} (${s.score}/5): ${s.fb||'no comment'}`).join('\n')||'- None yet'}\n\n${S.user.name}${S.pitch.phone?' · '+S.pitch.phone:''}`;
+  try{await navigator.clipboard.writeText(txt);toast('Seller report copied')}catch(_){toast('Copy is blocked here')}});
+$('#lsNew').addEventListener('click',()=>{listingFromPitch();renderListings();renderHome();toast('Listing created from your presentation')});
+
+/* ================= DEAL WORKSPACE ================= */
+const TASKS=[['Under contract',['Send the executed contract to all parties','Confirm earnest money and option fee receipts','Schedule the home inspection','Send HOA or MUD addenda if needed','Buyer contacts an insurance agent']],['Option period',['Review the inspection report with the buyer','Negotiate the repair amendment','Decide before the option period ends']],['Financing',['Loan application submitted','Appraisal ordered','Appraisal received','Final loan approval']],['Title & survey',['Review the title commitment','Review the survey','Send title objections if any']],['Closing',['Schedule the closing appointment','Confirm wiring instructions by phone','Final walkthrough','Transfer utilities','Hand over keys and remotes']],['After closing',['Ask for a review','Add to past-client follow-up']]];
+const DOCS={};
+function ensureDX(D){if(!D.tasks){D.tasks=[];TASKS.forEach(([ph,ts])=>ts.forEach(t=>D.tasks.push({id:uid(),ph,t,done:false})))}D.docs=D.docs||[];D.parties=D.parties||{}}
+const dDate=(D,id)=>{const it=items(D).find(i=>i.id===id);return it?fmt(it.d):''};
+function emails(D){const P=D.parties,u=S.user,ph=S.pitch.phone||'',sig=`\n\n${u.name}${u.brok?'\n'+u.brok:''}${ph?'\n'+ph:''}\n${u.email}`;
+  return[
+  {n:'Contract executed: all parties',to:[P.buyerEmail,P.otherAgent,P.lenderEmail,P.titleEmail].filter(Boolean).join(','),s:`Executed contract: ${D.addr}`,
+   b:`Hello everyone,\n\nThe contract for ${D.addr}, ${D.city} is fully executed. Key dates:\n\n• Effective date: ${dDate(D,'eff')}\n• Earnest money (${money(D.em)}) and option fee due: ${dDate(D,'em')}\n• Option period ends: ${dDate(D,'opt')}, 5:00 pm\n• Buyer approval deadline: ${dDate(D,'fin')}\n• Closing: ${dDate(D,'cls')}\n\nPlease reply with any corrections.${sig}`},
+  {n:'Earnest money reminder: buyer',to:P.buyerEmail||'',s:`Earnest money due ${dDate(D,'em')}: ${D.addr}`,
+   b:`Hi ${String(D.buyer).split(/[ &]/)[0]},\n\nA reminder that the earnest money of ${money(D.em)} and the option fee of ${money(D.fee)} are due to ${P.title||'the title company'} by ${dDate(D,'em')}.\n\nBefore you wire anything, call the title company at a number you already know to confirm the instructions. Never trust wiring details sent only by email.${sig}`},
+  {n:'Option period ending: buyer',to:P.buyerEmail||'',s:`Option period ends ${dDate(D,'opt')}: ${D.addr}`,
+   b:`Hi ${String(D.buyer).split(/[ &]/)[0]},\n\nYour option period on ${D.addr} ends ${dDate(D,'opt')} at 5:00 pm. If you want to request repairs or terminate, we need to act before then. Let's talk today about the inspection findings.${sig}`},
+  {n:'Financing check-in: lender',to:P.lenderEmail||'',s:`Status check: ${D.addr}`,
+   b:`Hi ${P.lender||'there'},\n\nChecking in on ${D.buyer}'s loan for ${D.addr}. The buyer approval deadline is ${dDate(D,'fin')} and closing is ${dDate(D,'cls')}. Could you share the appraisal status and anything still needed from the buyer?${sig}`},
+  {n:'Title commitment and survey: title',to:P.titleEmail||'',s:`Title commitment and survey: ${D.addr}`,
+   b:`Hello ${P.title||'team'},\n\nFor ${D.addr}, could you confirm when the title commitment and survey will be delivered? Under the contract the commitment is due ${dDate(D,'tc')}. Closing is set for ${dDate(D,'cls')}.${sig}`},
+  {n:'Closing details: buyer',to:P.buyerEmail||'',s:`Closing day details: ${D.addr}`,
+   b:`Hi ${String(D.buyer).split(/[ &]/)[0]},\n\nWe close on ${dDate(D,'cls')}${P.title?' at '+P.title:''}. Bring a government photo ID. Our final walkthrough is ${dDate(D,'walk')}.\n\nYour closing funds will be wired: call the title company at a known number to confirm the wiring instructions before sending.${sig}`},
+  {n:'Congratulations and review request',to:P.buyerEmail||'',s:`Congratulations on ${D.addr}!`,
+   b:`Hi ${String(D.buyer).split(/[ &]/)[0]},\n\nCongratulations on your new home! It was a pleasure working with you. If you have a minute, a short review would mean a lot and helps other families find me.${sig}`}];}
+function fillEmail(){const D=curDeal();if(!D)return;const E=emails(D)[+($('#emSel').value||0)];$('#emTo').value=E.to;$('#emSub').value=E.s;$('#emBody').value=E.b;mailLink()}
+function mailLink(){$('#emOpen').href='mailto:'+encodeURIComponent($('#emTo').value).replace(/%2C/g,',')+'?subject='+encodeURIComponent($('#emSub').value)+'&body='+encodeURIComponent($('#emBody').value)}
+function renderDealX(){
+  if(!S)return;const D=curDeal();if(!D)return;ensureDX(D);const tab=S.dealTab||'timeline';
+  document.querySelectorAll('[data-dt]').forEach(a=>a.dataset.dt===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.querySelectorAll('[data-dp]').forEach(d=>d.hidden=d.dataset.dp!==tab);
+  const ph=[...new Set(D.tasks.map(t=>t.ph))];const dn=D.tasks.filter(t=>t.done).length;$('#taskCount').textContent=dn+' of '+D.tasks.length+' done';
+  $('#taskList').innerHTML=ph.map(p=>`<p class="phase">${esc(p)}</p>`+D.tasks.filter(t=>t.ph===p).map(t=>`<label class="task${t.done?' done':''}"><input type="checkbox" data-tk="${esc(t.id)}"${t.done?' checked':''}><span>${esc(t.t)}</span><button type="button" class="x" data-tkrm="${esc(t.id)}" aria-label="Remove task">×</button></label>`).join('')).join('');
+  $('#docList').innerHTML=D.docs.length?D.docs.map(d=>`<li class="doc"><span><b>${esc(d.name)}</b><br><span class="note">${(d.size/1024).toFixed(0)} KB · ${esc(new Date(d.at).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</span></span><button type="button" data-docdl="${esc(d.id)}">Download</button><button type="button" class="x" data-docrm="${esc(d.id)}" aria-label="Delete ${esc(d.name)}">×</button></li>`).join(''):'<li><span></span><span class="note">No documents yet.</span><span></span></li>';
+  document.querySelectorAll('[data-pk]').forEach(el=>{if(document.activeElement!==el)el.value=D.parties[el.dataset.pk]||''});
+  const cur=+($('#emSel').value||0);$('#emSel').innerHTML=emails(D).map((E,i)=>`<option value="${i}"${i===cur?' selected':''}>${esc(E.n)}</option>`).join('');fillEmail();
+}
+async function addDoc(D,file){const id=uid();DOCS[id]=file;D.docs.push({id,name:file.name,size:file.size,type:file.type,at:Date.now()});try{await idb.put('doc:'+id,file)}catch(_){}}
+document.addEventListener('click',async e=>{if(!S)return;const dt=e.target.closest('[data-dt]');if(dt){e.preventDefault();S.dealTab=dt.dataset.dt;save();renderDealX();return}
+  const D=curDeal();if(!D)return;
+  const rm=e.target.closest('[data-tkrm]');if(rm){e.preventDefault();D.tasks=D.tasks.filter(t=>t.id!==rm.dataset.tkrm);save();renderDealX()}
+  const dd=e.target.closest('[data-docdl]');if(dd){const d=D.docs.find(x=>x.id===dd.dataset.docdl);let b=DOCS[d.id];if(!b){try{b=await idb.get('doc:'+d.id)}catch(_){}}if(b)dl(b,d.name);else toast('That file is no longer in this browser')}
+  const dr=e.target.closest('[data-docrm]');if(dr){D.docs=D.docs.filter(x=>x.id!==dr.dataset.docrm);delete DOCS[dr.dataset.docrm];idb.del('doc:'+dr.dataset.docrm).catch(()=>{});save();renderDealX()}});
+document.addEventListener('change',e=>{if(!S)return;const t=e.target,D=curDeal();if(!D)return;
+  if(t.dataset.tk){const k=D.tasks.find(x=>x.id===t.dataset.tk);k.done=t.checked;save();renderDealX()}
+  if(t.id==='emSel')fillEmail()});
+document.addEventListener('input',e=>{if(!S)return;const t=e.target,D=curDeal();if(!D)return;
+  if(t.dataset.pk){D.parties[t.dataset.pk]=t.value.trim();save();clearTimeout(renderDealX.h);renderDealX.h=setTimeout(fillEmail,250)}
+  if(['emTo','emSub','emBody'].includes(t.id))mailLink()});
+$('#taskForm').addEventListener('submit',()=>{const D=curDeal(),v=$('#taskNew').value.trim();if(!D||!v)return;D.tasks.push({id:uid(),ph:'My tasks',t:v,done:false});$('#taskNew').value='';save();renderDealX()});
+$('#docIn').addEventListener('change',async e=>{const D=curDeal(),fs=[...e.target.files];e.target.value='';if(!D||!fs.length)return;for(const f of fs)await addDoc(D,f);log(fs.length+' document'+(fs.length>1?'s':'')+' added · '+D.addr);save();renderDealX();toast('Documents added')});
+$('#emCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#emSub').value+'\n\n'+$('#emBody').value);toast('Email copied')}catch(_){$('#emBody').select();toast('Select all and copy')}});
+const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+const icsD=d=>iso(d).replace(/-/g,'');
+$('#icsBtn').addEventListener('click',()=>{const D=curDeal();if(!D)return;const st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const ev=items(D).map(i=>['BEGIN:VEVENT','UID:'+i.id+'-'+D.id+'@listtoclose','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+icsD(i.d),'DTEND;VALUE=DATE:'+icsD(addD(i.d,1)),'SUMMARY:'+icsEsc(i.name+' · '+D.addr),'DESCRIPTION:'+icsEsc(i.ref+' · '+i.who),'BEGIN:VALARM','TRIGGER:-P2D','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(i.name),'END:VALARM','END:VEVENT'].join('\r\n'));
+  dl(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ListToClose//EN','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n')],{type:'text/calendar'}),'Deadlines - '+safeName(D.addr)+'.ics');toast('Calendar file downloaded')});
+$('#cpBtn').addEventListener('click',()=>{const D=curDeal();if(!D)return;const L=items(D),dn=L.filter(i=>st(D,i)==='done').length,u=S.user,ph=S.pitch.phone||'',ac=S.pitch.accent||'#cf3519';
+  const rows=L.map(i=>{const s=st(D,i);return `<li class="${s}"><span class="d">${esc(md(i.d))}</span><span>${esc(i.name)}</span><span class="s">${s==='done'?'Done':'Upcoming'}</span></li>`}).join('');
+  const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(D.addr)} · your home purchase</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#17171a;background:#f5f2ed}main{max-width:560px;margin:0 auto;padding:28px 18px}.card{background:#fff;border-radius:20px;padding:22px;margin-bottom:14px}h1{font-size:28px;line-height:1.1;margin:4px 0 2px}.bar{height:12px;background:#ece6dc;border-radius:99px;overflow:hidden;margin:14px 0 6px}.bar i{display:block;height:100%;width:${Math.round(dn/L.length*100)}%;background:#1c8457}ul{list-style:none;padding:0;margin:0}li{display:grid;grid-template-columns:4.5em 1fr auto;gap:10px;padding:10px 0;border-top:1px solid #ece6dc}.d{font-weight:700}.s{font-size:13px;color:#6b665e}li.done span{color:#8a857c}li.done .s{color:#1c8457;font-weight:700}a{display:inline-block;margin:6px 8px 0 0;background:${ac};color:#fff;text-decoration:none;padding:12px 18px;border-radius:99px;font-weight:600}</style></head><body><main>
+<div class="card"><p style="margin:0;color:#6b665e">Your home purchase</p><h1>${esc(D.addr)}</h1><p style="margin:0;color:#6b665e">${esc(D.city)}</p><div class="bar"><i></i></div><p style="margin:0">${dn} of ${L.length} steps done · closing ${esc(fmt(L[L.length-1].d))}</p></div>
+<div class="card"><ul>${rows}</ul></div><div class="card"><b>${esc(u.name)}</b><br><span style="color:#6b665e">${esc(u.brok||'')}</span><br>${ph?`<a href="tel:${esc(ph.replace(/[^\d+]/g,''))}">Call ${esc(ph)}</a>`:''}<a href="mailto:${esc(u.email)}">Email me</a><p style="font-size:13px;color:#8a857c;margin:12px 0 0">Updated ${esc(new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}))}</p></div></main></body></html>`;
+  dl(new Blob([html],{type:'text/html'}),safeName(D.addr)+' - status.html');toast('Client page downloaded')});
+
 /* ---------- router ---------- */
-const VIEWS=['start','home','upload','deal','pitch'];
+const VIEWS=['start','home','upload','deal','pitch','listings','market'];
 function renderStart(){const D=S.deals.filter(d=>!d.sample).length;$('#startHello').textContent='What would you like to do today, '+String(S.user.name).split(' ')[0]+'?';$('#startMeta').textContent=D?'· '+D+' deal'+(D>1?'s':'')+' in progress':''}
-function renderAll(){renderStart();renderHome();renderUploads();renderDeal();renderDeck();renderPitchForm();markDot();
+function renderAll(){renderListings();renderStart();renderHome();renderUploads();renderDeal();renderDeck();renderPitchForm();markDot();
   $('#u-name').textContent=S.user.name;$('#u-brok').textContent=S.user.brok||'';$('#u-av').textContent=String(S.user.name).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()}
 function route(){
   if(!S||!S.user){$('#v-login').hidden=false;$('#app').hidden=true;return}
   $('#v-login').hidden=true;$('#app').hidden=false;
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'start';
   VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v;const n=$('#n-'+x);x===v?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current')});
-  window.scrollTo(0,0);markDot();
+  window.scrollTo(0,0);markDot();if(v==='market')renderMarket();if(v==='listings')renderListings();if(v==='deal')renderDealX();
 }
 window.addEventListener('hashchange',route);
 
@@ -807,12 +1203,12 @@ document.addEventListener('change',e=>{const t=e.target;if(!S)return;
     save();renderDeal();renderHome()}
   else if(t.id==='dealSel'){S.cur=t.value;save();renderDeal()}
   else if(t.id==='pf-deal'&&t.value){const D=S.deals.find(d=>d.id===t.value);if(D){pitchFromDeal(D);renderPitchForm();renderDeck();renderHome();toast('Presentation started from '+D.addr)}}});
-document.addEventListener('click',e=>{if(!S)return;const a=e.target.closest('[data-open]');if(a){S.cur=a.dataset.open;save();renderDeal()}
+document.addEventListener('click',e=>{if(!S)return;const lo=e.target.closest('[data-lsopen]');if(lo){S.curL=lo.dataset.lsopen;save()}const a=e.target.closest('[data-open]');if(a){S.cur=a.dataset.open;save();renderDeal()}
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.rm){S.pitch.comps.splice(+b.dataset.rm,1);renderPitchForm();renderDeck();save()}
   else if(b.dataset.go){goSlide(+b.dataset.go)}});
 $('#addc').addEventListener('click',()=>{S.pitch.comps.push({addr:'New comp',sqft:1800,price:500000,dom:''});renderPitchForm();renderDeck();save()});
-$('#won').addEventListener('click',()=>{S.listings.unshift({addr:S.pitch.addr,at:Date.now()});S.pitchStage='won';log('Listing won · '+S.pitch.addr);save();renderHome();toast('Won! '+S.pitch.addr+' moved to Listed');location.hash='#home'});
+$('#won').addEventListener('click',()=>{listingFromPitch();renderAll();toast('Won! '+S.pitch.addr+' is now in Listings');location.hash='#listings'});
 $('#usePitch').addEventListener('click',()=>{const D=curDeal();if(!D)return;pitchFromDeal(D);renderPitchForm();renderDeck();renderHome();location.hash='#pitch'});
 $('#delDeal').addEventListener('click',()=>{const b=$('#delDeal'),D=curDeal();if(!D)return;
   if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Tap again to delete';return}
@@ -927,7 +1323,7 @@ async function handleFile(f){
     const D={id:uid(),addr:clean(x.address)||'New deal',city:clean(x.city)||'',price:isNum(x.price)?x.price:0,buyer:clean(x.buyer)||'Buyer',seller:clean(x.seller)||'Seller',
       eff:isDate(x.effectiveDate)?x.effectiveDate:iso(today),opt:isNum(x.optionDays)?x.optionDays:7,fee:isNum(x.optionFee)?x.optionFee:0,em:isNum(x.earnestMoney)?x.earnestMoney:0,
       fin:isNum(x.financingDays)?x.financingDays:21,survey:isNum(x.surveyDays)?x.surveyDays:5,close:isDate(x.closingDate)?x.closingDate:iso(addD(today,30)),done:{eff:true},file:f.name,created:Date.now(),extract:Object.assign({},x,{by})};
-    S.deals=S.deals.filter(d=>!d.sample);S.deals.unshift(D);S.cur=D.id;log('Contract uploaded · '+D.addr);save();
+    S.deals=S.deals.filter(d=>!d.sample);S.deals.unshift(D);S.cur=D.id;ensureDX(D);await addDoc(D,f);log('Contract uploaded · '+D.addr);save();
     renderAll();m.textContent='Drop the signed contract here';toast(found+' of 6 key terms read · deal created');location.hash='#deal';
   }catch(err){
     const c=err&&err.code;m.textContent=c==='not_granted'?'Claude access was not allowed. Try again.':c==='rate_limited'?'Too many requests. Wait a minute and try again.':(err&&err.message)||'Could not read this file.';
@@ -937,7 +1333,7 @@ async function handleFile(f){
 /* ---------- boot ---------- */
 S=load();if(S&&(!S.user||!S.signedIn))S=null;
 {const p=load();if(!S&&p&&p.user){$('#li-name').value=p.user.name||'';$('#li-email').value=p.user.email||'';$('#li-brok').value=p.user.brok||''}}
-if(S){S.deals=S.deals||[];S.activity=S.activity||[];S.listings=S.listings||[];S.pitch=Object.assign(defaultPitch(),S.pitch||{});renderAll();loadGallery()}
+if(S){S.deals=S.deals||[];S.activity=S.activity||[];S.listings=S.listings||[];S.pitch=Object.assign(defaultPitch(),S.pitch||{});S.listings=S.listings.map(l=>l.prep?l:Object.assign(newListing(l.addr,'',0),{at:l.at}));renderAll();loadGallery()}
 route();
 }
 </script>
