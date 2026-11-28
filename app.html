@@ -245,6 +245,29 @@ textarea{display:block;width:100%;margin-top:4px;font:16px/1.45 Inter,system-ui;
 select{font:16px Inter,system-ui;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
 .empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
 .danger{color:var(--late);border-color:var(--late)}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:8px}
+.sv{display:flex;flex-direction:column;gap:8px;padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s;min-height:300px}
+.sv:hover{border-color:var(--red);transform:translateY(-3px)}
+.sv svg{width:150px;height:100px;margin-bottom:10px}
+.sv b{font:800 28px/1.1 Archivo,system-ui;letter-spacing:-.02em}
+.sv span{color:var(--mute);font-size:17px;max-width:30em}
+.sv em{font-style:normal;margin-top:auto;align-self:flex-start;background:var(--red);color:#fff;font-weight:600;padding:12px 20px;border-radius:999px}
+@media(max-width:700px){.svc{grid-template-columns:minmax(0,1fr)}.sv{min-height:0}}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:10px}
+.th{position:relative;aspect-ratio:4/3;border-radius:10px;background:#ddd center/cover;overflow:hidden}
+.th .cvb{position:absolute;left:6px;top:6px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.th button{position:absolute;min-height:28px;height:28px;padding:0 9px;font-size:12px;border-radius:999px;background:rgba(0,0,0,.7);color:#fff;border:0}
+.th .rmv{right:6px;top:6px;width:28px;padding:0}
+.th .mkc{left:6px;bottom:6px}
+.gal{position:absolute;left:calc(var(--u)*5.5);right:calc(var(--u)*5.5);top:calc(var(--u)*13.6);bottom:calc(var(--u)*6.8);display:grid;gap:calc(var(--u)*1)}
+.gal div{background:#eee center/cover;border-radius:calc(var(--u)*.9)}
+.gal.g1{grid-template-columns:1fr}
+.gal.g2{grid-template-columns:1fr 1fr}
+.gal.g3{grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr}.gal.g3 div:first-child{grid-row:span 2}
+.gal.g4{grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:1fr 1fr}.gal.g4 div:first-child{grid-row:span 2}.gal.g4 div:last-child{grid-column:span 2}
+.gal.g5{grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:1fr 1fr}.gal.g5 div:first-child{grid-row:span 2}
+.gal.g6{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+
 </style>
 </head>
 <body>
@@ -269,12 +292,13 @@ select{font:16px Inter,system-ui;min-height:44px;padding:0 10px;border-radius:10
 
 <div id="app" hidden>
 <header>
-  <a class="brand" href="#home" aria-label="ListToClose home">
+  <a class="brand" href="#start" aria-label="ListToClose start">
     <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="2" width="3" height="27" rx="1" fill="currentColor"/><rect x="5" y="6" width="22" height="3" rx="1" fill="currentColor"/><rect x="11" y="11" width="16" height="11" rx="2" fill="var(--red)"/><path d="M15 16.5l2.2 2.2 4.5-4.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
     ListToClose
   </a>
   <nav aria-label="Main">
-    <a id="n-home" href="#home">Home</a>
+    <a id="n-start" href="#start">Services</a>
+    <a id="n-home" href="#home">Dashboard</a>
     <a id="n-upload" href="#upload">Upload contract</a>
     <a id="n-deal" href="#deal">Deals</a>
     <a id="n-pitch" href="#pitch">Win the listing</a>
@@ -283,6 +307,27 @@ select{font:16px Inter,system-ui;min-height:44px;padding:0 10px;border-radius:10
 </header>
 
 <main>
+<!-- START -->
+<section id="v-start" hidden>
+  <h1 id="startHello">What would you like to do today?</h1>
+  <p class="sub">Choose a service. You can switch at any time from Services at the top.</p>
+  <div class="svc">
+    <a class="sv" href="#pitch">
+      <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="6" y="10" width="78" height="52" rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><rect x="14" y="18" width="34" height="36" rx="3" fill="var(--red)"/><path d="M54 22h22M54 30h22M54 38h14" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"/><rect x="36" y="22" width="78" height="52" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><path d="M48 60l12-14 9 9 7-6 14 11z" fill="var(--red)"/><circle cx="96" cy="36" r="5" fill="var(--warn)"/></svg>
+      <b>Build a listing presentation</b>
+      <span>House photos, comps, pricing and a seller net sheet, exported as a ready PDF to win the listing.</span>
+      <em>Start a presentation</em>
+    </a>
+    <a class="sv" href="#upload">
+      <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="22" y="4" width="54" height="72" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><path d="M32 18h34M32 28h34M32 38h24M32 48h30" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"/><rect x="62" y="30" width="52" height="40" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><path d="M72 44h32M72 56h20" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="104" cy="56" r="6" fill="var(--ok)"/></svg>
+      <b>Read a contract</b>
+      <span>Upload the signed TREC contract. Every deadline is read, scheduled and tracked to the closing table.</span>
+      <em>Upload a contract</em>
+    </a>
+  </div>
+  <p style="margin-top:22px"><a href="#home" style="font-weight:600;color:var(--ink)">Go to my dashboard</a> <span class="note" id="startMeta"></span></p>
+</section>
+
 <!-- HOME -->
 <section id="v-home" hidden>
   <h1 id="hello"></h1>
@@ -380,7 +425,8 @@ select{font:16px Inter,system-ui;min-height:44px;padding:0 10px;border-radius:10
       </div>
 
       <h2 style="margin-top:22px">The home</h2>
-      <label class="upl" for="f-photo"><input type="file" id="f-photo" accept="image/*" data-img="photo"><span>Home photo, shown on the cover</span><em id="st-photo">Add</em></label>
+      <label class="upl" for="f-gal"><input type="file" id="f-gal" accept="image/*" multiple><span>House photos, up to 12. The first is the cover.</span><em id="st-gal">Add photos</em></label>
+      <div class="thumbs" id="thumbs"></div>
       <label class="f" for="f-addr">Street address<input type="text" id="f-addr" data-k="addr"></label>
       <label class="f" for="f-city">City, state, ZIP<input type="text" id="f-city" data-k="city"></label>
       <label class="f" for="f-client">Prepared for<input type="text" id="f-client" data-k="client"></label>
@@ -446,7 +492,7 @@ let S=null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(_){return false}};
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){return null}};
 const defaultPitch=()=>({addr:'2418 Cedar Elm Ln',city:'Austin, TX 78745',client:'the Nguyen family',beds:3,baths:2,sqft:1860,year:1998,lot:'0.18 acre',sold:24,dom:14,ratio:99.1,
-  accent:'#cf3519',phone:'(512) 555-0148',photo:null,headshot:null,logo:null,
+  accent:'#cf3519',phone:'(512) 555-0148',gallery:[],headshot:null,logo:null,
   bio:'I help South Austin families sell with a clear price, sharp marketing and calm, organized closings. Every deadline after signing is tracked for you.',
   hl:'Updated kitchen with quartz counters\nPrimary suite on the main floor\nLarge shaded backyard\nWalk to Cedar Elm Park\nTop-rated elementary nearby',
   comm:5.5,cc:1.5,payoff:210000,
@@ -546,45 +592,50 @@ const house=`<svg viewBox="0 0 300 240" preserveAspectRatio="xMidYMax meet" aria
 const ACCENTS=[['#cf3519','Signal red'],['#1d3557','Harbor navy'],['#1f5f4a','Live oak green'],['#17171a','Charcoal']];
 function calc(){const P=S.pitch,c=P.comps.filter(x=>x.sqft>0&&x.price>0);const pp=c.length?c.reduce((s,x)=>s+x.price/x.sqft,0)/c.length:0;const sug=Math.round(pp*P.sqft/1000)*1000;
   const dom=c.filter(x=>x.dom>0);return{c,pp,sug,lo:Math.round(sug*.97/5000)*5000,hi:Math.round(sug*1.03/5000)*5000,mx:Math.max(1,...c.map(x=>x.price/x.sqft)),avgDom:dom.length?Math.round(dom.reduce((s,x)=>s+x.dom,0)/dom.length):null}}
-const SL=['Cover','About','Home','Market','Price','Marketing','Timeline','Net sheet','Next'];
+let SL=['Cover','About','Home','Market','Price','Marketing','Timeline','Net sheet','Next'];
+const IMG={};
+const gal=()=>(S.pitch.gallery||[]).map(id=>IMG[id]).filter(Boolean);
+const tourSets=()=>{const t=gal().slice(1);return t.length?[t.slice(0,5)].concat(t.length>5?[t.slice(5,11)]:[]):[]};
+const slideLabels=()=>{const n=tourSets().length;return ['Cover','About','Home'].concat(n>1?['Photos','Photos 2']:n?['Photos']:[],['Market','Price','Marketing','Timeline','Net sheet','Next'])};
 const ICON={cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',meg:'<path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',web:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>',door:'<path d="M6 20V4h12v16M3 20h18"/><circle cx="14.5" cy="12" r="1"/>',tgt:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',rep:'<path d="M5 20V10M10 20V5M15 20v-7M20 20V8"/>'};
 const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 const initials=n=>String(n||'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
 const bg=u=>u?` style="background-image:url('${esc(u)}')"`:'';
 function slidesHTML(){
-  const p=S.pitch,u=S.user,k=calc(),N=SL.length,date=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-  const foot=(i,dk)=>`<div class="sf"><span>${esc(p.addr)}</span><span>${esc(u.name)}${u.brok?' · '+esc(u.brok):''}</span><span>${i} / ${N}</span></div>`;
+  const p=S.pitch,u=S.user,k=calc(),N=slideLabels().length,G=gal(),cov=G[0]||null,homeImg=G[1]||G[0]||null;let idx=1;const date=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const foot=()=>{idx++;return `<div class="sf"><span>${esc(p.addr)}</span><span>${esc(u.name)}${u.brok?' · '+esc(u.brok):''}</span><span>${idx} / ${N}</span></div>`};
+  const galSlide=(list,j)=>`<div class="sl"><div class="pad"><p class="lb">Photo tour</p><h3>${j?'More of '+esc(p.addr):'Inside '+esc(p.addr)}</h3></div><div class="gal g${list.length}">${list.map(s=>`<div${bg(s)}></div>`).join('')}</div>${foot()}</div>`;
   const hs=(cls='hs')=>`<span class="${cls}"${bg(p.headshot)}>${p.headshot?'':esc(initials(u.name))}</span>`;
   const logo=p.logo?`<img class="lg" src="${esc(p.logo)}" alt="">`:'';
   const hl=String(p.hl||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6);
   const net=k.sug,comm=net*(+p.comm||0)/100,cc=net*(+p.cc||0)/100,po=+p.payoff||0,proceeds=net-comm-cc-po;
   const fact=(v,l)=>`<div><b>${esc(v)}</b><span>${l}</span></div>`;
   return `
-<div class="sl cv dk"><div class="ph"${p.photo?bg(p.photo):' style="background:linear-gradient(135deg,var(--ac),#141416 70%)"'}></div>${p.photo?'':`<div class="ill">${house}</div>`}<div class="sh"></div>
+<div class="sl cv dk"><div class="ph"${cov?bg(cov):' style="background:linear-gradient(135deg,var(--ac),#141416 70%)"'}></div>${cov?'':`<div class="ill">${house}</div>`}<div class="sh"></div>
  <div class="ct"><p style="font-size:calc(var(--u)*1.3);opacity:.8">Listing presentation · ${esc(date)}</p>${logo?`<div style="margin-top:calc(var(--u)*1.6)">${logo}</div>`:''}
  <p class="ttl">${esc(p.addr)}</p><div class="rl"></div><p style="font-size:calc(var(--u)*1.8)">${esc(p.city)}</p><p style="font-size:calc(var(--u)*1.35);opacity:.8;margin-top:calc(var(--u)*.6)">Prepared for ${esc(p.client)}</p>
  <div class="ag">${hs()}<div><b style="font:800 calc(var(--u)*1.8)/1.2 Archivo,system-ui;display:block">${esc(u.name)}</b><span style="font-size:calc(var(--u)*1.3);opacity:.8">${esc(u.brok)}${p.phone?' · '+esc(p.phone):''}</span></div></div></div></div>
 
 <div class="sl"><div class="two"><div class="lf"${bg(p.headshot)}>${p.headshot?'':`<span class="bigini">${esc(initials(u.name))}</span>`}</div><div class="rt2">
  <p class="lb">Your agent</p><h3>Meet ${esc(u.name)}</h3><p style="font-size:calc(var(--u)*1.6);max-width:36em;color:#3d3a35">${esc(p.bio)}</p>
- <div class="stt"><div><b>${esc(p.sold)}</b><span>homes sold, last 12 months</span></div><div><b>${esc(p.dom)}</b><span>average days on market</span></div><div><b>${esc(p.ratio)}%</b><span>of list price, on average</span></div></div></div></div>${foot(2)}</div>
+ <div class="stt"><div><b>${esc(p.sold)}</b><span>homes sold, last 12 months</span></div><div><b>${esc(p.dom)}</b><span>average days on market</span></div><div><b>${esc(p.ratio)}%</b><span>of list price, on average</span></div></div></div></div>${foot()}</div>
 
-<div class="sl">${p.photo?`<div class="two"><div class="lf"${bg(p.photo)}></div><div class="rt2">`:'<div class="pad">'}
+<div class="sl">${homeImg?`<div class="two"><div class="lf"${bg(homeImg)}></div><div class="rt2">`:'<div class="pad">'}
  <p class="lb">The home</p><h3>${esc(p.addr)}</h3>
  <div class="facts">${fact(p.beds,'bedrooms')}${fact(p.baths,'bathrooms')}${fact(Number(p.sqft||0).toLocaleString('en-US'),'square feet')}${fact(p.year,'year built')}${fact(p.lot||'—','lot size')}${fact(k.pp?money(k.pp):'—','area $ / sq ft')}</div>
- ${hl.length?`<ul class="hl">${hl.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}${p.photo?'</div></div>':'</div>'}${foot(3)}</div>
-
+ ${hl.length?`<ul class="hl">${hl.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}${homeImg?'</div></div>':'</div>'}${foot()}</div>
+${tourSets().map((s,j)=>galSlide(s,j)).join('')}
 <div class="sl"><div class="pad"><p class="lb">Market snapshot</p><h3>What homes like yours sold for</h3>
  <table class="tb"><thead><tr><th>Recently sold</th><th class="n">Sq ft</th><th class="n">Sold price</th><th class="n">$ / sq ft</th><th class="n">Days on market</th></tr></thead><tbody>
  ${k.c.map(x=>`<tr><td>${esc(x.addr)}</td><td class="n">${Number(x.sqft).toLocaleString('en-US')}</td><td class="n">${money(x.price)}</td><td class="n">${money(x.price/x.sqft)}</td><td class="n">${x.dom>0?esc(x.dom):'—'}</td></tr>`).join('')}
- <tr class="av"><td>Average of ${k.c.length} sales</td><td class="n"></td><td class="n">${k.c.length?money(k.c.reduce((s,x)=>s+x.price,0)/k.c.length):'—'}</td><td class="n">${money(k.pp)}</td><td class="n">${k.avgDom??'—'}</td></tr></tbody></table></div>${foot(4)}</div>
+ <tr class="av"><td>Average of ${k.c.length} sales</td><td class="n"></td><td class="n">${k.c.length?money(k.c.reduce((s,x)=>s+x.price,0)/k.c.length):'—'}</td><td class="n">${money(k.pp)}</td><td class="n">${k.avgDom??'—'}</td></tr></tbody></table></div>${foot()}</div>
 
 <div class="sl"><div class="pad"><p class="lb">Pricing strategy</p><h3>Where we list ${esc(p.addr)}</h3>
  <div class="prc"><div><p class="mu">Suggested list price</p><p class="p">${money(k.sug)}</p><p style="font-size:calc(var(--u)*1.45)">${money(k.pp)} per sq ft, the average of ${k.c.length} nearby sales, applied to ${Number(p.sqft||0).toLocaleString('en-US')} sq ft. The range allows for condition and timing.</p></div>
  <div><div class="rg"><i style="left:8%"></i><i style="left:50%;border-color:var(--ac)"></i><i style="left:92%"></i>
   <span class="tp" style="left:8%"><b>${money(k.lo)}</b><br>low</span><span class="tp" style="left:50%"><b style="color:var(--ac)">${money(k.sug)}</b><br>list</span><span class="tp" style="left:92%"><b>${money(k.hi)}</b><br>high</span></div>
   <div class="bars">${k.c.map(x=>`<div class="r2"><span>${esc(x.addr)}</span><span class="tk"><i style="width:${(x.price/x.sqft/k.mx*100).toFixed(1)}%"></i></span><em>${money(x.price/x.sqft)}</em></div>`).join('')}
-  <div class="r2 me"><span><b>${esc(p.addr)}</b></span><span class="tk"><i style="width:${(k.pp/k.mx*100).toFixed(1)}%"></i></span><em style="color:var(--ac)">${money(k.pp)}</em></div></div></div></div></div>${foot(5)}</div>
+  <div class="r2 me"><span><b>${esc(p.addr)}</b></span><span class="tk"><i style="width:${(k.pp/k.mx*100).toFixed(1)}%"></i></span><em style="color:var(--ac)">${money(k.pp)}</em></div></div></div></div></div>${foot()}</div>
 
 <div class="sl"><div class="pad"><p class="lb">Marketing plan</p><h3>How we'll bring buyers to ${esc(p.addr)}</h3><div class="mk2">
  <div>${ic('cam')}<b>Professional photos & 3D tour</b><span>Shot in week one, with twilight exteriors and a floor plan.</span></div>
@@ -592,7 +643,7 @@ function slidesHTML(){
  <div>${ic('web')}<b>MLS & syndication</b><span>Live on Zillow, Realtor.com, Redfin and every brokerage site.</span></div>
  <div>${ic('door')}<b>Open house weekend</b><span>Saturday and Sunday of the first week, with follow-up on every visitor.</span></div>
  <div>${ic('tgt')}<b>Targeted buyer ads</b><span>Paid social aimed at buyers searching ${esc(String(p.city).split(',')[0])}.</span></div>
- <div>${ic('rep')}<b>Weekly seller report</b><span>Showings, feedback and online views, every Monday.</span></div></div></div>${foot(6)}</div>
+ <div>${ic('rep')}<b>Weekly seller report</b><span>Showings, feedback and online views, every Monday.</span></div></div></div>${foot()}</div>
 
 <div class="sl"><div class="pad"><p class="lb">Timeline</p><h3>From signing to sold</h3><div class="tln">
  <div><small>Week 1</small><b>Prepare</b><span>Staging advice, repairs, photography</span></div>
@@ -600,20 +651,20 @@ function slidesHTML(){
  <div class="k"><small>Week 2</small><b>Go live</b><span>MLS, open house, buyer ads</span></div>
  <div><small>Weeks 2–4</small><b>Offers</b><span>Showings, negotiation, best terms</span></div>
  <div class="k"><small>Day 0</small><b>Under contract</b><span>Every deadline tracked for you</span></div>
- <div><small>30–45 days</small><b>Closing</b><span>Keys handed over, funds wired</span></div></div></div>${foot(7)}</div>
+ <div><small>30–45 days</small><b>Closing</b><span>Keys handed over, funds wired</span></div></div></div>${foot()}</div>
 
 <div class="sl"><div class="pad"><p class="lb">Seller net sheet</p><h3>What you could walk away with</h3><div class="net">
  <table class="tb"><tbody><tr><td>Sale price (suggested list)</td><td class="n">${money(net)}</td></tr><tr><td>Commission (${esc(p.comm)}%)</td><td class="n">− ${money(comm)}</td></tr>
  <tr><td>Title and closing costs (est. ${esc(p.cc)}%)</td><td class="n">− ${money(cc)}</td></tr><tr><td>Mortgage payoff</td><td class="n">− ${money(po)}</td></tr></tbody></table>
- <div class="tot"><p style="opacity:.75">Estimated net proceeds</p><b>${money(proceeds)}</b><p style="font-size:calc(var(--u)*1.15);opacity:.7">An estimate for discussion. Final figures come from the title company's settlement statement.</p></div></div></div>${foot(8)}</div>
+ <div class="tot"><p style="opacity:.75">Estimated net proceeds</p><b>${money(proceeds)}</b><p style="font-size:calc(var(--u)*1.15);opacity:.7">An estimate for discussion. Final figures come from the title company's settlement statement.</p></div></div></div>${foot()}</div>
 
 <div class="sl"><div class="pad" style="display:flex;flex-direction:column"><p class="lb">Next steps</p><h3>Let's get ${esc(p.addr)} sold</h3><div class="nx">
  <div><span>Today</span><b>Sign the listing agreement</b><span>We agree on price, terms and launch date.</span></div>
  <div><span>This week</span><b>Prepare and photograph</b><span>I coordinate staging, repairs and the photo shoot.</span></div>
  <div><span>Next week</span><b>Go live</b><span>Coming soon, then MLS, open house and ads.</span></div></div>
- <div class="ctc">${hs()}<div style="flex:1"><b>${esc(u.name)}</b><span class="mu">${esc(u.brok)}</span><p style="margin-top:calc(var(--u)*.4)">${p.phone?esc(p.phone)+' · ':''}${esc(u.email)}</p></div>${logo}</div></div>${foot(9)}</div>`;
+ <div class="ctc">${hs()}<div style="flex:1"><b>${esc(u.name)}</b><span class="mu">${esc(u.brok)}</span><p style="margin-top:calc(var(--u)*.4)">${p.phone?esc(p.phone)+' · ':''}${esc(u.email)}</p></div>${logo}</div></div>${foot()}</div>`;
 }
-function renderDeck(){const deck=$('#deck'),sl=deck.scrollLeft;deck.style.setProperty('--ac',S.pitch.accent);deck.innerHTML=slidesHTML();deck.scrollLeft=sl;sizeDeck()}
+function renderDeck(){SL=slideLabels();const deck=$('#deck'),sl=deck.scrollLeft;deck.style.setProperty('--ac',S.pitch.accent);deck.innerHTML=slidesHTML();deck.scrollLeft=sl;sizeDeck()}
 const sizeDeck=()=>{const d=$('#deck');if(d.clientWidth)d.style.setProperty('--u',(d.clientWidth/100)+'px')};
 const deckRO=new ResizeObserver(sizeDeck);deckRO.observe($('#deck'));
 function renderPitchForm(){
@@ -621,7 +672,9 @@ function renderPitchForm(){
   document.querySelectorAll('[data-k]').forEach(el=>{if(document.activeElement!==el)el.value=P[el.dataset.k]??''});
   $('#pf-deal').innerHTML='<option value="">Choose a deal…</option>'+S.deals.map(d=>`<option value="${esc(d.id)}">${esc(d.addr)}</option>`).join('');
   $('#swatches').innerHTML=ACCENTS.map(a=>`<button type="button" role="radio" aria-checked="${P.accent===a[0]}" aria-label="${a[1]}" data-acc="${a[0]}" style="background:${a[0]}"></button>`).join('');
-  ['photo','headshot','logo'].forEach(k=>{$('#st-'+k).textContent=P[k]?'Remove':'Add'});
+  ['headshot','logo'].forEach(k=>{$('#st-'+k).textContent=P[k]?'Remove':'Add'});
+  const ids=(P.gallery||[]).filter(id=>IMG[id]);$('#st-gal').textContent=ids.length?ids.length+' of 12 · Add more':'Add photos';
+  $('#thumbs').innerHTML=ids.map((id,i)=>`<div class="th"${bg(IMG[id])}>${i?`<button type="button" class="mkc" data-cov="${esc(id)}">Make cover</button>`:'<span class="cvb">Cover</span>'}<button type="button" class="rmv" data-rmg="${esc(id)}" aria-label="Remove photo ${i+1}">×</button></div>`).join('');
   $('#comps').innerHTML=P.comps.map((c,i)=>`<tr><td><input type="text" aria-label="Comp ${i+1} address" data-ci="${i}" data-cf="addr" value="${esc(c.addr)}"></td><td><input type="number" aria-label="Comp ${i+1} sq ft" data-ci="${i}" data-cf="sqft" value="${esc(c.sqft)}"></td><td><input type="number" aria-label="Comp ${i+1} sold price" data-ci="${i}" data-cf="price" value="${esc(c.price)}"></td><td><input type="number" aria-label="Comp ${i+1} days on market" data-ci="${i}" data-cf="dom" value="${esc(c.dom??'')}" style="width:4.5em"></td><td><button type="button" class="x" data-rm="${i}" aria-label="Remove comp ${i+1}">×</button></td></tr>`).join('');
   $('#dots').innerHTML=SL.map((s,i)=>`<button type="button" data-go="${i}">${s}</button>`).join('');
 }
@@ -629,6 +682,22 @@ const goSlide=i=>{const d=$('#deck'),s=d.children[i];if(s)d.scrollTo({left:s.off
 const curSlide=()=>{const d=$('#deck');return Math.round(d.scrollLeft/Math.max(1,d.clientWidth+14))};
 const markDot=()=>{const c=curSlide();document.querySelectorAll('#dots button').forEach((b,i)=>b.classList.toggle('on',i===c))};
 function pitchFromDeal(D){Object.assign(S.pitch,{addr:D.addr,city:D.city,client:'the '+String(D.seller).split(/\s+and\s+|\s*&\s*|,/)[0].trim().split(' ').pop()+' family'});S.pitchStage='pitch';save()}
+/* house photos live in IndexedDB; small images in the saved state */
+const idb=(()=>{let dp=null;const open=()=>dp||(dp=new Promise((ok,no)=>{try{const r=indexedDB.open('listtoclose-img',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
+  const tx=(mode,fn)=>open().then(d=>new Promise((ok,no)=>{const t=d.transaction('img',mode),st=t.objectStore('img');const rq=fn(st);t.oncomplete=()=>ok(rq&&rq.result);t.onerror=()=>no(t.error)}));
+  return{put:(k,v)=>tx('readwrite',s=>s.put(v,k)),get:k=>tx('readonly',s=>s.get(k)),del:k=>tx('readwrite',s=>s.delete(k))}})();
+async function loadGallery(){if(!S)return;const P=S.pitch;P.gallery=P.gallery||[];
+  if(P.photo){const id=uid();IMG[id]=P.photo;P.gallery.unshift(id);idb.put(id,P.photo).catch(()=>{});delete P.photo;save()}
+  await Promise.all(P.gallery.filter(id=>!IMG[id]).map(id=>idb.get(id).then(v=>{if(v)IMG[id]=v}).catch(()=>{})));
+  P.gallery=P.gallery.filter(id=>IMG[id]);save();renderDeck();renderPitchForm()}
+$('#f-gal').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!S||!fs.length)return;const P=S.pitch;P.gallery=P.gallery||[];
+  const room=12-P.gallery.length;if(room<=0){toast('You already have 12 photos. Remove one to add another.');return}
+  const note=$('#st-gal');let added=0;
+  for(const f of fs.slice(0,room)){note.textContent='Adding '+(added+1)+' of '+Math.min(fs.length,room)+'…';try{const d=await readImg(f,1600,false);const id=uid();IMG[id]=d;P.gallery.push(id);added++;idb.put(id,d).catch(()=>{})}catch(_){}}
+  save();renderDeck();renderPitchForm();toast(added+' photo'+(added===1?'':'s')+' added'+(fs.length>room?' · the limit is 12':''))});
+document.addEventListener('click',e=>{if(!S)return;const c=e.target.closest('[data-cov]'),r=e.target.closest('[data-rmg]');
+  if(c){const P=S.pitch;P.gallery=[c.dataset.cov].concat(P.gallery.filter(x=>x!==c.dataset.cov));save();renderDeck();renderPitchForm();goSlide(0)}
+  if(r){const id=r.dataset.rmg;S.pitch.gallery=S.pitch.gallery.filter(x=>x!==id);delete IMG[id];idb.del(id).catch(()=>{});save();renderDeck();renderPitchForm()}});
 /* images: resize in the browser so they fit in storage */
 function readImg(file,max,png){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=()=>no();fr.onload=()=>{const im=new Image();im.onerror=()=>no();im.onload=()=>{const r=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);
   const x=c.getContext('2d');if(!png){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL(png?'image/png':'image/jpeg',.84))};im.src=fr.result};fr.readAsDataURL(file)})}
@@ -662,13 +731,14 @@ $('#pdfBtn').addEventListener('click',exportPDF);
 $('#printBtn').addEventListener('click',async()=>{let ps=$('#printStage');if(!ps){ps=document.createElement('div');ps.id='printStage';document.body.appendChild(ps)}ps.style.setProperty('--ac',S.pitch.accent);ps.innerHTML=slidesHTML();await waitImgs(ps);try{window.print()}catch(_){$('#pdfNote').textContent='Printing is blocked here. Use Download PDF.'}});
 
 /* ---------- router ---------- */
-const VIEWS=['home','upload','deal','pitch'];
-function renderAll(){renderHome();renderUploads();renderDeal();renderDeck();renderPitchForm();markDot();
+const VIEWS=['start','home','upload','deal','pitch'];
+function renderStart(){const D=S.deals.filter(d=>!d.sample).length;$('#startHello').textContent='What would you like to do today, '+String(S.user.name).split(' ')[0]+'?';$('#startMeta').textContent=D?'· '+D+' deal'+(D>1?'s':'')+' in progress':''}
+function renderAll(){renderStart();renderHome();renderUploads();renderDeal();renderDeck();renderPitchForm();markDot();
   $('#u-name').textContent=S.user.name;$('#u-brok').textContent=S.user.brok||'';$('#u-av').textContent=String(S.user.name).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()}
 function route(){
   if(!S||!S.user){$('#v-login').hidden=false;$('#app').hidden=true;return}
   $('#v-login').hidden=true;$('#app').hidden=false;
-  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'start';
   VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v;const n=$('#n-'+x);x===v?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current')});
   window.scrollTo(0,0);markDot();
 }
@@ -682,7 +752,7 @@ $('#loginForm').addEventListener('submit',()=>{
   const prev=load();
   S=prev&&prev.user&&prev.user.email===email?prev:{user:null,deals:[sampleDeal()],cur:'sample',pitch:defaultPitch(),pitchStage:'pitch',listings:[],activity:[]};
   const isNew=!(prev&&prev.user&&prev.user.email===email);S.pitch=Object.assign(defaultPitch(),S.pitch||{});S.user={name,email,brok:brok||''};S.signedIn=true;if(isNew){autoDone(S.deals[0]);log('Account created')}
-  save();renderAll();location.hash='#home';route();
+  save();renderAll();loadGallery();location.hash='#start';route();
 });
 $('#signout').addEventListener('click',()=>{if(S){S.signedIn=false;save()}S=null;$('#li-err').textContent='';route()});
 
@@ -827,7 +897,7 @@ async function handleFile(f){
 /* ---------- boot ---------- */
 S=load();if(S&&(!S.user||!S.signedIn))S=null;
 {const p=load();if(!S&&p&&p.user){$('#li-name').value=p.user.name||'';$('#li-email').value=p.user.email||'';$('#li-brok').value=p.user.brok||''}}
-if(S){S.deals=S.deals||[];S.activity=S.activity||[];S.listings=S.listings||[];S.pitch=Object.assign(defaultPitch(),S.pitch||{});renderAll()}
+if(S){S.deals=S.deals||[];S.activity=S.activity||[];S.listings=S.listings||[];S.pitch=Object.assign(defaultPitch(),S.pitch||{});renderAll();loadGallery()}
 route();
 }
 </script>
