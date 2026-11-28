@@ -9,6 +9,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <style>
+
 /* VOICE work tool for US real-estate agents, shipped-product calm
    IDEA the red "For Sale / Sold" yard sign: one brick-red accent on clean white
    PICTURE the live pipeline board, the live listing deck, the live deadline timeline
@@ -139,44 +140,143 @@ td input[type=text],td input[type=number]{padding:6px 8px;min-height:38px;margin
 @media(max-width:860px){.pitch,.deal,.split{grid-template-columns:minmax(0,1fr)}.pitch .prev{order:-1}}
 @media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.col{min-height:0}.slide{aspect-ratio:auto;min-height:300px}.s-cover{flex-direction:column}.s-cover svg{height:150px;flex:none}.sp,.stats{grid-template-columns:minmax(0,1fr)}.mk{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr);align-items:start}.tl li{grid-template-columns:4em 14px minmax(0,1fr);gap:10px}.rt{grid-column:3;flex-direction:row;align-items:center;justify-content:space-between}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.who b{color:var(--ink)}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700}
+.login{min-height:calc(100vh - 0px);display:grid;place-items:center;padding:24px;background:linear-gradient(180deg,var(--panel),var(--bg))}
+.login .box{width:min(420px,100%);background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 30px 60px -40px rgba(0,0,0,.4)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.tabs a{padding:0 16px;min-height:42px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.tabs a[aria-current=page]{background:var(--red);border-color:var(--red);color:#fff}
+.bigdrop{display:block;border:2px dashed var(--line);border-radius:20px;padding:44px 20px;text-align:center;cursor:pointer;background:var(--panel);position:relative}
+.bigdrop:hover,.bigdrop.over{border-color:var(--red)}
+.bigdrop.busy{border-color:var(--warn);animation:pulse 1s ease-in-out infinite}
+.bigdrop input{position:absolute;opacity:0;width:1px;height:1px}
+.bigdrop b{display:block;font:800 22px/1.2 Archivo,system-ui;margin:10px 0 4px}
+.chipline{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--panel);color:var(--mute)}
+select{font:16px Inter,system-ui;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+.danger{color:var(--late);border-color:var(--late)}
 </style>
 </head>
 <body>
+<section id="v-login" hidden>
+  <div class="login">
+    <form class="box" id="loginForm" onsubmit="return false">
+      <div class="brand" style="margin-bottom:18px">
+        <svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="2" width="3" height="27" rx="1" fill="currentColor"/><rect x="5" y="6" width="22" height="3" rx="1" fill="currentColor"/><rect x="11" y="11" width="16" height="11" rx="2" fill="var(--red)"/><path d="M15 16.5l2.2 2.2 4.5-4.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+        ListToClose
+      </div>
+      <h1 style="font-size:32px">Sign in</h1>
+      <p class="sub" style="margin-bottom:6px">Your deals, deadlines and presentations in one place.</p>
+      <label class="f" for="li-name">Full name<input type="text" id="li-name" autocomplete="name" placeholder="Maya Torres"></label>
+      <label class="f" for="li-email">Work email<input type="text" id="li-email" autocomplete="email" placeholder="maya@brokerage.com"></label>
+      <label class="f" for="li-brok">Brokerage<input type="text" id="li-brok" autocomplete="organization" placeholder="Torres Home Group"></label>
+      <p id="li-err" class="note" style="color:var(--late);min-height:20px;margin:8px 0 0"></p>
+      <button type="submit" class="pri" id="li-go" style="width:100%;margin-top:6px">Continue</button>
+      <p class="note" style="margin-top:14px">Beta sign-in: your account and deals are kept in this browser only.</p>
+    </form>
+  </div>
+</section>
+
+<div id="app" hidden>
 <header>
-  <a class="brand" href="#pipeline" aria-label="ListToClose home">
+  <a class="brand" href="#home" aria-label="ListToClose home">
     <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="2" width="3" height="27" rx="1" fill="currentColor"/><rect x="5" y="6" width="22" height="3" rx="1" fill="currentColor"/><rect x="11" y="11" width="16" height="11" rx="2" fill="var(--red)"/><path d="M15 16.5l2.2 2.2 4.5-4.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
     ListToClose
   </a>
   <nav aria-label="Main">
-    <a id="n-pipeline" href="#pipeline">Pipeline</a>
+    <a id="n-home" href="#home">Home</a>
+    <a id="n-upload" href="#upload">Upload contract</a>
+    <a id="n-deal" href="#deal">Deals</a>
     <a id="n-pitch" href="#pitch">Win the listing</a>
-    <a id="n-deal" href="#deal">Deal deadlines</a>
   </nav>
+  <div class="who"><span class="avatar" id="u-av"></span><span><b id="u-name"></b><br><span id="u-brok"></span></span><button type="button" id="signout" style="min-height:36px;padding:0 12px;font-size:13px">Sign out</button></div>
 </header>
 
 <main>
-<section id="v-pipeline">
-  <h1>Good morning, Maya</h1>
-  <p class="sub">Every home you're working, from the first pitch to the closing table.</p>
+<!-- HOME -->
+<section id="v-home" hidden>
+  <h1 id="hello"></h1>
+  <p class="sub">Upload a signed contract and every deadline lands here, on the deal page and on your client's status page.</p>
   <div class="kpis" id="kpis"></div>
+  <div class="tabs" role="tablist" aria-label="Home sections">
+    <a href="#home" aria-current="page">Pipeline</a>
+    <a href="#upload">Upload contract</a>
+    <a href="#deal">All deals</a>
+  </div>
   <div class="board" id="board"></div>
   <div class="split">
-    <div class="panel"><h2>Next 7 days</h2><ul class="list" id="week"></ul></div>
-    <div class="panel"><h2>Seller activity</h2><ul class="list">
-      <li><time>Today</time><span>Nguyen family reopened your pitch for 2418 Cedar Elm Ln</span><span class="note">3rd view</span></li>
-      <li><time>Yesterday</time><span>Pricing slide viewed 5 min, longest section</span><span class="note">Cedar Elm</span></li>
-      <li><time>Mon</time><span>Barton Hills presentation drafted, not sent</span><span class="note">Draft</span></li>
-    </ul></div>
+    <div class="panel"><h2>Next 7 days, all deals</h2><ul class="list" id="week"></ul></div>
+    <div class="panel"><h2>Recent activity</h2><ul class="list" id="activity"></ul></div>
   </div>
-  <p class="note" style="margin-top:14px">Sample agent, homes and clients for this prototype.</p>
 </section>
 
+<!-- UPLOAD -->
+<section id="v-upload" hidden>
+  <h1>Upload a contract</h1>
+  <p class="sub">Drop the executed contract. ListToClose reads it, creates the deal, schedules every deadline and updates your pipeline and client page.</p>
+  <div class="tabs" role="tablist" aria-label="Home sections">
+    <a href="#home">Pipeline</a>
+    <a href="#upload" aria-current="page">Upload contract</a>
+    <a href="#deal">All deals</a>
+  </div>
+  <label class="bigdrop" id="drop">
+    <input type="file" id="file" accept=".pdf,application/pdf,image/*">
+    <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect x="9" y="4" width="28" height="38" rx="4" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M15 14h16M15 20h16M15 26h10" stroke="var(--mute)" stroke-width="2.5" stroke-linecap="round"/><circle cx="34" cy="34" r="9" fill="var(--red)"/><path d="M34 30v8M30 34h8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <b id="dropmsg">Drop the signed contract here</b>
+    <span class="note" id="dropnote">PDF or a photo. Texas TREC 1-4 Family resale contract with its financing addendum.</span>
+  </label>
+  <div class="split">
+    <div class="panel"><h2>What happens next</h2><ol style="margin:0;padding-left:20px;line-height:1.9">
+      <li>Every key term is read: parties, price, earnest money, option, survey, financing, closing.</li>
+      <li>A deal is created and its deadlines scheduled, weekends and holidays moved.</li>
+      <li>The deal joins your pipeline and the Next 7 days list on Home.</li>
+      <li>Your buyers' status page updates as you tick steps off.</li></ol></div>
+    <div class="panel"><h2>Uploaded contracts</h2><ul class="list" id="uploads"></ul></div>
+  </div>
+</section>
+
+<!-- DEAL -->
+<section id="v-deal" hidden>
+  <div class="row" style="justify-content:space-between;margin-bottom:10px">
+    <div class="row"><label for="dealSel" class="note">Deal</label><select id="dealSel"></select></div>
+    <a href="#upload" class="note" style="font-weight:600;color:var(--red)">+ Upload another contract</a>
+  </div>
+  <div id="dealEmpty" class="empty" hidden>No deals yet. <a href="#upload">Upload a contract</a> to create your first deal.</div>
+  <div id="dealBody">
+    <div id="dhead"></div>
+    <div class="deal">
+      <div><ol class="tl" id="tl"></ol>
+        <p class="note" style="margin-top:12px">Deadline math follows Texas TREC 1-4 Family conventions; dates on a weekend or federal holiday move to the next business day. Confirm dates with your broker.</p></div>
+      <div class="stack16">
+        <div class="panel"><h2>Contract terms</h2><div id="xres"></div>
+          <label class="f" for="d-eff">Effective date<input type="date" id="d-eff" data-dk="eff"></label>
+          <div class="g2">
+            <label class="f" for="d-opt">Option days<input type="number" id="d-opt" data-dk="opt" min="0"></label>
+            <label class="f" for="d-fin">Financing days<input type="number" id="d-fin" data-dk="fin" min="0"></label>
+            <label class="f" for="d-survey">Survey days<input type="number" id="d-survey" data-dk="survey" min="0"></label>
+            <label class="f" for="d-em">Earnest money $<input type="number" id="d-em" data-dk="em" min="0"></label>
+          </div>
+          <label class="f" for="d-close">Closing date<input type="date" id="d-close" data-dk="close"></label>
+          <div class="row" style="margin-top:14px"><button type="button" id="usePitch">Use in a listing presentation</button><button type="button" id="delDeal" class="danger">Delete deal</button></div>
+        </div>
+        <div class="panel"><h2>What your buyers see</h2><p class="note" style="margin:0">Their live status page for this deal.</p><div class="phone" id="phone"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PITCH -->
 <section id="v-pitch" hidden>
   <h1>Win the listing</h1>
-  <p class="sub">Type the home's details and your comps. The seller presentation builds itself, and you see exactly what the seller reads after you send it.</p>
+  <p class="sub">Type the home's details and your comps, or start from one of your deals. The seller presentation builds itself.</p>
   <div class="pitch">
     <form class="panel" id="pform" onsubmit="return false">
-      <h2>The home</h2>
+      <label class="f" for="pf-deal" style="margin-top:0">Start from a deal<select id="pf-deal" style="display:block;width:100%;margin-top:4px"></select></label>
+      <h2 style="margin-top:18px">The home</h2>
       <label class="f" for="f-addr">Street address<input type="text" id="f-addr" data-k="addr"></label>
       <label class="f" for="f-city">City, state, ZIP<input type="text" id="f-city" data-k="city"></label>
       <label class="f" for="f-client">Prepared for<input type="text" id="f-client" data-k="client"></label>
@@ -190,60 +290,22 @@ td input[type=text],td input[type=number]{padding:6px 8px;min-height:38px;margin
       <table><thead><tr><th style="text-align:left">Address</th><th style="text-align:left">Sq ft</th><th style="text-align:left">Sold $</th><th></th></tr></thead><tbody id="comps"></tbody></table>
       <button type="button" id="addc" style="margin-top:8px">Add comp</button>
       <h2 style="margin-top:22px">You</h2>
-      <div class="g2">
-        <label class="f" for="f-agent">Agent<input type="text" id="f-agent" data-k="agent"></label>
-        <label class="f" for="f-brok">Brokerage<input type="text" id="f-brok" data-k="brok"></label>
-      </div>
       <div class="g3">
         <label class="f" for="f-sold">Sold, 12 mo<input type="number" id="f-sold" data-k="sold"></label>
         <label class="f" for="f-dom">Avg days<input type="number" id="f-dom" data-k="dom"></label>
         <label class="f" for="f-ratio">Sale/list %<input type="number" id="f-ratio" data-k="ratio" step="0.1"></label>
       </div>
-      <p class="note">Sample figures. Agents enter their own.</p>
+      <p class="note">Enter your own figures; the samples are placeholders.</p>
     </form>
     <div class="prev">
       <div class="deckwrap"><div class="deck" id="deck" tabindex="0" aria-label="Presentation slides"></div></div>
-      <div class="deckbar">
-        <div class="dots" id="dots"></div>
-        <div class="row"><button type="button" id="copy">Copy seller link</button><button type="button" class="pri" id="won">Mark as won</button></div>
-      </div>
-      <div class="panel eng">
-        <h2>What the seller read</h2>
-        <div id="eng"></div>
-        <p class="note">Opened 3 times since Tue 4:12 pm, 11 min in total. Pricing held the most attention, so lead your call with price. Sample tracking data.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="v-deal" hidden>
-  <div id="dhead"></div>
-  <div class="deal">
-    <div><ol class="tl" id="tl"></ol>
-      <p class="note" style="margin-top:12px">Deadline math follows Texas TREC 1-4 Family contract conventions; dates landing on a weekend or federal holiday move to the next business day. Prototype only, agents confirm dates with their broker.</p></div>
-    <div class="stack16">
-      <div class="panel">
-        <h2>Contract</h2>
-        <label class="drop" id="drop"><input type="file" id="file" accept=".pdf,application/pdf,image/*"><b id="dropmsg">Sample contract loaded</b><span class="note" id="dropnote">Upload the executed contract (PDF or a photo). Claude reads it and fills every date below.</span></label>
-        <div id="xres" aria-live="polite"></div>
-        <label class="f" for="d-eff">Effective date<input type="date" id="d-eff" data-dk="eff"></label>
-        <div class="g2">
-          <label class="f" for="d-opt">Option days<input type="number" id="d-opt" data-dk="opt" min="0"></label>
-          <label class="f" for="d-fin">Financing days<input type="number" id="d-fin" data-dk="fin" min="0"></label>
-          <label class="f" for="d-survey">Survey days<input type="number" id="d-survey" data-dk="survey" min="0"></label>
-          <label class="f" for="d-em">Earnest money $<input type="number" id="d-em" data-dk="em" min="0"></label>
-        </div>
-        <label class="f" for="d-close">Closing date<input type="date" id="d-close" data-dk="close"></label>
-      </div>
-      <div class="panel">
-        <h2>What your buyers see</h2>
-        <p class="note" style="margin:0">A live status link instead of "where are we?" texts.</p>
-        <div class="phone" id="phone"></div>
-      </div>
+      <div class="deckbar"><div class="dots" id="dots"></div><div class="row"><button type="button" class="pri" id="won">Mark as won</button></div></div>
+      <p class="note">Seller share links and read tracking arrive with the full launch.</p>
     </div>
   </div>
 </section>
 </main>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -253,8 +315,8 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const money=n=>'$'+Math.round(n||0).toLocaleString('en-US');
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+Number(n||0));return x};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const parse=s=>{const p=String(s).split('-').map(Number);return p.length===3&&p[0]?new Date(p[0],p[1]-1,p[2]):new Date(today)};
 const today=new Date();today.setHours(0,0,0,0);
+const parse=s=>{const p=String(s).split('-').map(Number);return p.length===3&&p[0]?new Date(p[0],p[1]-1,p[2]):new Date(today)};
 const HOL=['2026-11-26','2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24'];
 const roll=d=>{let x=new Date(d),moved=false;while(x.getDay()===0||x.getDay()===6||HOL.includes(iso(x))){x=addD(x,1);moved=true}return{d:x,moved}};
 const md=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
@@ -262,50 +324,97 @@ const wd=d=>d.toLocaleDateString('en-US',{weekday:'short'});
 const fmt=d=>wd(d)+', '+md(d);
 const days=d=>Math.round((d-today)/864e5);
 const rel=d=>{const n=days(d);return n===0?'today':n===1?'tomorrow':n===-1?'yesterday':n>0?'in '+n+' days':-n+' days ago'};
-const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)};
+const uid=()=>Math.random().toString(36).slice(2,9);
 
-const pitch={addr:'2418 Cedar Elm Ln',city:'Austin, TX 78745',client:'the Nguyen family',beds:3,baths:2,sqft:1860,year:1998,agent:'Maya Torres',brok:'Torres Home Group',sold:24,dom:14,ratio:99.1,
-  comps:[{addr:'2390 Cedar Elm Ln',sqft:1790,price:498000},{addr:'6104 Hollow Oak Dr',sqft:1950,price:529500},{addr:'2507 Pecan Grove Rd',sqft:1720,price:471000},{addr:'2211 Juniper Trl',sqft:1905,price:515000}]};
-const deal={addr:'5117 Rosedale Ave',city:'Austin, TX 78756',price:684000,buyer:'Priya & Sam Okafor',seller:'Linda Brandt',eff:iso(addD(today,-5)),opt:7,fee:500,em:6840,fin:21,survey:5,close:iso(addD(today,34)),done:{}};
-const pipe=[
-  {id:'cedar',s:0,addr:'2418 Cedar Elm Ln',meta:'Pitch opened 3× · Nguyen',go:'pitch',flag:1},
-  {id:'barton',s:0,addr:'77 Barton Hills Dr',meta:'Presentation drafted',go:'pitch'},
-  {id:'lake',s:1,addr:'903 Lakeshore Ct',meta:'$612,000 · 12 days on market'},
-  {id:'rose',s:2,addr:'5117 Rosedale Ave',meta:'',go:'deal',flag:1},
-  {id:'kinney',s:2,addr:'1402 Kinney Ave',meta:'Financing approved · title clear'},
-  {id:'river',s:3,addr:'88 Riverbend Rd',meta:'Closed · $455,000'}];
-const STAGES=['Pitching','Listed','Under contract','Closed'];
-const LAB={done:'Done',late:'Overdue',soon:'Due soon',up:'Upcoming'};
+/* ---------- storage ---------- */
+const KEY='listtoclose:v2';
+let S=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){return null}};
+const defaultPitch=()=>({addr:'2418 Cedar Elm Ln',city:'Austin, TX 78745',client:'the Nguyen family',beds:3,baths:2,sqft:1860,year:1998,sold:24,dom:14,ratio:99.1,
+  comps:[{addr:'2390 Cedar Elm Ln',sqft:1790,price:498000},{addr:'6104 Hollow Oak Dr',sqft:1950,price:529500},{addr:'2507 Pecan Grove Rd',sqft:1720,price:471000},{addr:'2211 Juniper Trl',sqft:1905,price:515000}]});
+const sampleDeal=()=>({id:'sample',sample:true,addr:'5117 Rosedale Ave',city:'Austin, TX 78756',price:684000,buyer:'Priya & Sam Okafor',seller:'Linda Brandt',eff:iso(addD(today,-5)),opt:7,fee:500,em:6840,fin:21,survey:5,close:iso(addD(today,34)),done:{},file:null,created:Date.now(),extract:null});
+const log=t=>{S.activity.unshift({t,at:Date.now()});S.activity=S.activity.slice(0,12)};
 
-function items(){
-  const d0=parse(deal.eff),L=[];
+/* ---------- deadlines ---------- */
+function items(D){
+  const d0=parse(D.eff),L=[];
   const add=(id,name,ref,who,raw,noRoll)=>{const r=noRoll?{d:raw,moved:false}:roll(raw);L.push({id,name,ref,who,d:r.d,moved:r.moved})};
   add('eff','Contract effective','Effective date','All parties',d0,1);
-  add('em','Earnest money ('+money(deal.em)+') & option fee ('+money(deal.fee)+') to title','¶5A · within 3 days','Buyer',addD(d0,3));
-  add('opt','Option period ends, 5:00 pm','¶5B · '+deal.opt+' days','Buyer’s agent',addD(d0,deal.opt));
-  add('srv','Survey delivered to buyer','¶6C · '+deal.survey+' days','Seller',addD(d0,deal.survey));
+  add('em','Earnest money ('+money(D.em)+') & option fee ('+money(D.fee)+') to title','¶5A · within 3 days','Buyer',addD(d0,3));
+  add('opt','Option period ends, 5:00 pm','¶5B · '+D.opt+' days','Buyer’s agent',addD(d0,D.opt));
+  add('srv','Survey delivered to buyer','¶6C · '+D.survey+' days','Seller',addD(d0,D.survey));
   const tc=roll(addD(d0,20)).d;
   add('tc','Title commitment delivered','¶6B · 20 days','Title company',addD(d0,20));
   add('obj','Title objections due','¶6D · 5 days after commitment','Buyer’s agent',addD(tc,5));
-  add('apr','Appraisal back (target)','Lender task · 4 days before approval','Lender',addD(d0,deal.fin-4));
-  add('fin','Buyer approval deadline','Financing addendum · '+deal.fin+' days','Lender',addD(d0,deal.fin));
-  const cl=roll(parse(deal.close)).d;
+  add('apr','Appraisal back (target)','Lender task · 4 days before approval','Lender',addD(d0,D.fin-4));
+  add('fin','Buyer approval deadline','Financing addendum · '+D.fin+' days','Lender',addD(d0,D.fin));
+  const cl=roll(parse(D.close)).d;
   add('walk','Final walkthrough','Task · day before closing','Buyer’s agent',addD(cl,-1),1);
   add('cls','Closing & funding','¶9 · closing date','Title company',cl,1);
   return L.sort((a,b)=>a.d-b.d);
 }
-const st=i=>deal.done[i.id]?'done':days(i.d)<0?'late':days(i.d)<=3?'soon':'up';
-items().forEach(i=>{if(i.d<today)deal.done[i.id]=true});
+const st=(D,i)=>D.done[i.id]?'done':days(i.d)<0?'late':days(i.d)<=3?'soon':'up';
+const LAB={done:'Done',late:'Overdue',soon:'Due soon',up:'Upcoming'};
+const autoDone=D=>{D.done={};items(D).forEach(i=>{if(i.d<today)D.done[i.id]=true})};
+const curDeal=()=>S.deals.find(d=>d.id===S.cur)||S.deals[0]||null;
+const isClosed=D=>!!D.done.cls;
 
-function renderPipe(){
-  const L=items(),open=L.filter(i=>st(i)!=='done'),wk=open.filter(i=>days(i.d)<=7);
-  const nx=open[0];pipe.find(p=>p.id==='rose').meta=nx?'Next: '+nx.name+' · '+fmt(nx.d):'All deadlines met';
-  const n=s=>pipe.filter(p=>p.s===s).length;
-  $('#kpis').innerHTML=[[n(0),'Active pitches'],[n(1),'Listings live'],[n(2),'Under contract'],[wk.length,'Deadlines next 7 days',1]].map(k=>`<div class="kpi${k[2]?' hot':''}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
-  $('#board').innerHTML=STAGES.map((s,x)=>`<div class="col"><h3><span>${s}</span><span>${n(x)}</span></h3>${pipe.filter(p=>p.s===x).map(p=>{const tag=p.go?'a':'div';return `<${tag} class="card${p.flag?' flag':''}"${p.go?` href="#${p.go}"`:''}><b>${esc(p.addr)}</b><span>${esc(p.meta)}</span></${tag}>`}).join('')}</div>`).join('');
-  $('#week').innerHTML=wk.length?wk.map(i=>`<li><time>${fmt(i.d)}</time><a href="#deal" style="color:inherit">${esc(i.name)}</a><span class="note">Rosedale</span></li>`).join(''):'<li><span></span><span>Nothing due this week.</span><span></span></li>';
+/* ---------- home ---------- */
+function renderHome(){
+  const first=String(S.user.name).split(' ')[0];
+  $('#hello').textContent=(new Date().getHours()<12?'Good morning, ':'Hello, ')+first;
+  const all=S.deals.flatMap(D=>items(D).filter(i=>st(D,i)!=='done').map(i=>({D,i})));
+  const wk=all.filter(x=>days(x.i.d)<=7).sort((a,b)=>a.i.d-b.i.d),late=all.filter(x=>st(x.D,x.i)==='late').length;
+  const open=S.deals.filter(D=>!isClosed(D));
+  $('#kpis').innerHTML=[[open.length,'Active deals'],[wk.length,'Deadlines next 7 days',1],[late,'Overdue',late>0],[S.deals.filter(isClosed).length,'Closed']].map(k=>`<div class="kpi${k[2]?' hot':''}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+  const next=D=>{const o=items(D).filter(i=>st(D,i)!=='done')[0];return o?'Next: '+o.name+' · '+fmt(o.d):'All steps done'};
+  const card=(D)=>`<a class="card${items(D).some(i=>st(D,i)==='late'||st(D,i)==='soon')?' flag':''}" href="#deal" data-open="${esc(D.id)}"><b>${esc(D.addr)}</b><span>${esc(next(D))}</span>${D.sample?'<div class="chipline"><span class="tag">Sample</span></div>':''}</a>`;
+  const P=S.pitch,cols=[
+    ['Pitching',S.pitchStage==='pitch'?[`<a class="card" href="#pitch"><b>${esc(P.addr)}</b><span>Presentation draft</span></a>`]:[]],
+    ['Listed',S.listings.map(l=>`<div class="card"><b>${esc(l.addr)}</b><span>Listing won ${esc(new Date(l.at).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</span></div>`)],
+    ['Under contract',open.map(card)],
+    ['Closed',S.deals.filter(isClosed).map(card)]];
+  $('#board').innerHTML=cols.map(c=>`<div class="col"><h3><span>${c[0]}</span><span>${c[1].length}</span></h3>${c[1].join('')||(c[0]==='Under contract'?'<p class="note" style="margin:12px 4px">No deals. <a href="#upload">Upload a contract</a></p>':'')}</div>`).join('');
+  $('#week').innerHTML=wk.length?wk.map(x=>`<li><time>${fmt(x.i.d)}</time><a href="#deal" data-open="${esc(x.D.id)}" style="color:inherit">${esc(x.i.name)}</a><span class="note">${esc(x.D.addr.split(' ').slice(0,2).join(' '))}</span></li>`).join(''):'<li><span></span><span>Nothing due in the next 7 days.</span><span></span></li>';
+  $('#activity').innerHTML=S.activity.length?S.activity.slice(0,6).map(a=>`<li><time>${esc(new Date(a.at).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</time><span>${esc(a.t)}</span><span></span></li>`).join(''):'<li><span></span><span>No activity yet.</span><span></span></li>';
 }
 
+/* ---------- upload page ---------- */
+function renderUploads(){
+  const U=S.deals.filter(D=>D.file);
+  $('#uploads').innerHTML=U.length?U.map(D=>`<li><time>${esc(new Date(D.created).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</time><a href="#deal" data-open="${esc(D.id)}" style="color:inherit">${esc(D.file)}</a><span class="note">${esc(D.addr.split(' ').slice(0,2).join(' '))}</span></li>`).join(''):'<li><span></span><span>No contracts uploaded yet.</span><span></span></li>';
+}
+
+/* ---------- deal page ---------- */
+function showExtract(D){
+  const x=D.extract;if(!x){$('#xres').innerHTML=D.sample?'<p class="note" style="margin:0">Sample deal. Upload a real contract to replace it.</p>':'';return}
+  const F=[['Read by',x.by],['Form',x.form],['Sales price',isNum(x.price)?money(x.price):null],['Buyer',x.buyer],['Seller',x.seller],['Effective date',isDate(x.effectiveDate)?fmt(parse(x.effectiveDate)):null],['Option period',isNum(x.optionDays)?x.optionDays+' days':null],['Earnest money',isNum(x.earnestMoney)?money(x.earnestMoney):null],['Financing',isNum(x.financingDays)?x.financingDays+' days':null],['Closing date',isDate(x.closingDate)?fmt(parse(x.closingDate)):null]];
+  const notes=Array.isArray(x.notes)?x.notes.slice(0,6):[];
+  $('#xres').innerHTML=`<p class="note" style="margin:0">From ${esc(D.file)}</p><table style="margin-top:6px">${F.map(f=>`<tr><td class="note">${f[0]}</td><td style="text-align:right;font-weight:600">${f[1]?esc(f[1]):'<span style="color:var(--warn)">Not found, enter below</span>'}</td></tr>`).join('')}</table>${notes.length?`<ul class="note" style="margin:8px 0 0;padding-left:18px">${notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}`;
+}
+function renderDeal(){
+  const D=curDeal();
+  $('#dealSel').innerHTML=S.deals.map(d=>`<option value="${esc(d.id)}"${D&&d.id===D.id?' selected':''}>${esc(d.addr)}${d.sample?' (sample)':''}</option>`).join('');
+  $('#dealEmpty').hidden=!!D;$('#dealBody').hidden=!D;$('#dealSel').disabled=!D;if(!D)return;
+  const L=items(D),done=L.filter(i=>st(D,i)==='done').length,open=L.filter(i=>st(D,i)!=='done'),late=L.filter(i=>st(D,i)==='late').length;
+  document.querySelectorAll('[data-dk]').forEach(el=>{if(document.activeElement!==el)el.value=D[el.dataset.dk]});
+  $('#dhead').innerHTML=`<h1>${esc(D.addr)}</h1><p class="sub" style="margin-bottom:6px">${esc(D.city)} · ${money(D.price)} · Buyers ${esc(D.buyer)} · Seller ${esc(D.seller)} · closing ${fmt(L[L.length-1].d)}</p>
+  <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="${done}"><i style="width:${done/L.length*100}%"></i></div>
+  <p class="note" style="margin:0 0 18px">${done} of ${L.length} steps complete${late?` · <b style="color:var(--late)">${late} overdue</b>`:''}${open[0]?` · next: ${esc(open[0].name)} ${rel(open[0].d)}`:''}</p>`;
+  $('#tl').innerHTML=L.map(i=>{const s=st(D,i);return `<li class="${s}"><div class="dt"><b>${md(i.d)}</b><span>${wd(i.d)} · ${rel(i.d)}</span></div><span class="dot"></span>
+  <div><p class="nm">${esc(i.name)}</p><p class="ref">${esc(i.ref)} · ${esc(i.who)}${i.moved?' · moved past weekend/holiday':''}</p><p class="rem">${s==='done'?'Completed':'Reminder to '+esc(i.who)+' 48 h before'}</p></div>
+  <div class="rt"><span class="chip ${s}">${LAB[s]}</span><label class="ck"><input type="checkbox" data-done="${i.id}" ${D.done[i.id]?'checked':''} aria-label="Mark done: ${esc(i.name)}"></label></div></li>`}).join('');
+  $('#phone').innerHTML=`<p class="note" style="margin:0">Your home purchase</p><b style="font:800 20px/1.2 Archivo,system-ui">${esc(D.addr)}</b>
+  <div class="prog"><i style="width:${done/L.length*100}%"></i></div><p class="note" style="margin:0">${done} of ${L.length} steps done</p>
+  <ul>${open.slice(0,3).map(i=>`<li><span>${esc(i.name)}</span><time>${md(i.d)}</time></li>`).join('')||'<li>You’re all set.</li>'}</ul>
+  <p class="note" style="margin:12px 0 0">Questions? ${esc(S.user.name)}${S.user.brok?' · '+esc(S.user.brok):''}</p>`;
+  showExtract(D);
+  $('#delDeal').textContent='Delete deal';$('#delDeal').dataset.arm='';
+}
+
+/* ---------- pitch ---------- */
 const house=`<svg viewBox="0 0 300 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
 <circle cx="250" cy="70" r="26" fill="#ffd9cf" opacity=".5"/>
 <rect x="0" y="206" width="300" height="34" fill="#a92a12"/>
@@ -317,76 +426,84 @@ const house=`<svg viewBox="0 0 300 240" preserveAspectRatio="xMidYMax meet" aria
 <rect x="131" y="142" width="2" height="24" fill="#f1ece4"/><rect x="215" y="142" width="2" height="24" fill="#f1ece4"/>
 <rect x="262" y="150" width="5" height="58" fill="#fff"/><rect x="262" y="154" width="30" height="4" fill="#fff"/><rect x="266" y="162" width="28" height="18" rx="2" fill="#fff"/>
 <text x="280" y="175" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="9" fill="#cf3519">SOLD</text></svg>`;
-
-function calc(){
-  const c=pitch.comps.filter(x=>x.sqft>0&&x.price>0);
-  const pp=c.length?c.reduce((s,x)=>s+x.price/x.sqft,0)/c.length:0;
-  const sug=Math.round(pp*pitch.sqft/1000)*1000;
-  return{c,pp,sug,lo:Math.round(sug*.97/5000)*5000,hi:Math.round(sug*1.03/5000)*5000,mx:Math.max(1,...c.map(x=>x.price/x.sqft))};
-}
+function calc(){const P=S.pitch,c=P.comps.filter(x=>x.sqft>0&&x.price>0);const pp=c.length?c.reduce((s,x)=>s+x.price/x.sqft,0)/c.length:0;const sug=Math.round(pp*P.sqft/1000)*1000;
+  return{c,pp,sug,lo:Math.round(sug*.97/5000)*5000,hi:Math.round(sug*1.03/5000)*5000,mx:Math.max(1,...c.map(x=>x.price/x.sqft))}}
 const SL=['Cover','Price','Marketing','Timeline','Why me'];
 function renderDeck(){
-  const p=pitch,k=calc(),deck=$('#deck'),sl=deck.scrollLeft;
+  const p=S.pitch,u=S.user,k=calc(),deck=$('#deck'),sl=deck.scrollLeft;
   deck.innerHTML=`
-  <div class="slide s-cover"><div class="t"><span class="sm">Listing presentation for ${esc(p.client)}</span><h3>${esc(p.addr)}</h3><p>${esc(p.city)}</p><p class="sm">${esc(p.beds)} bd · ${esc(p.baths)} ba · ${Number(p.sqft||0).toLocaleString('en-US')} sq ft · built ${esc(p.year)}</p><p class="ag">${esc(p.agent)}<br><span class="sm">${esc(p.brok)}</span></p></div>${house}</div>
-  <div class="slide"><div class="sp"><div><span class="sm">Suggested list price</span><b class="big">${money(k.sug)}</b><p>Range ${money(k.lo)} to ${money(k.hi)}</p><p class="sm" style="margin-top:1.5cqw">${k.c.length} closed comps nearby, averaging ${money(k.pp)} per sq ft, applied to your ${Number(p.sqft||0).toLocaleString('en-US')} sq ft.</p></div>
+  <div class="slide s-cover"><div class="t"><span class="sm">Listing presentation for ${esc(p.client)}</span><h3>${esc(p.addr)}</h3><p>${esc(p.city)}</p><p class="sm">${esc(p.beds)} bd · ${esc(p.baths)} ba · ${Number(p.sqft||0).toLocaleString('en-US')} sq ft · built ${esc(p.year)}</p><p class="ag">${esc(u.name)}<br><span class="sm">${esc(u.brok)}</span></p></div>${house}</div>
+  <div class="slide"><div class="sp"><div><span class="sm">Suggested list price</span><b class="big">${money(k.sug)}</b><p>Range ${money(k.lo)} to ${money(k.hi)}</p><p class="sm" style="margin-top:1.5cqw">${k.c.length} closed comps nearby, averaging ${money(k.pp)} per sq ft, applied to ${Number(p.sqft||0).toLocaleString('en-US')} sq ft.</p></div>
   <div>${k.c.map(x=>`<div class="r"><span>${esc(x.addr)}</span><span class="tr"><i style="width:${(x.price/x.sqft/k.mx*100).toFixed(1)}%"></i></span><em>${money(x.price/x.sqft)}/ft</em></div>`).join('')||'<p class="sm">Add comps to price this home.</p>'}</div></div></div>
   <div class="slide"><h3>How we'll sell ${esc(p.addr)}</h3><div class="mk">
   <div><b>Pro photos & 3D tour</b><span>Shot in week one, twilight exterior</span></div><div><b>Coming soon on social</b><span>Seven-day buzz before MLS</span></div><div><b>MLS & syndication</b><span>Zillow, Realtor.com, Redfin</span></div>
-  <div><b>Open house weekend</b><span>First Saturday and Sunday live</span></div><div><b>Targeted buyer ads</b><span>Renters and movers near ${esc(String(p.city).split(' ').pop())}</span></div><div><b>Weekly seller report</b><span>Showings, feedback, online views</span></div></div></div>
+  <div><b>Open house weekend</b><span>First Saturday and Sunday live</span></div><div><b>Targeted buyer ads</b><span>Buyers searching near ${esc(String(p.city).split(' ').pop())}</span></div><div><b>Weekly seller report</b><span>Showings, feedback, online views</span></div></div></div>
   <div class="slide"><h3>From signing to sold</h3><div class="steps">
   <div><b>Week 1</b><span>Prep, staging, photos</span></div><div><b>Week 2</b><span>Coming soon, then live</span></div><div><b>Weeks 2–3</b><span>Showings and offers</span></div><div><b>Day 0</b><span>Under contract, deadlines tracked for you</span></div><div><b>30–45 days</b><span>Closing day</span></div></div></div>
-  <div class="slide"><h3>Why ${esc(String(p.agent).split(' ')[0])}</h3><div class="stats">
-  <div><b>${esc(p.sold)}</b><span class="sm">homes sold in 12 months</span></div><div><b>${esc(p.dom)}</b><span class="sm">average days on market</span></div><div><b>${esc(p.ratio)}%</b><span class="sm">of list price, on average</span></div></div><p class="sm">${esc(p.agent)} · ${esc(p.brok)}</p></div>`;
+  <div class="slide"><h3>Why ${esc(String(u.name).split(' ')[0])}</h3><div class="stats">
+  <div><b>${esc(p.sold)}</b><span class="sm">homes sold in 12 months</span></div><div><b>${esc(p.dom)}</b><span class="sm">average days on market</span></div><div><b>${esc(p.ratio)}%</b><span class="sm">of list price, on average</span></div></div><p class="sm">${esc(u.name)} · ${esc(u.brok)}</p></div>`;
   deck.scrollLeft=sl;
 }
-const ENG=[0.6,5.2,2.4,1.9,0.9];
 function renderPitchForm(){
-  document.querySelectorAll('[data-k]').forEach(el=>{if(document.activeElement!==el)el.value=pitch[el.dataset.k]});
-  $('#comps').innerHTML=pitch.comps.map((c,i)=>`<tr><td><input type="text" aria-label="Comp ${i+1} address" data-ci="${i}" data-cf="addr" value="${esc(c.addr)}"></td><td><input type="number" aria-label="Comp ${i+1} sq ft" data-ci="${i}" data-cf="sqft" value="${esc(c.sqft)}"></td><td><input type="number" aria-label="Comp ${i+1} sold price" data-ci="${i}" data-cf="price" value="${esc(c.price)}"></td><td><button type="button" class="x" data-rm="${i}" aria-label="Remove comp ${i+1}">×</button></td></tr>`).join('');
+  document.querySelectorAll('[data-k]').forEach(el=>{if(document.activeElement!==el)el.value=S.pitch[el.dataset.k]});
+  $('#pf-deal').innerHTML='<option value="">Choose a deal…</option>'+S.deals.map(d=>`<option value="${esc(d.id)}">${esc(d.addr)}</option>`).join('');
+  $('#comps').innerHTML=S.pitch.comps.map((c,i)=>`<tr><td><input type="text" aria-label="Comp ${i+1} address" data-ci="${i}" data-cf="addr" value="${esc(c.addr)}"></td><td><input type="number" aria-label="Comp ${i+1} sq ft" data-ci="${i}" data-cf="sqft" value="${esc(c.sqft)}"></td><td><input type="number" aria-label="Comp ${i+1} sold price" data-ci="${i}" data-cf="price" value="${esc(c.price)}"></td><td><button type="button" class="x" data-rm="${i}" aria-label="Remove comp ${i+1}">×</button></td></tr>`).join('');
   $('#dots').innerHTML=SL.map((s,i)=>`<button type="button" data-go="${i}">${s}</button>`).join('');
-  const mx=Math.max(...ENG);
-  $('#eng').innerHTML=SL.map((s,i)=>`<div class="eb"><span>${s}</span><span class="tr"><i style="width:${ENG[i]/mx*100}%"></i></span><em>${ENG[i]} min</em></div>`).join('');
 }
 const goSlide=i=>{const d=$('#deck'),s=d.children[i];if(s)d.scrollTo({left:s.offsetLeft-d.offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 const curSlide=()=>{const d=$('#deck');return Math.round(d.scrollLeft/Math.max(1,d.clientWidth+14))};
 const markDot=()=>{const c=curSlide();document.querySelectorAll('#dots button').forEach((b,i)=>b.classList.toggle('on',i===c))};
+function pitchFromDeal(D){Object.assign(S.pitch,{addr:D.addr,city:D.city,client:'the '+String(D.seller).split(/\s+and\s+|\s*&\s*|,/)[0].trim().split(' ').pop()+' family'});S.pitchStage='pitch';save()}
 
-function renderDeal(){
-  const L=items(),done=L.filter(i=>st(i)==='done').length,open=L.filter(i=>st(i)!=='done'),late=L.filter(i=>st(i)==='late').length;
-  document.querySelectorAll('[data-dk]').forEach(el=>{if(document.activeElement!==el)el.value=deal[el.dataset.dk]});
-  $('#dhead').innerHTML=`<h1>${esc(deal.addr)}</h1><p class="sub" style="margin-bottom:6px">${money(deal.price)} · Buyers ${esc(deal.buyer)} · Seller ${esc(deal.seller)} · closing ${fmt(L[L.length-1].d)}</p>
-  <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="${done}"><i style="width:${done/L.length*100}%"></i></div>
-  <p class="note" style="margin:0 0 18px">${done} of ${L.length} steps complete${late?` · <b style="color:var(--late)">${late} overdue</b>`:''}${open[0]?` · next: ${esc(open[0].name)} ${rel(open[0].d)}`:''}</p>`;
-  $('#tl').innerHTML=L.map(i=>{const s=st(i);return `<li class="${s}"><div class="dt"><b>${md(i.d)}</b><span>${wd(i.d)} · ${rel(i.d)}</span></div><span class="dot"></span>
-  <div><p class="nm">${esc(i.name)}</p><p class="ref">${esc(i.ref)} · ${esc(i.who)}${i.moved?' · moved past weekend/holiday':''}</p><p class="rem">${s==='done'?'Completed':'Auto-reminder to '+esc(i.who)+' 48 h before'}</p></div>
-  <div class="rt"><span class="chip ${s}">${LAB[s]}</span><label class="ck"><input type="checkbox" data-done="${i.id}" ${deal.done[i.id]?'checked':''} aria-label="Mark done: ${esc(i.name)}"></label></div></li>`}).join('');
-  $('#phone').innerHTML=`<p class="note" style="margin:0">Your home purchase</p><b style="font:800 20px/1.2 Archivo,system-ui">${esc(deal.addr)}</b>
-  <div class="prog"><i style="width:${done/L.length*100}%"></i></div><p class="note" style="margin:0">${done} of ${L.length} steps done</p>
-  <ul>${open.slice(0,3).map(i=>`<li><span>${esc(i.name)}</span><time>${md(i.d)}</time></li>`).join('')||'<li>You’re all set.</li>'}</ul>
-  <p class="note" style="margin:12px 0 0">Questions? ${esc(pitch.agent)} · (512) 555-0148</p>`;
-}
-function renderAll(){renderPipe();renderDeck();renderPitchForm();renderDeal();markDot()}
-
-const VIEWS=['pipeline','pitch','deal'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'pipeline';
+/* ---------- router ---------- */
+const VIEWS=['home','upload','deal','pitch'];
+function renderAll(){renderHome();renderUploads();renderDeal();renderDeck();renderPitchForm();markDot();
+  $('#u-name').textContent=S.user.name;$('#u-brok').textContent=S.user.brok||'';$('#u-av').textContent=String(S.user.name).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()}
+function route(){
+  if(!S||!S.user){$('#v-login').hidden=false;$('#app').hidden=true;return}
+  $('#v-login').hidden=true;$('#app').hidden=false;
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
   VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v;const n=$('#n-'+x);x===v?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current')});
-  window.scrollTo(0,0);markDot()}
+  window.scrollTo(0,0);markDot();
+}
 window.addEventListener('hashchange',route);
 
-document.addEventListener('input',e=>{const t=e.target,num=t.type==='number';
-  if(t.dataset.k){pitch[t.dataset.k]=num?Number(t.value):t.value;renderDeck();renderPipe()}
-  else if(t.dataset.ci){pitch.comps[+t.dataset.ci][t.dataset.cf]=num?Number(t.value):t.value;renderDeck()}
-  else if(t.dataset.dk){if(t.type==='date'&&!t.value)return;deal[t.dataset.dk]=num?Number(t.value):t.value;renderDeal();renderPipe()}});
-document.addEventListener('change',e=>{const id=e.target.dataset.done;if(id){deal.done[id]=e.target.checked;renderDeal();renderPipe();if(e.target.checked)toast('Marked done, buyers’ status link updated')}});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.rm){pitch.comps.splice(+b.dataset.rm,1);renderPitchForm();renderDeck()}
+/* ---------- sign in ---------- */
+$('#loginForm').addEventListener('submit',()=>{
+  const name=$('#li-name').value.trim(),email=$('#li-email').value.trim(),brok=$('#li-brok').value.trim();
+  if(name.length<2){$('#li-err').textContent='Enter your name.';return}
+  if(!/^\S+@\S+\.\S+$/.test(email)){$('#li-err').textContent='Enter a valid email.';return}
+  const prev=load();
+  S=prev&&prev.user&&prev.user.email===email?prev:{user:null,deals:[sampleDeal()],cur:'sample',pitch:defaultPitch(),pitchStage:'pitch',listings:[],activity:[]};
+  const isNew=!(prev&&prev.user&&prev.user.email===email);S.user={name,email,brok:brok||''};S.signedIn=true;if(isNew){autoDone(S.deals[0]);log('Account created')}
+  save();renderAll();location.hash='#home';route();
+});
+$('#signout').addEventListener('click',()=>{if(S){S.signedIn=false;save()}S=null;$('#li-err').textContent='';route()});
+
+/* ---------- inputs & clicks ---------- */
+document.addEventListener('input',e=>{const t=e.target,num=t.type==='number';if(!S)return;
+  if(t.dataset.k){S.pitch[t.dataset.k]=num?Number(t.value):t.value;S.pitchStage='pitch';renderDeck();save()}
+  else if(t.dataset.ci){S.pitch.comps[+t.dataset.ci][t.dataset.cf]=num?Number(t.value):t.value;renderDeck();save()}
+  else if(t.dataset.dk){const D=curDeal();if(!D)return;if(t.type==='date'&&!t.value)return;D[t.dataset.dk]=num?Number(t.value):t.value;renderDeal();renderHome();save()}});
+document.addEventListener('change',e=>{const t=e.target;if(!S)return;
+  if(t.dataset.done){const D=curDeal();D.done[t.dataset.done]=t.checked;const it=items(D).find(i=>i.id===t.dataset.done);
+    if(t.checked){log((it?it.name:'Step')+' done · '+D.addr);toast(t.dataset.done==='cls'?'Closed! '+D.addr+' moved to Closed':'Done. Your buyers’ page is updated')}
+    save();renderDeal();renderHome()}
+  else if(t.id==='dealSel'){S.cur=t.value;save();renderDeal()}
+  else if(t.id==='pf-deal'&&t.value){const D=S.deals.find(d=>d.id===t.value);if(D){pitchFromDeal(D);renderPitchForm();renderDeck();renderHome();toast('Presentation started from '+D.addr)}}});
+document.addEventListener('click',e=>{if(!S)return;const a=e.target.closest('[data-open]');if(a){S.cur=a.dataset.open;save();renderDeal()}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.rm){S.pitch.comps.splice(+b.dataset.rm,1);renderPitchForm();renderDeck();save()}
   else if(b.dataset.go){goSlide(+b.dataset.go)}});
-$('#addc').addEventListener('click',()=>{pitch.comps.push({addr:'New comp',sqft:1800,price:500000});renderPitchForm();renderDeck()});
-$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('https://listtoclose.app/p/cedar-elm-ln');toast('Seller link copied')}catch(_){toast('Link: listtoclose.app/p/cedar-elm-ln')}});
-$('#won').addEventListener('click',()=>{const c=pipe.find(p=>p.id==='cedar');if(c.s===0){c.s=1;c.meta='Listing agreement signed · going live';c.flag=0;delete c.go}renderPipe();toast('Won! 2418 Cedar Elm Ln moved to Listed');location.hash='#pipeline'});
+$('#addc').addEventListener('click',()=>{S.pitch.comps.push({addr:'New comp',sqft:1800,price:500000});renderPitchForm();renderDeck();save()});
+$('#won').addEventListener('click',()=>{S.listings.unshift({addr:S.pitch.addr,at:Date.now()});S.pitchStage='won';log('Listing won · '+S.pitch.addr);save();renderHome();toast('Won! '+S.pitch.addr+' moved to Listed');location.hash='#home'});
+$('#usePitch').addEventListener('click',()=>{const D=curDeal();if(!D)return;pitchFromDeal(D);renderPitchForm();renderDeck();renderHome();location.hash='#pitch'});
+$('#delDeal').addEventListener('click',()=>{const b=$('#delDeal'),D=curDeal();if(!D)return;
+  if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Tap again to delete';return}
+  S.deals=S.deals.filter(d=>d.id!==D.id);S.cur=S.deals[0]?.id||null;log('Deal deleted · '+D.addr);save();renderAll();toast('Deal deleted')});
 $('#deck').addEventListener('scroll',()=>{clearTimeout(markDot.h);markDot.h=setTimeout(markDot,80)});
 $('#deck').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goSlide(Math.min(SL.length-1,curSlide()+1))}if(e.key==='ArrowLeft'){e.preventDefault();goSlide(Math.max(0,curSlide()-1))}});
+
 /* ---- Real contract reading through Claude ---- */
 let samplePromise=null;
 const getSample=()=>samplePromise||(samplePromise=(async()=>{try{return window.claude?.use?await window.claude.use('sample'):null}catch(_){return null}})());
@@ -464,58 +581,48 @@ async function askJSON(sample,input,opts){
 }
 const isDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
 const isNum=v=>typeof v==='number'&&isFinite(v)&&v>=0;
-function showResult(x,fname,by){
-  const F=[['Form',x.form],['Property',[x.address,x.city].filter(Boolean).join(', ')],['Sales price',isNum(x.price)?money(x.price):null],['Buyer',x.buyer],['Seller',x.seller],
-    ['Effective date',isDate(x.effectiveDate)?fmt(parse(x.effectiveDate)):null],['Option period',isNum(x.optionDays)?x.optionDays+' days':null],['Option fee',isNum(x.optionFee)?money(x.optionFee):null],
-    ['Earnest money',isNum(x.earnestMoney)?money(x.earnestMoney):null],['Financing',isNum(x.financingDays)?x.financingDays+' days':null],['Survey',isNum(x.surveyDays)?x.surveyDays+' days':null],['Closing date',isDate(x.closingDate)?fmt(parse(x.closingDate)):null]];
-  const notes=Array.isArray(x.notes)?x.notes.slice(0,8):[];const miss=F.filter(f=>!f[1]).length;
-  $('#xres').innerHTML=`<table style="margin-top:12px">${F.map(f=>`<tr><td class="note">${f[0]}</td><td style="text-align:right;font-weight:600">${f[1]?esc(f[1]):'<span style="color:var(--warn)">Not found, enter below</span>'}</td></tr>`).join('')}</table>
-  ${notes.length?`<p class="note" style="margin:10px 0 4px"><b>${esc(by)} flagged:</b></p><ul class="note" style="margin:0;padding-left:18px">${notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}
-  <p class="note" style="margin-top:8px">${miss?miss+' field'+(miss>1?'s':'')+' missing. ':''}Check every date against ${esc(fname)} before you rely on it.</p>`;
-}
-function applyResult(x){
-  if(x.address)deal.addr=String(x.address);if(x.city)deal.city=String(x.city);if(isNum(x.price))deal.price=x.price;
-  if(x.buyer)deal.buyer=String(x.buyer);if(x.seller)deal.seller=String(x.seller);
-  if(isDate(x.effectiveDate))deal.eff=x.effectiveDate;if(isNum(x.optionDays))deal.opt=x.optionDays;if(isNum(x.optionFee))deal.fee=x.optionFee;
-  if(isNum(x.earnestMoney))deal.em=x.earnestMoney;if(isNum(x.financingDays))deal.fin=x.financingDays;if(isNum(x.surveyDays))deal.survey=x.surveyDays;
-  if(isDate(x.closingDate))deal.close=x.closingDate;
-  deal.done={eff:true};const r=pipe.find(p=>p.id==='rose');if(r)r.addr=deal.addr;
-}
+
+/* ---------- upload: read, create the deal, apply everywhere ---------- */
+const drop=$('#drop');
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,()=>drop.classList.remove('over')));
+drop.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f)handleFile(f)});
 let busy=false;
-$('#file').addEventListener('change',async e=>{
-  const f=e.target.files[0];e.target.value='';if(!f||busy)return;
-  const z=$('#drop'),m=$('#dropmsg');busy=true;z.classList.add('busy');m.textContent='Reading '+f.name+'…';$('#xres').textContent='';
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)handleFile(f)});
+async function handleFile(f){
+  if(busy||!S)return;const m=$('#dropmsg');busy=true;drop.classList.add('busy');m.textContent='Reading '+f.name+'…';
   try{
     const sample=await getSample();const isImg=/^image\//.test(f.type);
-    let doc=null,text='';
-    if(!isImg){({doc,text}=await readPdf(await f.arrayBuffer()))}
-    const hasText=text.replace(/\s|---\s*page\s*\d+\s*---/g,'').length>400;
-    let x,by;
+    let doc=null,text='';if(!isImg){({doc,text}=await readPdf(await f.arrayBuffer()))}
+    const hasText=text.replace(/\s|---\s*page\s*\d+\s*---/g,'').length>400;let x,by;
     if(sample){
       let input=PROMPT(),images=[];const lim=await sample.limits?.().catch(()=>null);const canImg=!!(lim&&lim.images);
       if(isImg){if(!canImg)throw{message:'Photos can’t be read here. Upload the PDF instead.'};images=[f];input+='\n\nThe contract is in the attached photo.'}
       else if(hasText)input+='\n\nCONTRACT TEXT:\n'+text.slice(0,120000);
-      else{if(!canImg)throw{message:'This PDF is a scan with no text layer. Upload a text PDF.'};m.textContent='Scanned PDF, reading the pages…';images=await pageImages(doc,8);input+='\n\nThe contract pages are attached as images.'}
-      m.textContent='Claude is reading '+f.name+'…';
-      x=await askJSON(sample,input,images.length?{images,modelTier:'default'}:{modelTier:'default'});by='Claude';
+      else{if(!canImg)throw{message:'This PDF is a scan with no text layer. Upload a text PDF.'};images=await pageImages(doc,8);input+='\n\nThe contract pages are attached as images.'}
+      m.textContent='Claude is reading '+f.name+'…';x=await askJSON(sample,input,images.length?{images,modelTier:'default'}:{modelTier:'default'});by='Claude';
     }else{
-      if(isImg||!hasText){
-        const imgs=isImg?[f]:await pageImages(doc,10);
-        text=await ocr(imgs,(i,n)=>{m.textContent='Scanning page '+i+' of '+n+'… this takes a moment'});
-      }
-      m.textContent='Finding the contract terms…';x=localExtract(text);by='The reader';
+      if(isImg||!hasText){const imgs=isImg?[f]:await pageImages(doc,10);text=await ocr(imgs,(i,n)=>{m.textContent='Scanning page '+i+' of '+n+'… this takes a moment'})}
+      m.textContent='Finding the contract terms…';x=localExtract(text);by='In-browser reader';
     }
     if(!x||typeof x!=='object')throw{message:'Could not read the contract terms. Try again.'};
     const found=['price','effectiveDate','optionDays','earnestMoney','financingDays','closingDate'].filter(k=>x[k]!=null).length;
-    applyResult(x);showResult(x,f.name,by);renderDeal();renderPipe();
-    m.textContent=found?'Contract read · '+found+' of 6 key terms found in '+f.name:'No contract terms found in '+f.name;
-    if(found)toast('Deadlines rebuilt from '+f.name);
+    if(!found)throw{message:'No contract terms found in '+f.name+'. Is it a TREC resale contract?'};
+    const D={id:uid(),addr:clean(x.address)||'New deal',city:clean(x.city)||'',price:isNum(x.price)?x.price:0,buyer:clean(x.buyer)||'Buyer',seller:clean(x.seller)||'Seller',
+      eff:isDate(x.effectiveDate)?x.effectiveDate:iso(today),opt:isNum(x.optionDays)?x.optionDays:7,fee:isNum(x.optionFee)?x.optionFee:0,em:isNum(x.earnestMoney)?x.earnestMoney:0,
+      fin:isNum(x.financingDays)?x.financingDays:21,survey:isNum(x.surveyDays)?x.surveyDays:5,close:isDate(x.closingDate)?x.closingDate:iso(addD(today,30)),done:{eff:true},file:f.name,created:Date.now(),extract:Object.assign({},x,{by})};
+    S.deals=S.deals.filter(d=>!d.sample);S.deals.unshift(D);S.cur=D.id;log('Contract uploaded · '+D.addr);save();
+    renderAll();m.textContent='Drop the signed contract here';toast(found+' of 6 key terms read · deal created');location.hash='#deal';
   }catch(err){
-    const c=err&&err.code;m.textContent=c==='not_granted'?'Claude access was not allowed. Enter dates by hand.':c==='rate_limited'?'Too many requests. Wait a minute and try again.':(err&&err.message)||'Could not read this file.';
-  }finally{busy=false;z.classList.remove('busy')}
-});
+    const c=err&&err.code;m.textContent=c==='not_granted'?'Claude access was not allowed. Try again.':c==='rate_limited'?'Too many requests. Wait a minute and try again.':(err&&err.message)||'Could not read this file.';
+  }finally{busy=false;drop.classList.remove('busy')}
+}
 
-renderAll();route();
+/* ---------- boot ---------- */
+S=load();if(S&&(!S.user||!S.signedIn))S=null;
+{const p=load();if(!S&&p&&p.user){$('#li-name').value=p.user.name||'';$('#li-email').value=p.user.email||'';$('#li-brok').value=p.user.brok||''}}
+if(S){S.deals=S.deals||[];S.activity=S.activity||[];S.listings=S.listings||[];S.pitch=S.pitch||defaultPitch();renderAll()}
+route();
 }
 </script>
 </body>
