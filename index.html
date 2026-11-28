@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ListToClose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<style>
+/* VOICE work tool for US real-estate agents, shipped-product calm
+   IDEA the red "For Sale / Sold" yard sign: one brick-red accent on clean white
+   PICTURE the live pipeline board, the live listing deck, the live deadline timeline
+   COLOUR white ground, charcoal ink, sign red accent, green done, amber due soon
+   TYPE Archivo 800 display + Inter text
+   LAYOUT sticky nav; each view opens with its working tool; stacks below 860px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131312);--ink:light-dark(#17171a,#f2efea);--mute:light-dark(#5f5c57,#a9a49c);--panel:light-dark(#f5f2ed,#1d1c1a);--line:light-dark(#e3ddd3,#2f2d2a);--red:light-dark(#cf3519,#ff6b4e);--ok:light-dark(#1c8457,#4cc38a);--warn:light-dark(#a86a12,#f2b54b);--late:light-dark(#b4231a,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px 20px;padding:8px max(3vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px/1 Archivo,system-ui;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:0 16px;border-radius:999px;color:var(--mute);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{color:var(--ink);background:var(--panel)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--red);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:28px max(3vw,16px) 64px}
+h1{font:800 clamp(30px,4vw,44px)/1.05 Archivo,system-ui;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h2{font:800 22px/1.15 Archivo,system-ui;letter-spacing:-.01em;margin:0 0 12px}
+.sub{color:var(--mute);margin:0 0 22px;max-width:65ch}
+.panel{background:var(--panel);border-radius:16px;padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--panel);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font:800 34px/1.05 Archivo,system-ui}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.hot b{color:var(--red)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.col{background:var(--panel);border-radius:14px;padding:12px;min-height:230px}
+.col h3{margin:2px 4px 0;font-size:14px;display:flex;justify-content:space-between;color:var(--mute)}
+.card{display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--ink)}
+.card b{display:block}
+.card span{font-size:14px;color:var(--mute)}
+.card.flag{border-left:4px solid var(--red)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}
+.list li:first-child{border-top:0}
+.list time{font-weight:600;white-space:nowrap}
+label.f{display:block;font-size:14px;font-weight:600;margin-top:12px}
+input[type=text],input[type=number],input[type=date]{display:block;width:100%;margin-top:4px;font:16px Inter,system-ui;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
+button{font:600 15px Inter,system-ui;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:13px;color:var(--mute)}
+.pitch{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+.deckwrap{position:relative}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;border-radius:16px;scrollbar-width:thin}
+.slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/9;container-type:inline-size;border-radius:16px;overflow:hidden;position:relative;background:#fff;color:#17171a;border:1px solid var(--line);padding:5cqw;display:flex;flex-direction:column}
+.slide .sm{font-size:clamp(12px,1.7cqw,16px);color:#5f5c57}
+.slide h3{font:800 clamp(22px,4.6cqw,46px)/1.02 Archivo,system-ui;letter-spacing:-.02em;margin:0 0 3cqw}
+.slide p{margin:0;font-size:clamp(13px,2cqw,19px)}
+.s-cover{background:#cf3519;color:#fff;flex-direction:row;gap:3cqw;padding:0}
+.s-cover .t{flex:1.1;padding:5cqw;display:flex;flex-direction:column}
+.s-cover .sm{color:#ffd9cf}
+.s-cover h3{font-size:clamp(26px,6.4cqw,64px);margin:auto 0 1.5cqw}
+.s-cover .ag{margin-top:auto;font-weight:600}
+.s-cover svg{flex:1;align-self:stretch;height:auto}
+.sp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:4cqw;flex:1;align-items:center}
+.big{display:block;font:800 clamp(30px,7.5cqw,76px)/1 Archivo,system-ui;letter-spacing:-.03em;color:#cf3519;margin:1cqw 0 2cqw}
+.r{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:1.6cqw;align-items:center;padding:1.1cqw 0;border-top:1px solid #ece6dc;font-size:clamp(12px,1.75cqw,17px)}
+.r:first-child{border-top:0}
+.tr{height:max(8px,1.2cqw);background:#f1ece4;border-radius:4px;overflow:hidden}
+.tr i{display:block;height:100%;background:#cf3519}
+.r em{font-style:normal;font-weight:600;white-space:nowrap}
+.mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;flex:1}
+.mk div{background:#f5f2ed;border-radius:1.6cqw;padding:2cqw}
+.mk b{display:block;font-size:clamp(13px,2cqw,19px)}
+.mk span{font-size:clamp(12px,1.6cqw,15px);color:#5f5c57}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5cqw;flex:1;align-items:end}
+.steps div{border-top:1.2cqw solid #cf3519;padding-top:1.6cqw}
+.steps div:nth-child(n+4){border-color:#17171a}
+.steps b{display:block;font-size:clamp(13px,2cqw,19px)}
+.steps span{font-size:clamp(12px,1.6cqw,15px);color:#5f5c57}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3cqw;flex:1;align-items:center}
+.stats b{display:block;font:800 clamp(28px,7cqw,70px)/1 Archivo,system-ui;letter-spacing:-.03em}
+.deckbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.dots{display:flex;gap:6px}
+.dots button{min-height:32px;padding:0 12px;font-size:13px}
+.dots button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.eng{margin-top:16px}
+.eb{display:grid;grid-template-columns:7em minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.eb .tr{height:10px;background:var(--line)}
+.eb .tr i{background:var(--red)}
+.eb em{font-style:normal;text-align:right;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+td{padding:4px 3px;vertical-align:middle}
+td input[type=text],td input[type=number]{padding:6px 8px;min-height:38px;margin:0;font-size:15px}
+.x{min-height:38px;padding:0 10px}
+.deal{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+.prog{height:12px;background:var(--panel);border-radius:999px;overflow:hidden;margin:10px 0 4px}
+.prog i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:4.6em 16px minmax(0,1fr) auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);position:relative}
+.dt b{display:block;font:800 22px/1 Archivo,system-ui;white-space:nowrap}
+.dt span{font-size:13px;color:var(--mute)}
+.dot{width:16px;height:16px;border-radius:50%;border:3px solid var(--line);background:var(--bg);margin-top:3px}
+.tl li.done .dot{background:var(--ok);border-color:var(--ok)}
+.tl li.soon .dot{border-color:var(--warn)}
+.tl li.late .dot{background:var(--late);border-color:var(--late)}
+.nm{margin:0;font-weight:600}
+.ref,.rem{margin:0;font-size:14px;color:var(--mute)}
+.tl li.done .nm{color:var(--mute)}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.chip{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;background:var(--panel)}
+.chip.done{color:var(--ok)}.chip.soon{color:var(--warn)}.chip.late{color:#fff;background:var(--late)}
+.ck input{width:24px;height:24px;accent-color:var(--ok);cursor:pointer;margin:0}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:16px;text-align:center;cursor:pointer;display:block}
+.drop:hover{border-color:var(--red)}
+.drop.busy{border-color:var(--warn);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop b{display:block}
+.phone{background:var(--bg);border:1px solid var(--line);border-radius:26px;padding:18px;max-width:330px;margin:12px auto 0;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.phone .prog{background:var(--panel)}
+.phone ul{list-style:none;padding:0;margin:10px 0 0;font-size:14px}
+.phone li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.phone li time{white-space:nowrap;color:var(--mute)}
+.stack16>*+*{margin-top:16px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:9;max-width:calc(100vw - 32px)}
+#toast.on{transform:translateX(-50%) translateY(0)}
+@media(max-width:960px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.pitch,.deal,.split{grid-template-columns:minmax(0,1fr)}.pitch .prev{order:-1}}
+@media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.col{min-height:0}.slide{aspect-ratio:auto;min-height:300px}.s-cover{flex-direction:column}.s-cover svg{height:150px;flex:none}.sp,.stats{grid-template-columns:minmax(0,1fr)}.mk{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr);align-items:start}.tl li{grid-template-columns:4em 14px minmax(0,1fr);gap:10px}.rt{grid-column:3;flex-direction:row;align-items:center;justify-content:space-between}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#pipeline" aria-label="ListToClose home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="2" width="3" height="27" rx="1" fill="currentColor"/><rect x="5" y="6" width="22" height="3" rx="1" fill="currentColor"/><rect x="11" y="11" width="16" height="11" rx="2" fill="var(--red)"/><path d="M15 16.5l2.2 2.2 4.5-4.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+    ListToClose
+  </a>
+  <nav aria-label="Main">
+    <a id="n-pipeline" href="#pipeline">Pipeline</a>
+    <a id="n-pitch" href="#pitch">Win the listing</a>
+    <a id="n-deal" href="#deal">Deal deadlines</a>
+  </nav>
+</header>
+
+<main>
+<section id="v-pipeline">
+  <h1>Good morning, Maya</h1>
+  <p class="sub">Every home you're working, from the first pitch to the closing table.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="board" id="board"></div>
+  <div class="split">
+    <div class="panel"><h2>Next 7 days</h2><ul class="list" id="week"></ul></div>
+    <div class="panel"><h2>Seller activity</h2><ul class="list">
+      <li><time>Today</time><span>Nguyen family reopened your pitch for 2418 Cedar Elm Ln</span><span class="note">3rd view</span></li>
+      <li><time>Yesterday</time><span>Pricing slide viewed 5 min, longest section</span><span class="note">Cedar Elm</span></li>
+      <li><time>Mon</time><span>Barton Hills presentation drafted, not sent</span><span class="note">Draft</span></li>
+    </ul></div>
+  </div>
+  <p class="note" style="margin-top:14px">Sample agent, homes and clients for this prototype.</p>
+</section>
+
+<section id="v-pitch" hidden>
+  <h1>Win the listing</h1>
+  <p class="sub">Type the home's details and your comps. The seller presentation builds itself, and you see exactly what the seller reads after you send it.</p>
+  <div class="pitch">
+    <form class="panel" id="pform" onsubmit="return false">
+      <h2>The home</h2>
+      <label class="f" for="f-addr">Street address<input type="text" id="f-addr" data-k="addr"></label>
+      <label class="f" for="f-city">City, state, ZIP<input type="text" id="f-city" data-k="city"></label>
+      <label class="f" for="f-client">Prepared for<input type="text" id="f-client" data-k="client"></label>
+      <div class="g2">
+        <label class="f" for="f-beds">Beds<input type="number" id="f-beds" data-k="beds" min="0"></label>
+        <label class="f" for="f-baths">Baths<input type="number" id="f-baths" data-k="baths" min="0" step="0.5"></label>
+        <label class="f" for="f-sqft">Sq ft<input type="number" id="f-sqft" data-k="sqft" min="0"></label>
+        <label class="f" for="f-year">Year built<input type="number" id="f-year" data-k="year"></label>
+      </div>
+      <h2 style="margin-top:22px">Closed comps</h2>
+      <table><thead><tr><th style="text-align:left">Address</th><th style="text-align:left">Sq ft</th><th style="text-align:left">Sold $</th><th></th></tr></thead><tbody id="comps"></tbody></table>
+      <button type="button" id="addc" style="margin-top:8px">Add comp</button>
+      <h2 style="margin-top:22px">You</h2>
+      <div class="g2">
+        <label class="f" for="f-agent">Agent<input type="text" id="f-agent" data-k="agent"></label>
+        <label class="f" for="f-brok">Brokerage<input type="text" id="f-brok" data-k="brok"></label>
+      </div>
+      <div class="g3">
+        <label class="f" for="f-sold">Sold, 12 mo<input type="number" id="f-sold" data-k="sold"></label>
+        <label class="f" for="f-dom">Avg days<input type="number" id="f-dom" data-k="dom"></label>
+        <label class="f" for="f-ratio">Sale/list %<input type="number" id="f-ratio" data-k="ratio" step="0.1"></label>
+      </div>
+      <p class="note">Sample figures. Agents enter their own.</p>
+    </form>
+    <div class="prev">
+      <div class="deckwrap"><div class="deck" id="deck" tabindex="0" aria-label="Presentation slides"></div></div>
+      <div class="deckbar">
+        <div class="dots" id="dots"></div>
+        <div class="row"><button type="button" id="copy">Copy seller link</button><button type="button" class="pri" id="won">Mark as won</button></div>
+      </div>
+      <div class="panel eng">
+        <h2>What the seller read</h2>
+        <div id="eng"></div>
+        <p class="note">Opened 3 times since Tue 4:12 pm, 11 min in total. Pricing held the most attention, so lead your call with price. Sample tracking data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="v-deal" hidden>
+  <div id="dhead"></div>
+  <div class="deal">
+    <div><ol class="tl" id="tl"></ol>
+      <p class="note" style="margin-top:12px">Deadline math follows Texas TREC 1-4 Family contract conventions; dates landing on a weekend or federal holiday move to the next business day. Prototype only, agents confirm dates with their broker.</p></div>
+    <div class="stack16">
+      <div class="panel">
+        <h2>Contract</h2>
+        <label class="drop" id="drop"><input type="file" id="file" accept=".pdf,application/pdf,image/*"><b id="dropmsg">Sample contract loaded</b><span class="note" id="dropnote">Upload the executed contract (PDF or a photo). Claude reads it and fills every date below.</span></label>
+        <div id="xres" aria-live="polite"></div>
+        <label class="f" for="d-eff">Effective date<input type="date" id="d-eff" data-dk="eff"></label>
+        <div class="g2">
+          <label class="f" for="d-opt">Option days<input type="number" id="d-opt" data-dk="opt" min="0"></label>
+          <label class="f" for="d-fin">Financing days<input type="number" id="d-fin" data-dk="fin" min="0"></label>
+          <label class="f" for="d-survey">Survey days<input type="number" id="d-survey" data-dk="survey" min="0"></label>
+          <label class="f" for="d-em">Earnest money $<input type="number" id="d-em" data-dk="em" min="0"></label>
+        </div>
+        <label class="f" for="d-close">Closing date<input type="date" id="d-close" data-dk="close"></label>
+      </div>
+      <div class="panel">
+        <h2>What your buyers see</h2>
+        <p class="note" style="margin:0">A live status link instead of "where are we?" texts.</p>
+        <div class="phone" id="phone"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Math.round(n||0).toLocaleString('en-US');
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+Number(n||0));return x};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const p=String(s).split('-').map(Number);return p.length===3&&p[0]?new Date(p[0],p[1]-1,p[2]):new Date(today)};
+const today=new Date();today.setHours(0,0,0,0);
+const HOL=['2026-11-26','2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24'];
+const roll=d=>{let x=new Date(d),moved=false;while(x.getDay()===0||x.getDay()===6||HOL.includes(iso(x))){x=addD(x,1);moved=true}return{d:x,moved}};
+const md=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const wd=d=>d.toLocaleDateString('en-US',{weekday:'short'});
+const fmt=d=>wd(d)+', '+md(d);
+const days=d=>Math.round((d-today)/864e5);
+const rel=d=>{const n=days(d);return n===0?'today':n===1?'tomorrow':n===-1?'yesterday':n>0?'in '+n+' days':-n+' days ago'};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
+
+const pitch={addr:'2418 Cedar Elm Ln',city:'Austin, TX 78745',client:'the Nguyen family',beds:3,baths:2,sqft:1860,year:1998,agent:'Maya Torres',brok:'Torres Home Group',sold:24,dom:14,ratio:99.1,
+  comps:[{addr:'2390 Cedar Elm Ln',sqft:1790,price:498000},{addr:'6104 Hollow Oak Dr',sqft:1950,price:529500},{addr:'2507 Pecan Grove Rd',sqft:1720,price:471000},{addr:'2211 Juniper Trl',sqft:1905,price:515000}]};
+const deal={addr:'5117 Rosedale Ave',city:'Austin, TX 78756',price:684000,buyer:'Priya & Sam Okafor',seller:'Linda Brandt',eff:iso(addD(today,-5)),opt:7,fee:500,em:6840,fin:21,survey:5,close:iso(addD(today,34)),done:{}};
+const pipe=[
+  {id:'cedar',s:0,addr:'2418 Cedar Elm Ln',meta:'Pitch opened 3× · Nguyen',go:'pitch',flag:1},
+  {id:'barton',s:0,addr:'77 Barton Hills Dr',meta:'Presentation drafted',go:'pitch'},
+  {id:'lake',s:1,addr:'903 Lakeshore Ct',meta:'$612,000 · 12 days on market'},
+  {id:'rose',s:2,addr:'5117 Rosedale Ave',meta:'',go:'deal',flag:1},
+  {id:'kinney',s:2,addr:'1402 Kinney Ave',meta:'Financing approved · title clear'},
+  {id:'river',s:3,addr:'88 Riverbend Rd',meta:'Closed · $455,000'}];
+const STAGES=['Pitching','Listed','Under contract','Closed'];
+const LAB={done:'Done',late:'Overdue',soon:'Due soon',up:'Upcoming'};
+
+function items(){
+  const d0=parse(deal.eff),L=[];
+  const add=(id,name,ref,who,raw,noRoll)=>{const r=noRoll?{d:raw,moved:false}:roll(raw);L.push({id,name,ref,who,d:r.d,moved:r.moved})};
+  add('eff','Contract effective','Effective date','All parties',d0,1);
+  add('em','Earnest money ('+money(deal.em)+') & option fee ('+money(deal.fee)+') to title','¶5A · within 3 days','Buyer',addD(d0,3));
+  add('opt','Option period ends, 5:00 pm','¶5B · '+deal.opt+' days','Buyer’s agent',addD(d0,deal.opt));
+  add('srv','Survey delivered to buyer','¶6C · '+deal.survey+' days','Seller',addD(d0,deal.survey));
+  const tc=roll(addD(d0,20)).d;
+  add('tc','Title commitment delivered','¶6B · 20 days','Title company',addD(d0,20));
+  add('obj','Title objections due','¶6D · 5 days after commitment','Buyer’s agent',addD(tc,5));
+  add('apr','Appraisal back (target)','Lender task · 4 days before approval','Lender',addD(d0,deal.fin-4));
+  add('fin','Buyer approval deadline','Financing addendum · '+deal.fin+' days','Lender',addD(d0,deal.fin));
+  const cl=roll(parse(deal.close)).d;
+  add('walk','Final walkthrough','Task · day before closing','Buyer’s agent',addD(cl,-1),1);
+  add('cls','Closing & funding','¶9 · closing date','Title company',cl,1);
+  return L.sort((a,b)=>a.d-b.d);
+}
+const st=i=>deal.done[i.id]?'done':days(i.d)<0?'late':days(i.d)<=3?'soon':'up';
+items().forEach(i=>{if(i.d<today)deal.done[i.id]=true});
+
+function renderPipe(){
+  const L=items(),open=L.filter(i=>st(i)!=='done'),wk=open.filter(i=>days(i.d)<=7);
+  const nx=open[0];pipe.find(p=>p.id==='rose').meta=nx?'Next: '+nx.name+' · '+fmt(nx.d):'All deadlines met';
+  const n=s=>pipe.filter(p=>p.s===s).length;
+  $('#kpis').innerHTML=[[n(0),'Active pitches'],[n(1),'Listings live'],[n(2),'Under contract'],[wk.length,'Deadlines next 7 days',1]].map(k=>`<div class="kpi${k[2]?' hot':''}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+  $('#board').innerHTML=STAGES.map((s,x)=>`<div class="col"><h3><span>${s}</span><span>${n(x)}</span></h3>${pipe.filter(p=>p.s===x).map(p=>{const tag=p.go?'a':'div';return `<${tag} class="card${p.flag?' flag':''}"${p.go?` href="#${p.go}"`:''}><b>${esc(p.addr)}</b><span>${esc(p.meta)}</span></${tag}>`}).join('')}</div>`).join('');
+  $('#week').innerHTML=wk.length?wk.map(i=>`<li><time>${fmt(i.d)}</time><a href="#deal" style="color:inherit">${esc(i.name)}</a><span class="note">Rosedale</span></li>`).join(''):'<li><span></span><span>Nothing due this week.</span><span></span></li>';
+}
+
+const house=`<svg viewBox="0 0 300 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<circle cx="250" cy="70" r="26" fill="#ffd9cf" opacity=".5"/>
+<rect x="0" y="206" width="300" height="34" fill="#a92a12"/>
+<circle cx="56" cy="150" r="34" fill="#a92a12"/><circle cx="40" cy="170" r="26" fill="#b8301a"/><rect x="52" y="168" width="7" height="40" fill="#7d1f0d"/>
+<rect x="104" y="120" width="140" height="88" fill="#fff"/><rect x="104" y="120" width="140" height="10" fill="#f1ece4"/>
+<path d="M92 124 L174 64 L256 124 Z" fill="#17171a"/><path d="M174 64 L256 124 L238 124 L174 78 Z" fill="#33302c"/>
+<rect x="160" y="158" width="28" height="50" rx="2" fill="#cf3519"/><circle cx="182" cy="184" r="2" fill="#fff"/>
+<rect x="118" y="142" width="28" height="24" rx="2" fill="#ffe8c7"/><rect x="202" y="142" width="28" height="24" rx="2" fill="#ffe8c7"/>
+<rect x="131" y="142" width="2" height="24" fill="#f1ece4"/><rect x="215" y="142" width="2" height="24" fill="#f1ece4"/>
+<rect x="262" y="150" width="5" height="58" fill="#fff"/><rect x="262" y="154" width="30" height="4" fill="#fff"/><rect x="266" y="162" width="28" height="18" rx="2" fill="#fff"/>
+<text x="280" y="175" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="9" fill="#cf3519">SOLD</text></svg>`;
+
+function calc(){
+  const c=pitch.comps.filter(x=>x.sqft>0&&x.price>0);
+  const pp=c.length?c.reduce((s,x)=>s+x.price/x.sqft,0)/c.length:0;
+  const sug=Math.round(pp*pitch.sqft/1000)*1000;
+  return{c,pp,sug,lo:Math.round(sug*.97/5000)*5000,hi:Math.round(sug*1.03/5000)*5000,mx:Math.max(1,...c.map(x=>x.price/x.sqft))};
+}
+const SL=['Cover','Price','Marketing','Timeline','Why me'];
+function renderDeck(){
+  const p=pitch,k=calc(),deck=$('#deck'),sl=deck.scrollLeft;
+  deck.innerHTML=`
+  <div class="slide s-cover"><div class="t"><span class="sm">Listing presentation for ${esc(p.client)}</span><h3>${esc(p.addr)}</h3><p>${esc(p.city)}</p><p class="sm">${esc(p.beds)} bd · ${esc(p.baths)} ba · ${Number(p.sqft||0).toLocaleString('en-US')} sq ft · built ${esc(p.year)}</p><p class="ag">${esc(p.agent)}<br><span class="sm">${esc(p.brok)}</span></p></div>${house}</div>
+  <div class="slide"><div class="sp"><div><span class="sm">Suggested list price</span><b class="big">${money(k.sug)}</b><p>Range ${money(k.lo)} to ${money(k.hi)}</p><p class="sm" style="margin-top:1.5cqw">${k.c.length} closed comps nearby, averaging ${money(k.pp)} per sq ft, applied to your ${Number(p.sqft||0).toLocaleString('en-US')} sq ft.</p></div>
+  <div>${k.c.map(x=>`<div class="r"><span>${esc(x.addr)}</span><span class="tr"><i style="width:${(x.price/x.sqft/k.mx*100).toFixed(1)}%"></i></span><em>${money(x.price/x.sqft)}/ft</em></div>`).join('')||'<p class="sm">Add comps to price this home.</p>'}</div></div></div>
+  <div class="slide"><h3>How we'll sell ${esc(p.addr)}</h3><div class="mk">
+  <div><b>Pro photos & 3D tour</b><span>Shot in week one, twilight exterior</span></div><div><b>Coming soon on social</b><span>Seven-day buzz before MLS</span></div><div><b>MLS & syndication</b><span>Zillow, Realtor.com, Redfin</span></div>
+  <div><b>Open house weekend</b><span>First Saturday and Sunday live</span></div><div><b>Targeted buyer ads</b><span>Renters and movers near ${esc(String(p.city).split(' ').pop())}</span></div><div><b>Weekly seller report</b><span>Showings, feedback, online views</span></div></div></div>
+  <div class="slide"><h3>From signing to sold</h3><div class="steps">
+  <div><b>Week 1</b><span>Prep, staging, photos</span></div><div><b>Week 2</b><span>Coming soon, then live</span></div><div><b>Weeks 2–3</b><span>Showings and offers</span></div><div><b>Day 0</b><span>Under contract, deadlines tracked for you</span></div><div><b>30–45 days</b><span>Closing day</span></div></div></div>
+  <div class="slide"><h3>Why ${esc(String(p.agent).split(' ')[0])}</h3><div class="stats">
+  <div><b>${esc(p.sold)}</b><span class="sm">homes sold in 12 months</span></div><div><b>${esc(p.dom)}</b><span class="sm">average days on market</span></div><div><b>${esc(p.ratio)}%</b><span class="sm">of list price, on average</span></div></div><p class="sm">${esc(p.agent)} · ${esc(p.brok)}</p></div>`;
+  deck.scrollLeft=sl;
+}
+const ENG=[0.6,5.2,2.4,1.9,0.9];
+function renderPitchForm(){
+  document.querySelectorAll('[data-k]').forEach(el=>{if(document.activeElement!==el)el.value=pitch[el.dataset.k]});
+  $('#comps').innerHTML=pitch.comps.map((c,i)=>`<tr><td><input type="text" aria-label="Comp ${i+1} address" data-ci="${i}" data-cf="addr" value="${esc(c.addr)}"></td><td><input type="number" aria-label="Comp ${i+1} sq ft" data-ci="${i}" data-cf="sqft" value="${esc(c.sqft)}"></td><td><input type="number" aria-label="Comp ${i+1} sold price" data-ci="${i}" data-cf="price" value="${esc(c.price)}"></td><td><button type="button" class="x" data-rm="${i}" aria-label="Remove comp ${i+1}">×</button></td></tr>`).join('');
+  $('#dots').innerHTML=SL.map((s,i)=>`<button type="button" data-go="${i}">${s}</button>`).join('');
+  const mx=Math.max(...ENG);
+  $('#eng').innerHTML=SL.map((s,i)=>`<div class="eb"><span>${s}</span><span class="tr"><i style="width:${ENG[i]/mx*100}%"></i></span><em>${ENG[i]} min</em></div>`).join('');
+}
+const goSlide=i=>{const d=$('#deck'),s=d.children[i];if(s)d.scrollTo({left:s.offsetLeft-d.offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const curSlide=()=>{const d=$('#deck');return Math.round(d.scrollLeft/Math.max(1,d.clientWidth+14))};
+const markDot=()=>{const c=curSlide();document.querySelectorAll('#dots button').forEach((b,i)=>b.classList.toggle('on',i===c))};
+
+function renderDeal(){
+  const L=items(),done=L.filter(i=>st(i)==='done').length,open=L.filter(i=>st(i)!=='done'),late=L.filter(i=>st(i)==='late').length;
+  document.querySelectorAll('[data-dk]').forEach(el=>{if(document.activeElement!==el)el.value=deal[el.dataset.dk]});
+  $('#dhead').innerHTML=`<h1>${esc(deal.addr)}</h1><p class="sub" style="margin-bottom:6px">${money(deal.price)} · Buyers ${esc(deal.buyer)} · Seller ${esc(deal.seller)} · closing ${fmt(L[L.length-1].d)}</p>
+  <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="${done}"><i style="width:${done/L.length*100}%"></i></div>
+  <p class="note" style="margin:0 0 18px">${done} of ${L.length} steps complete${late?` · <b style="color:var(--late)">${late} overdue</b>`:''}${open[0]?` · next: ${esc(open[0].name)} ${rel(open[0].d)}`:''}</p>`;
+  $('#tl').innerHTML=L.map(i=>{const s=st(i);return `<li class="${s}"><div class="dt"><b>${md(i.d)}</b><span>${wd(i.d)} · ${rel(i.d)}</span></div><span class="dot"></span>
+  <div><p class="nm">${esc(i.name)}</p><p class="ref">${esc(i.ref)} · ${esc(i.who)}${i.moved?' · moved past weekend/holiday':''}</p><p class="rem">${s==='done'?'Completed':'Auto-reminder to '+esc(i.who)+' 48 h before'}</p></div>
+  <div class="rt"><span class="chip ${s}">${LAB[s]}</span><label class="ck"><input type="checkbox" data-done="${i.id}" ${deal.done[i.id]?'checked':''} aria-label="Mark done: ${esc(i.name)}"></label></div></li>`}).join('');
+  $('#phone').innerHTML=`<p class="note" style="margin:0">Your home purchase</p><b style="font:800 20px/1.2 Archivo,system-ui">${esc(deal.addr)}</b>
+  <div class="prog"><i style="width:${done/L.length*100}%"></i></div><p class="note" style="margin:0">${done} of ${L.length} steps done</p>
+  <ul>${open.slice(0,3).map(i=>`<li><span>${esc(i.name)}</span><time>${md(i.d)}</time></li>`).join('')||'<li>You’re all set.</li>'}</ul>
+  <p class="note" style="margin:12px 0 0">Questions? ${esc(pitch.agent)} · (512) 555-0148</p>`;
+}
+function renderAll(){renderPipe();renderDeck();renderPitchForm();renderDeal();markDot()}
+
+const VIEWS=['pipeline','pitch','deal'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'pipeline';
+  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v;const n=$('#n-'+x);x===v?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current')});
+  window.scrollTo(0,0);markDot()}
+window.addEventListener('hashchange',route);
+
+document.addEventListener('input',e=>{const t=e.target,num=t.type==='number';
+  if(t.dataset.k){pitch[t.dataset.k]=num?Number(t.value):t.value;renderDeck();renderPipe()}
+  else if(t.dataset.ci){pitch.comps[+t.dataset.ci][t.dataset.cf]=num?Number(t.value):t.value;renderDeck()}
+  else if(t.dataset.dk){if(t.type==='date'&&!t.value)return;deal[t.dataset.dk]=num?Number(t.value):t.value;renderDeal();renderPipe()}});
+document.addEventListener('change',e=>{const id=e.target.dataset.done;if(id){deal.done[id]=e.target.checked;renderDeal();renderPipe();if(e.target.checked)toast('Marked done, buyers’ status link updated')}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.rm){pitch.comps.splice(+b.dataset.rm,1);renderPitchForm();renderDeck()}
+  else if(b.dataset.go){goSlide(+b.dataset.go)}});
+$('#addc').addEventListener('click',()=>{pitch.comps.push({addr:'New comp',sqft:1800,price:500000});renderPitchForm();renderDeck()});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('https://listtoclose.app/p/cedar-elm-ln');toast('Seller link copied')}catch(_){toast('Link: listtoclose.app/p/cedar-elm-ln')}});
+$('#won').addEventListener('click',()=>{const c=pipe.find(p=>p.id==='cedar');if(c.s===0){c.s=1;c.meta='Listing agreement signed · going live';c.flag=0;delete c.go}renderPipe();toast('Won! 2418 Cedar Elm Ln moved to Listed');location.hash='#pipeline'});
+$('#deck').addEventListener('scroll',()=>{clearTimeout(markDot.h);markDot.h=setTimeout(markDot,80)});
+$('#deck').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goSlide(Math.min(SL.length-1,curSlide()+1))}if(e.key==='ArrowLeft'){e.preventDefault();goSlide(Math.max(0,curSlide()-1))}});
+/* ---- Real contract reading through Claude ---- */
+let samplePromise=null;
+const getSample=()=>samplePromise||(samplePromise=(async()=>{try{return window.claude?.use?await window.claude.use('sample'):null}catch(_){return null}})());
+getSample().then(s=>{if(!s)$('#dropnote').textContent='Contract reading is available when this page is opened inside Claude. You can still enter dates by hand.'});
+async function readPdf(buf){
+  const lib=window.pdfjsLib;if(!lib)throw{message:'The PDF reader did not load. Try a photo of the contract instead.'};
+  const doc=await lib.getDocument({data:buf,isEvalSupported:false}).promise;let text='';
+  for(let i=1;i<=Math.min(doc.numPages,24);i++){const p=await doc.getPage(i);const tc=await p.getTextContent();text+='\n--- page '+i+' ---\n'+tc.items.map(t=>t.str).join(' ')}
+  return{doc,text};
+}
+async function pageImages(doc,max){
+  const out=[];for(let i=1;i<=Math.min(doc.numPages,max);i++){const p=await doc.getPage(i),v=p.getViewport({scale:1.5}),c=document.createElement('canvas');
+  c.width=v.width;c.height=v.height;await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;out.push(await new Promise(r=>c.toBlob(r,'image/jpeg',.85)))}return out;
+}
+const PROMPT=()=>`You read US residential real-estate purchase contracts, for example the Texas TREC 20-17 "One to Four Family Residential Contract (Resale)" and its Third Party Financing Addendum.
+Extract the deal terms and return ONLY one JSON object, no prose, with exactly these keys:
+form (form name or number), address (street line only), city (city, state ZIP), price (sales price, number), buyer, seller (names as written),
+effectiveDate (YYYY-MM-DD, or null if blank), optionDays (number or null), optionFee (number or null), earnestMoney (number or null),
+financingDays (days for buyer approval in the financing addendum, or null), surveyDays (days to deliver the survey, or null), closingDate (YYYY-MM-DD or null),
+notes (array of short strings: blank fields, handwritten changes, special provisions, anything you were unsure of).
+Use null for anything not in the contract. Never guess a number or a date. Today is ${iso(today)}; if a date has no year, use its next occurrence.`;
+async function askJSON(sample,input,opts){
+  if(typeof sample.json==='function'){try{return await sample.json(input,opts)}catch(e){if(e&&e.code)throw e}}
+  const r=await sample(input,opts);const t=String(r.text||'');const m=t.match(/\{[\s\S]*\}/);if(!m)throw{message:'Claude did not return the contract terms. Try again.'};return JSON.parse(m[0]);
+}
+const isDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
+const isNum=v=>typeof v==='number'&&isFinite(v)&&v>=0;
+function showResult(x,fname){
+  const F=[['Form',x.form],['Property',[x.address,x.city].filter(Boolean).join(', ')],['Sales price',isNum(x.price)?money(x.price):null],['Buyer',x.buyer],['Seller',x.seller],
+    ['Effective date',isDate(x.effectiveDate)?fmt(parse(x.effectiveDate)):null],['Option period',isNum(x.optionDays)?x.optionDays+' days':null],['Option fee',isNum(x.optionFee)?money(x.optionFee):null],
+    ['Earnest money',isNum(x.earnestMoney)?money(x.earnestMoney):null],['Financing',isNum(x.financingDays)?x.financingDays+' days':null],['Survey',isNum(x.surveyDays)?x.surveyDays+' days':null],['Closing date',isDate(x.closingDate)?fmt(parse(x.closingDate)):null]];
+  const notes=Array.isArray(x.notes)?x.notes.slice(0,8):[];const miss=F.filter(f=>!f[1]).length;
+  $('#xres').innerHTML=`<table style="margin-top:12px">${F.map(f=>`<tr><td class="note">${f[0]}</td><td style="text-align:right;font-weight:600">${f[1]?esc(f[1]):'<span style="color:var(--warn)">Not found, enter below</span>'}</td></tr>`).join('')}</table>
+  ${notes.length?`<p class="note" style="margin:10px 0 4px"><b>Claude flagged:</b></p><ul class="note" style="margin:0;padding-left:18px">${notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}
+  <p class="note" style="margin-top:8px">${miss?miss+' field'+(miss>1?'s':'')+' missing. ':''}Check every date against ${esc(fname)} before you rely on it.</p>`;
+}
+function applyResult(x){
+  if(x.address)deal.addr=String(x.address);if(x.city)deal.city=String(x.city);if(isNum(x.price))deal.price=x.price;
+  if(x.buyer)deal.buyer=String(x.buyer);if(x.seller)deal.seller=String(x.seller);
+  if(isDate(x.effectiveDate))deal.eff=x.effectiveDate;if(isNum(x.optionDays))deal.opt=x.optionDays;if(isNum(x.optionFee))deal.fee=x.optionFee;
+  if(isNum(x.earnestMoney))deal.em=x.earnestMoney;if(isNum(x.financingDays))deal.fin=x.financingDays;if(isNum(x.surveyDays))deal.survey=x.surveyDays;
+  if(isDate(x.closingDate))deal.close=x.closingDate;
+  deal.done={eff:true};const r=pipe.find(p=>p.id==='rose');if(r)r.addr=deal.addr;
+}
+let busy=false;
+$('#file').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f||busy)return;
+  const z=$('#drop'),m=$('#dropmsg');const sample=await getSample();
+  if(!sample){m.textContent='Claude is not available in this view';return}
+  busy=true;z.classList.add('busy');m.textContent='Reading '+f.name+'…';$('#xres').textContent='';
+  try{
+    let input=PROMPT(),images=[];const lim=await sample.limits?.().catch(()=>null);const canImg=!!(lim&&lim.images);
+    if(/^image\//.test(f.type)){if(!canImg)throw{message:'Photos can’t be read here. Upload the PDF instead.'};images=[f];input+='\n\nThe contract is in the attached photo.'}
+    else{
+      const {doc,text}=await readPdf(await f.arrayBuffer());
+      if(text.replace(/\s|---\s*page\s*\d+\s*---/g,'').length>400)input+='\n\nCONTRACT TEXT:\n'+text.slice(0,120000);
+      else{if(!canImg)throw{message:'This PDF is a scan with no text layer. Upload a text PDF.'};m.textContent='Scanned PDF, reading the pages…';images=await pageImages(doc,8);input+='\n\nThe contract pages are attached as images.'}
+    }
+    m.textContent='Claude is reading '+f.name+'…';
+    const x=await askJSON(sample,input,images.length?{images,modelTier:'default'}:{modelTier:'default'});
+    if(!x||typeof x!=='object')throw{message:'Claude did not return the contract terms. Try again.'};
+    applyResult(x);showResult(x,f.name);renderDeal();renderPipe();
+    m.textContent='Contract read · deadlines rebuilt from '+f.name;toast('Deadlines scheduled from the real contract');
+  }catch(err){
+    const c=err&&err.code;m.textContent=c==='not_granted'?'Claude access was not allowed. Enter dates by hand.':c==='rate_limited'?'Too many requests. Wait a minute and try again.':(err&&err.message)||'Could not read this file.';
+  }finally{busy=false;z.classList.remove('busy')}
+});
+
+renderAll();route();
+}
+</script>
+</body>
+</html>
