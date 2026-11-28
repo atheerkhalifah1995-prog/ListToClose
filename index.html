@@ -31,6 +31,9 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #ef44
 <div style="font-family:Inter,system-ui,sans-serif;color:#f4f1ec;background:#111113;overflow-x:clip">
 
 <!-- NAV -->
+<a href="app.html#pitch" style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;background:#ef4423;color:#fff;text-decoration:none;padding:11px 16px;font:600 15px Inter,system-ui;text-align:center">
+<span style="background:#fff;color:#ef4423;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700">Offer</span>
+Your first listing presentation is free. Create it in minutes <span aria-hidden="true">→</span></a>
 <header style="position:sticky;top:0;z-index:20;background:rgba(17,17,19,.86);backdrop-filter:blur(12px);border-bottom:1px solid #26262b">
 <div style="max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
 <a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#f4f1ec;font:800 21px/1 Archivo,system-ui;letter-spacing:-.02em">
@@ -61,7 +64,11 @@ ListToClose</a>
 <input id="hero-email" type="email" placeholder="you@brokerage.com" style="flex:1 1 240px;min-height:54px;padding:0 20px;border-radius:999px;border:1px solid #34343b;background:#18181c;color:#f4f1ec;font:16px Inter,system-ui">
 <button type="button" style="min-height:54px;padding:0 26px;border:0;border-radius:999px;background:#ef4423;color:#fff;font:600 16px Inter,system-ui;cursor:pointer">Get early access</button>
 </form>
-<p style="margin:14px 0 0;font-size:14px;color:#8d887f">Free during beta · No card needed</p>
+<a href="app.html#pitch" style="display:inline-flex;align-items:center;gap:12px;margin:22px 0 0;padding:14px 20px;border:1px solid #3a3a40;border-radius:16px;color:#f4f1ec;text-decoration:none;background:#18181c">
+<span style="font:900 26px/1 Archivo,system-ui;color:#ef4423">Free</span>
+<span style="font-size:15px;line-height:1.35"><b style="display:block">Your first listing presentation</b><span style="color:#9d988f">Photos, comps, pricing, net sheet, ready PDF</span></span>
+<span aria-hidden="true" style="font-size:20px">→</span></a>
+<p style="margin:14px 0 0;font-size:14px;color:#8d887f">One free presentation per email · No card needed</p>
 </div>
 
 <!-- HERO ANIMATION -->
@@ -265,7 +272,8 @@ ListToClose</a>
 <section id="pricing" style="background:#f5f2ed;color:#17171a;padding:96px 24px">
 <div style="max-width:1240px;margin:0 auto">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
-<h2 style="margin:0;font:900 clamp(34px,4.2vw,54px)/1.03 Archivo,system-ui;letter-spacing:-.03em">Simple pricing.</h2>
+<div><h2 style="margin:0;font:900 clamp(34px,4.2vw,54px)/1.03 Archivo,system-ui;letter-spacing:-.03em">Simple pricing.</h2>
+<p style="margin:12px 0 0;font-size:17px;color:#4f4b45">Every new account gets <b style="color:#ef4423">one listing presentation free</b>. <a href="app.html#pitch" style="font-weight:600">Create yours</a></p></div>
 <div style="display:flex;background:#e7e1d7;border-radius:999px;padding:4px" role="group" aria-label="Billing period">
 <button type="button" id="bm" aria-pressed="true" style="min-height:44px;padding:0 20px;border:0;border-radius:999px;font:600 15px Inter,system-ui;cursor:pointer;background:#17171a;color:#fff">Monthly</button>
 <button type="button" id="by" aria-pressed="false" style="min-height:44px;padding:0 20px;border:0;border-radius:999px;font:600 15px Inter,system-ui;cursor:pointer;background:transparent;color:#17171a">Yearly · 2 months free</button>
@@ -359,7 +367,7 @@ function set(y){ps.textContent=y?'$32':'$39';pt.textContent=y?'$107':'$129';
 bm.addEventListener('click',()=>set(false));by.addEventListener('click',()=>set(true));
 document.querySelectorAll('form').forEach(f=>{const b=f.querySelector('button'),i=f.querySelector('input');
 b.addEventListener('click',()=>{const v=i.value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){i.focus();i.style.borderColor='#ef4423';return}
-b.textContent='Thanks, we\u2019ll be in touch';b.disabled=true;i.disabled=true})});
+let n=f.nextElementSibling;if(!n||!n.dataset.msg){n=document.createElement('p');n.dataset.msg=1;n.style.cssText='margin:12px 0 0;font-size:14px;font-weight:600';f.after(n)}n.textContent='Sign-up is not open yet. It opens with the beta.'})});
 }</script>
 </body>
 </html>

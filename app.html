@@ -267,6 +267,16 @@ select{font:16px Inter,system-ui;min-height:44px;padding:0 10px;border-radius:10
 .gal.g4{grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:1fr 1fr}.gal.g4 div:first-child{grid-row:span 2}.gal.g4 div:last-child{grid-column:span 2}
 .gal.g5{grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:1fr 1fr}.gal.g5 div:first-child{grid-row:span 2}
 .gal.g6{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+.freeb{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.freeb.used{background:var(--panel);color:var(--mute)}
+.freeb.lock{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.modal{position:fixed;inset:0;background:rgba(10,10,12,.6);display:grid;place-items:center;z-index:50;padding:16px}
+.modal[hidden]{display:none}
+.mbox{width:min(520px,100%);background:var(--bg);color:var(--ink);border-radius:22px;padding:28px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.mbox h2{font-size:28px;margin:0 0 8px}
+.plan{border:2px solid var(--red);border-radius:16px;padding:16px 18px;margin:16px 0}
+.plan b{font:800 30px/1 Archivo,system-ui}
+.tagfree{display:inline-block;align-self:flex-start;background:var(--ok);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
 
 </style>
 </head>
@@ -314,6 +324,7 @@ select{font:16px Inter,system-ui;min-height:44px;padding:0 10px;border-radius:10
   <div class="svc">
     <a class="sv" href="#pitch">
       <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="6" y="10" width="78" height="52" rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><rect x="14" y="18" width="34" height="36" rx="3" fill="var(--red)"/><path d="M54 22h22M54 30h22M54 38h14" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"/><rect x="36" y="22" width="78" height="52" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><path d="M48 60l12-14 9 9 7-6 14 11z" fill="var(--red)"/><circle cx="96" cy="36" r="5" fill="var(--warn)"/></svg>
+      <span class="tagfree">Your first one is free</span>
       <b>Build a listing presentation</b>
       <span>House photos, comps, pricing and a seller net sheet, exported as a ready PDF to win the listing.</span>
       <em>Start a presentation</em>
@@ -404,6 +415,7 @@ select{font:16px Inter,system-ui;min-height:44px;padding:0 10px;border-radius:10
 <section id="v-pitch" hidden>
   <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:6px">
     <div><h1>Win the listing</h1><p class="sub" style="margin:0">Fill in the home, your comps and your brand. The presentation builds itself and downloads as a ready PDF.</p></div>
+    <span class="freeb" id="freeBadge"></span>
   </div>
   <div class="pitch" style="margin-top:18px">
     <form class="panel" id="pform" onsubmit="return false">
@@ -464,6 +476,17 @@ select{font:16px Inter,system-ui;min-height:44px;padding:0 10px;border-radius:10
   </div>
 </section>
 </main>
+</div>
+<div class="modal" id="paywall" hidden role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+  <div class="mbox">
+    <h2 id="pwTitle">Your free presentation is used</h2>
+    <p class="note" style="font-size:15px;margin:0" id="pwText"></p>
+    <div class="plan"><div class="row" style="justify-content:space-between"><span style="font-weight:700">Solo</span><span><b>$39</b> <span class="note">/ month</span></span></div>
+      <p class="note" style="margin:8px 0 0">Unlimited listing presentations, contract reading and deadline tracking.</p></div>
+    <p class="note" style="margin:0 0 14px">Paid plans open with the full launch. Join the waitlist and you will be first in.</p>
+    <div class="row"><a href="index.html#waitlist" class="pwlink" style="background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px">Join the waitlist</a>
+      <button type="button" id="pwBack">Edit my free presentation</button><button type="button" id="pwClose">Close</button></div>
+  </div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -664,7 +687,7 @@ ${tourSets().map((s,j)=>galSlide(s,j)).join('')}
  <div><span>Next week</span><b>Go live</b><span>Coming soon, then MLS, open house and ads.</span></div></div>
  <div class="ctc">${hs()}<div style="flex:1"><b>${esc(u.name)}</b><span class="mu">${esc(u.brok)}</span><p style="margin-top:calc(var(--u)*.4)">${p.phone?esc(p.phone)+' · ':''}${esc(u.email)}</p></div>${logo}</div></div>${foot()}</div>`;
 }
-function renderDeck(){SL=slideLabels();const deck=$('#deck'),sl=deck.scrollLeft;deck.style.setProperty('--ac',S.pitch.accent);deck.innerHTML=slidesHTML();deck.scrollLeft=sl;sizeDeck()}
+function renderDeck(){if(typeof renderFree==='function'&&S)try{renderFree()}catch(_){}SL=slideLabels();const deck=$('#deck'),sl=deck.scrollLeft;deck.style.setProperty('--ac',S.pitch.accent);deck.innerHTML=slidesHTML();deck.scrollLeft=sl;sizeDeck()}
 const sizeDeck=()=>{const d=$('#deck');if(d.clientWidth)d.style.setProperty('--u',(d.clientWidth/100)+'px')};
 const deckRO=new ResizeObserver(sizeDeck);deckRO.observe($('#deck'));
 function renderPitchForm(){
@@ -723,12 +746,29 @@ async function exportPDF(){
       const c=await window.html2canvas(sl[i],{scale:1.5,backgroundColor:'#ffffff',width:1600,height:900,useCORS:true,logging:false});
       if(i)pdf.addPage([1600,900],'landscape');pdf.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,1600,900)}
     const name='Listing Presentation - '+String(S.pitch.addr).replace(/[^\w\s-]/g,'').trim()+'.pdf';
-    pdf.save(name);note.textContent='Downloaded “'+name+'”.';log('Presentation PDF · '+S.pitch.addr);save();renderHome();
+    pdf.save(name);useCredit();note.textContent='Downloaded “'+name+'”.';log('Presentation PDF · '+S.pitch.addr);save();renderHome();
   }catch(err){note.textContent=(err&&err.message)||'The PDF could not be made. Try Print, then Save as PDF.'}
   finally{if(stage)stage.remove();b.disabled=false;b.textContent=old}
 }
-$('#pdfBtn').addEventListener('click',exportPDF);
-$('#printBtn').addEventListener('click',async()=>{let ps=$('#printStage');if(!ps){ps=document.createElement('div');ps.id='printStage';document.body.appendChild(ps)}ps.style.setProperty('--ac',S.pitch.accent);ps.innerHTML=slidesHTML();await waitImgs(ps);try{window.print()}catch(_){$('#pdfNote').textContent='Printing is blocked here. Use Download PDF.'}});
+/* one free presentation (one property) per email */
+const CK='listtoclose:credits';
+const getCred=()=>{try{return JSON.parse(localStorage.getItem(CK)||'{}')}catch(_){return {}}};
+const setCred=c=>{try{localStorage.setItem(CK,JSON.stringify(c))}catch(_){}};
+const normA=a=>String(a||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const mailKey=()=>String(S.user.email||'').trim().toLowerCase();
+function freeState(){const c=getCred()[mailKey()];if(!c)return{st:'free'};return normA(c.addr)===normA(S.pitch.addr)?{st:'same',c}:{st:'lock',c}}
+function renderFree(){const f=freeState(),b=$('#freeBadge');if(!b)return;
+  b.className='freeb'+(f.st==='same'?' used':f.st==='lock'?' lock':'');
+  b.textContent=f.st==='free'?'Your first presentation is free':f.st==='same'?'Free presentation: '+f.c.addr:'Free presentation used on '+f.c.addr}
+function paywall(c){$('#pwText').textContent='Your free presentation is for '+c.addr+'. You can edit and download it as often as you like. A presentation for '+(S.pitch.addr||'another home')+' needs a paid plan.';$('#paywall').hidden=false;$('#pwClose').focus()}
+$('#pwClose').addEventListener('click',()=>{$('#paywall').hidden=true});
+$('#paywall').addEventListener('click',e=>{if(e.target.id==='paywall')$('#paywall').hidden=true});
+$('#pwBack').addEventListener('click',()=>{const c=getCred()[mailKey()];if(c&&c.snap){S.pitch=Object.assign(defaultPitch(),c.snap,{gallery:S.pitch.gallery,headshot:S.pitch.headshot,logo:S.pitch.logo});save();renderDeck();renderPitchForm();renderFree()}$('#paywall').hidden=true});
+function gate(){const f=freeState();if(f.st==='lock'){paywall(f.c);return false}return true}
+function useCredit(){const f=freeState();if(f.st!=='free')return;const c=getCred();const snap=Object.assign({},S.pitch);delete snap.gallery;delete snap.headshot;delete snap.logo;
+  c[mailKey()]={addr:S.pitch.addr,at:Date.now(),snap};setCred(c);log('Free presentation used · '+S.pitch.addr);save();renderFree();renderHome()}
+$('#pdfBtn').addEventListener('click',()=>{if(gate())exportPDF()});
+$('#printBtn').addEventListener('click',async()=>{if(!gate())return;useCredit();let ps=$('#printStage');if(!ps){ps=document.createElement('div');ps.id='printStage';document.body.appendChild(ps)}ps.style.setProperty('--ac',S.pitch.accent);ps.innerHTML=slidesHTML();await waitImgs(ps);try{window.print()}catch(_){$('#pdfNote').textContent='Printing is blocked here. Use Download PDF.'}});
 
 /* ---------- router ---------- */
 const VIEWS=['start','home','upload','deal','pitch'];
