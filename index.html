@@ -3,371 +3,170 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ListToClose · Win the listing. Never miss a deadline.</title>
-<meta name="description" content="ListToClose builds the seller presentation that wins the listing, then reads the signed contract and runs every deadline to closing.">
-<style>html{scroll-behavior:smooth;scroll-padding-top:80px}*{box-sizing:border-box}</style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#111113}
-a{color:#ef4423}a:hover{color:#ff6a4d}
-@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes scan{0%{top:6%;opacity:0}8%{opacity:1}80%{opacity:1}100%{top:94%;opacity:0}}
-@keyframes mark{0%,30%{background-size:0% 100%}45%,100%{background-size:100% 100%}}
-@keyframes fly{0%,35%{opacity:0;transform:translate(0,0) scale(.8)}45%{opacity:1;transform:translate(0,0) scale(1)}75%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1)}85%,100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.6)}}
-@keyframes tick{0%,40%{background:#2a2a2e;border-color:#3a3a40}55%,100%{background:#2fbf7a;border-color:#2fbf7a}}
-@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
-@keyframes grow{from{width:0}}
-@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(var(--r,0deg))}}
-@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(239,68,35,.55)}50%{box-shadow:0 0 0 14px rgba(239,68,35,0)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
-details[open] summary span:last-child{transform:rotate(45deg)}
-input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #ef4423;outline-offset:3px}
-</style>
+<title>ShahiTop · Listing presentations, contract deadlines and marketing for real estate agents</title>
+<meta name="description" content="ShahiTop is the workspace for US real estate agents: build a listing presentation in minutes, turn a signed contract into every deadline automatically, and get the marketing kit for each listing. Your first presentation is free.">
+<link rel="canonical" href="https://atheerkhalifah1995-prog.github.io/ListToClose/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f6f5f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShahiTop">
+<meta property="og:title" content="ShahiTop · Win the listing. Close on time.">
+<meta property="og:description" content="Listing presentations, contract deadlines, offers and marketing in one place for US real estate agents. First presentation free.">
+<meta property="og:url" content="https://atheerkhalifah1995-prog.github.io/ListToClose/">
+<meta property="og:image" content="https://atheerkhalifah1995-prog.github.io/ListToClose/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ShahiTop · Win the listing. Close on time.">
+<meta name="twitter:description" content="Listing presentations, contract deadlines, offers and marketing for US real estate agents.">
+<meta name="twitter:image" content="https://atheerkhalifah1995-prog.github.io/ListToClose/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1204a">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://atheerkhalifah1995-prog.github.io/ListToClose/#org","name":"ShahiTop, Inc.","alternateName":"ShahiTop","url":"https://atheerkhalifah1995-prog.github.io/ListToClose/","logo":"https://atheerkhalifah1995-prog.github.io/ListToClose/icon-512.png","email":"atheerkhalifah1995@gmail.com","foundingDate":"2021-05-05","address":{"@type":"PostalAddress","streetAddress":"651 N Broad St, Suite 206","addressLocality":"Middletown","addressRegion":"DE","postalCode":"19709","addressCountry":"US"}},
+{"@type":"WebSite","@id":"https://atheerkhalifah1995-prog.github.io/ListToClose/#site","url":"https://atheerkhalifah1995-prog.github.io/ListToClose/","name":"ShahiTop","publisher":{"@id":"https://atheerkhalifah1995-prog.github.io/ListToClose/#org"},"inLanguage":"en-US"},
+{"@type":"SoftwareApplication","name":"ShahiTop","applicationCategory":"BusinessApplication","applicationSubCategory":"Real estate agent software","operatingSystem":"Web browser","url":"https://atheerkhalifah1995-prog.github.io/ListToClose/app/","description":"Web app for US real estate agents to build listing presentations, read purchase contracts into deadline timelines, manage listings, showings and offers, and produce listing marketing.","featureList":["Listing presentation builder with comps, pricing and seller net sheet, exported as PDF","AI purchase contract reading that schedules every deadline, with weekend and holiday roll-forward","Transaction checklist, documents, email templates and calendar export","Listing prep, showing feedback and offer comparison with net to seller","Listing marketing kit: description, social posts, flyer, property website and reel video","Client status page"],"publisher":{"@id":"https://atheerkhalifah1995-prog.github.io/ListToClose/#org"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","description":"First listing presentation and marketing kit free for one property, plus deal tracking."},{"@type":"Offer","name":"Solo","price":"39","priceCurrency":"USD","description":"Unlimited presentations and marketing kits. Monthly subscription."}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is ShahiTop?","acceptedAnswer":{"@type":"Answer","text":"ShahiTop is a web app for US real estate agents. It builds listing presentations, reads signed purchase contracts into a full deadline timeline, tracks listings, showings and offers, and produces the marketing for each listing."}},
+{"@type":"Question","name":"Is the first listing presentation really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every account can export a complete listing presentation and marketing kit for its first property at no cost, with no card required. You can re-edit and re-download that property's presentation as often as you like."}},
+{"@type":"Question","name":"Which contracts can ShahiTop read?","acceptedAnswer":{"@type":"Answer","text":"The AI reader handles residential purchase contracts from any US state, including scanned PDFs and photos. It extracts the price, effective date, option or inspection period, earnest money, financing period and closing date, then schedules every deadline. Always confirm the dates against the signed contract."}},
+{"@type":"Question","name":"How are deadlines calculated?","acceptedAnswer":{"@type":"Answer","text":"Each deadline is counted from the effective date using the periods in the contract. Deadlines that land on a weekend or federal holiday roll to the next business day, and each one is labeled with who is responsible."}},
+{"@type":"Question","name":"Who can see my data?","acceptedAnswer":{"@type":"Answer","text":"Only you. Every row and file is protected by row-level security tied to your account. You can export all of your data or delete your account at any time from Settings."}},
+{"@type":"Question","name":"Is ShahiTop legal advice?","acceptedAnswer":{"@type":"Answer","text":"No. ShahiTop is a productivity tool. It does not give legal, tax or financial advice, and the signed contract always controls."}}]}
+]}
+</script>
 </head>
 <body>
-<div style="font-family:Inter,system-ui,sans-serif;color:#f4f1ec;background:#111113;overflow-x:clip">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="./" aria-label="ShahiTop home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e8492c"/><path d="M7 17.5 16 9l9 8.5" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="m12 20 3 3 6-6" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>ShahiTop</a>
+  <nav aria-label="Main"><ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="app/">Sign in</a></li></ul></nav>
+  <a class="btn pri sm" href="app/">Start free</a>
+</div></header>
 
-<!-- NAV -->
-<a href="app.html#pitch" style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;background:#ef4423;color:#fff;text-decoration:none;padding:11px 16px;font:600 15px Inter,system-ui;text-align:center">
-<span style="background:#fff;color:#ef4423;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700">Offer</span>
-Your first listing presentation is free. Create it in minutes <span aria-hidden="true">→</span></a>
-<header style="position:sticky;top:0;z-index:20;background:rgba(17,17,19,.86);backdrop-filter:blur(12px);border-bottom:1px solid #26262b">
-<div style="max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-<a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#f4f1ec;font:800 21px/1 Archivo,system-ui;letter-spacing:-.02em">
-<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="2" width="3" height="27" rx="1" fill="#f4f1ec"></rect><rect x="5" y="6" width="22" height="3" rx="1" fill="#f4f1ec"></rect><g style="transform-origin:19px 9px;animation:swing 3.2s ease-in-out infinite"><rect x="11" y="11" width="16" height="11" rx="2" fill="#ef4423"></rect><path d="M15 16.5l2.2 2.2 4.5-4.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"></path></g></svg>
-ListToClose</a>
-<nav aria-label="Main" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-<a href="#win" style="color:#b9b4ac;text-decoration:none;font-weight:500;padding:12px 14px">Win listings</a>
-<a href="#deadlines" style="color:#b9b4ac;text-decoration:none;font-weight:500;padding:12px 14px">Deadlines</a>
-<a href="#pricing" style="color:#b9b4ac;text-decoration:none;font-weight:500;padding:12px 14px">Pricing</a>
-<a href="#faq" style="color:#b9b4ac;text-decoration:none;font-weight:500;padding:12px 14px">FAQ</a>
-<a href="app.html" style="color:#f4f1ec;text-decoration:none;font-weight:600;padding:11px 18px;border:1px solid #3a3a40;border-radius:999px">Try the demo</a>
-<a href="#waitlist" style="background:#ef4423;color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px">Join the waitlist</a>
-</nav>
-</div>
-</header>
+<main id="main">
+<section class="hero" style="padding-bottom:20px"><div class="wrap">
+  <p class="eyebrow rv"><b>FREE</b> Your first listing presentation is on us</p>
+  <h1 class="rv">Win the listing. <em>Close on time.</em></h1>
+  <p class="lead rv">ShahiTop builds the listing presentation that wins the appointment, turns the signed contract into every deadline, and runs the marketing in between. One workspace for US real estate agents.</p>
+  <div class="ctas rv"><a class="btn pri" href="app/">Create your free presentation</a><a class="btn" href="#how">See how it works</a></div>
+  <p class="fine">No card required · Works in any browser · Your data stays private</p>
+  <figure class="frame rv" id="heroFrame" style="margin-bottom:0"><div class="bar"><i></i><i></i><i></i><span>ShahiTop · Home</span></div>
+    <img src="assets/app-home.webp" width="1600" height="1000" alt="ShahiTop home screen with active deals, deadlines in the next seven days and recent activity" fetchpriority="high"></figure>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="strip rv" aria-label="ShahiTop at a glance">
+    <div><b>1 drop</b><span>A signed contract becomes a deal with every deadline</span></div>
+    <div><b>10 slides</b><span>Branded presentation with comps, price and net sheet</span></div>
+    <div><b>5 assets</b><span>Description, posts, flyer, website and reel per listing</span></div>
+    <div><b>50 states</b><span>AI reads purchase contracts from any US state</span></div>
+  </div>
+</div></section>
 
-<!-- HERO -->
-<section id="top" style="position:relative;padding:72px 24px 96px">
-<div style="position:absolute;inset:0;background-image:linear-gradient(#1b1b1f 1px,transparent 1px),linear-gradient(90deg,#1b1b1f 1px,transparent 1px);background-size:56px 56px;opacity:.7" aria-hidden="true"></div>
-<div style="position:relative;max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<section id="how"><div class="wrap">
+  <div class="sh c rv"><p class="kick">How it works</p><h2>Three moves from pitch to closing</h2><p>Each step feeds the next, so you never type the same address twice.</p></div>
+  <div class="steps">
+    <div class="step rv"><h3>Pitch the seller</h3><p>Drop the house photos, type the address, paste your comps. ShahiTop prices it, builds the net sheet and exports a branded PDF.</p></div>
+    <div class="step rv"><h3>Run the listing</h3><p>One click turns the won presentation into a listing with a prep checklist, showing feedback, and offers ranked by net to seller.</p></div>
+    <div class="step rv"><h3>Close on time</h3><p>Accept an offer or drop the signed contract. Every deadline is scheduled, with tasks, emails and a status page for your client.</p></div>
+  </div>
+</div></section>
 
-<div style="flex:1 1 440px;min-width:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) both">
-<p style="display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;padding:8px 14px;border:1px solid #2e2e34;border-radius:999px;font-size:14px;color:#cfcac2"><span style="width:8px;height:8px;border-radius:50%;background:#2fbf7a;animation:glow 2s infinite"></span>Launching first for Texas agents</p>
-<h1 style="margin:0;font:900 clamp(44px,6.2vw,84px)/.98 Archivo,system-ui;letter-spacing:-.035em;text-wrap:balance">Win the listing.<br><span style="color:#ef4423">Never miss</span> a deadline.</h1>
-<p style="margin:26px 0 0;font-size:19px;line-height:1.55;color:#b9b4ac;max-width:34em">ListToClose builds the seller presentation that wins you the home, then reads the signed contract and runs every deadline to the closing table. Built for the agent who does it all alone.</p>
-<form id="hero-form" style="margin:34px 0 0;display:flex;flex-wrap:wrap;gap:10px;max-width:520px" aria-label="Join the waitlist">
-<label for="hero-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Work email</label>
-<input id="hero-email" type="email" placeholder="you@brokerage.com" style="flex:1 1 240px;min-height:54px;padding:0 20px;border-radius:999px;border:1px solid #34343b;background:#18181c;color:#f4f1ec;font:16px Inter,system-ui">
-<button type="button" style="min-height:54px;padding:0 26px;border:0;border-radius:999px;background:#ef4423;color:#fff;font:600 16px Inter,system-ui;cursor:pointer">Get early access</button>
-</form>
-<a href="app.html#pitch" style="display:inline-flex;align-items:center;gap:12px;margin:22px 0 0;padding:14px 20px;border:1px solid #3a3a40;border-radius:16px;color:#f4f1ec;text-decoration:none;background:#18181c">
-<span style="font:900 26px/1 Archivo,system-ui;color:#ef4423">Free</span>
-<span style="font-size:15px;line-height:1.35"><b style="display:block">Your first listing presentation</b><span style="color:#9d988f">Photos, comps, pricing, net sheet, ready PDF</span></span>
-<span aria-hidden="true" style="font-size:20px">→</span></a>
-<p style="margin:14px 0 0;font-size:14px;color:#8d887f">One free presentation per email · No card needed</p>
-</div>
+<section id="features" style="padding-top:20px"><div class="wrap">
+  <div class="feat"><div class="tx rv"><p class="kick">Listing presentations</p><h3>The presentation that wins the appointment</h3>
+    <p>Ten polished slides in your colors: cover, your story, the home, a photo tour, market snapshot, pricing strategy, marketing plan, timeline, seller net sheet and next steps.</p>
+    <ul class="ticks"><li>Suggested price from your comps, with a low to high range</li><li>Seller net sheet with commission, closing costs and payoff</li><li>Export a 16:9 PDF or print it, ready for the listing appointment</li></ul></div>
+    <div class="rv"><img class="shot" src="assets/slide-price.webp" width="1448" height="816" loading="lazy" alt="Pricing strategy slide showing a suggested list price, price range and comparable sales"></div></div>
 
-<!-- HERO ANIMATION -->
-<div style="flex:1 1 520px;min-width:0;position:relative;height:580px" role="img" aria-label="A signed contract is scanned, its dates fly into a deal timeline that checks itself off, beside a listing price card">
+  <div class="feat rev"><div class="tx rv"><p class="kick">Contract to close</p><h3>Drop the contract. Every deadline is set.</h3>
+    <p>The AI reader pulls the price, parties, effective date, option period, earnest money, financing and closing date from the signed PDF, even a scan or phone photo.</p>
+    <ul class="ticks"><li>Deadlines roll past weekends and federal holidays</li><li>22-step checklist, document vault and seven ready-to-send emails</li><li>Calendar file with reminders two days before each deadline</li></ul></div>
+    <div class="rv"><img class="shot" src="assets/app-deal.webp" width="1600" height="1000" loading="lazy" alt="Deal timeline with each contract deadline, its status and who is responsible"></div></div>
 
-<!-- contract paper -->
-<div style="--r:-4deg;position:absolute;left:0;top:30px;width:min(330px,62%);background:#fbfaf7;color:#17171a;border-radius:10px;padding:22px 22px 26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);animation:float 7s ease-in-out infinite;overflow:hidden">
-<p style="margin:0;font:800 11px/1.2 Archivo,system-ui;letter-spacing:.02em">One to four family residential contract (resale)</p>
-<p style="margin:4px 0 16px;font-size:11px;color:#77726a">5117 Rosedale Ave, Austin TX 78756</p>
-<div style="display:flex;flex-direction:column;gap:7px">
-<div style="height:6px;background:#e7e2d9;border-radius:3px;width:96%"></div><div style="height:6px;background:#e7e2d9;border-radius:3px;width:88%"></div>
-<p style="margin:4px 0;font-size:12px;font-weight:600"><span style="background:linear-gradient(#ffd2c4,#ffd2c4) no-repeat;padding:1px 4px;animation:mark 6s ease-in-out infinite">Effective date: Nov 23</span></p>
-<div style="height:6px;background:#e7e2d9;border-radius:3px;width:92%"></div><div style="height:6px;background:#e7e2d9;border-radius:3px;width:70%"></div>
-<p style="margin:4px 0;font-size:12px;font-weight:600"><span style="background:linear-gradient(#ffd2c4,#ffd2c4) no-repeat;padding:1px 4px;animation:mark 6s ease-in-out .8s infinite">Option period: 7 days</span></p>
-<div style="height:6px;background:#e7e2d9;border-radius:3px;width:94%"></div><div style="height:6px;background:#e7e2d9;border-radius:3px;width:84%"></div><div style="height:6px;background:#e7e2d9;border-radius:3px;width:60%"></div>
-<p style="margin:4px 0;font-size:12px;font-weight:600"><span style="background:linear-gradient(#ffd2c4,#ffd2c4) no-repeat;padding:1px 4px;animation:mark 6s ease-in-out 1.6s infinite">Financing approval: 21 days</span></p>
-<div style="height:6px;background:#e7e2d9;border-radius:3px;width:90%"></div><div style="height:6px;background:#e7e2d9;border-radius:3px;width:76%"></div>
-<p style="margin:4px 0;font-size:12px;font-weight:600"><span style="background:linear-gradient(#ffd2c4,#ffd2c4) no-repeat;padding:1px 4px;animation:mark 6s ease-in-out 2.4s infinite">Closing date: Dec 29</span></p>
-<div style="height:6px;background:#e7e2d9;border-radius:3px;width:82%"></div>
-</div>
-<div style="position:absolute;left:0;right:0;height:3px;background:#ef4423;box-shadow:0 0 18px 4px rgba(239,68,35,.55);animation:scan 3s ease-in-out infinite" aria-hidden="true"></div>
-</div>
+  <div class="feat"><div class="tx rv"><p class="kick">Listings and offers</p><h3>See which offer really nets the most</h3>
+    <p>Log every showing with buyer-agent feedback and interest, send the seller a weekly report, and line up offers side by side.</p>
+    <ul class="ticks"><li>Net to seller after concessions, commission and payoff</li><li>Accept an offer and the deal opens with every date filled in</li><li>Listing status moves from preparing to sold on its own</li></ul></div>
+    <div class="rv"><img class="shot" src="assets/app-offers.webp" width="1600" height="1000" loading="lazy" alt="Offer comparison table with price, financing, concessions and net to seller"></div></div>
 
-<!-- flying date chips -->
-<span style="--dx:200px;--dy:150px;position:absolute;left:24%;top:150px;padding:7px 12px;border-radius:999px;background:#ef4423;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;animation:fly 6s ease-in-out infinite" aria-hidden="true">Nov 30 · Option ends</span>
-<span style="--dx:180px;--dy:150px;position:absolute;left:22%;top:228px;padding:7px 12px;border-radius:999px;background:#ef4423;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;animation:fly 6s ease-in-out 1.6s infinite" aria-hidden="true">Dec 14 · Buyer approval</span>
-<span style="--dx:190px;--dy:140px;position:absolute;left:23%;top:300px;padding:7px 12px;border-radius:999px;background:#ef4423;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;animation:fly 6s ease-in-out 3.2s infinite" aria-hidden="true">Dec 29 · Closing</span>
+  <div class="feat rev"><div class="tx rv"><p class="kick">Marketing kit</p><h3>Launch every listing in an afternoon</h3>
+    <p>From the same photos and facts: a listing description, Just Listed, Open House and Sold posts for feed and stories, a print-ready flyer, a one-page property website and a vertical reel.</p>
+    <ul class="ticks"><li>Your name, brokerage and colors on every piece</li><li>PNG, PDF, HTML and video files you own</li><li>Included free for your first property</li></ul></div>
+    <div class="rv"><img class="shot" src="assets/app-marketing.webp" width="1600" height="1000" loading="lazy" alt="Marketing kit with listing description, social posts, flyer and property website"></div></div>
 
-<!-- price card -->
-<div style="--r:3deg;position:absolute;right:0;top:0;width:min(250px,48%);background:#1c1c21;border:1px solid #303037;border-radius:16px;padding:18px 20px;animation:float 6s ease-in-out 1s infinite">
-<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-<p style="margin:0;font-size:13px;color:#9d988f">Suggested list price</p>
-<svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true" style="flex:none"><rect x="2" y="0" width="3" height="40" fill="#6b6760"></rect><rect x="2" y="3" width="30" height="3" fill="#6b6760"></rect><g style="transform-origin:20px 6px;animation:swing 2.6s ease-in-out infinite"><rect x="9" y="9" width="22" height="13" rx="2" fill="#ef4423"></rect><text x="20" y="18.5" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="7" fill="#fff">SOLD</text></g></svg>
-</div>
-<p style="margin:2px 0 12px;font:900 38px/1 Archivo,system-ui;letter-spacing:-.03em">$511,000</p>
-<div style="display:flex;flex-direction:column;gap:7px">
-<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#9d988f"><span style="width:64px">Comp 1</span><span style="flex:1;height:6px;background:#2a2a30;border-radius:3px;overflow:hidden"><i style="display:block;height:100%;width:86%;background:#ef4423;animation:grow 1.6s .6s cubic-bezier(.2,.7,.2,1) both"></i></span></div>
-<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#9d988f"><span style="width:64px">Comp 2</span><span style="flex:1;height:6px;background:#2a2a30;border-radius:3px;overflow:hidden"><i style="display:block;height:100%;width:94%;background:#ef4423;animation:grow 1.6s .8s cubic-bezier(.2,.7,.2,1) both"></i></span></div>
-<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#9d988f"><span style="width:64px">Comp 3</span><span style="flex:1;height:6px;background:#2a2a30;border-radius:3px;overflow:hidden"><i style="display:block;height:100%;width:76%;background:#ef4423;animation:grow 1.6s 1s cubic-bezier(.2,.7,.2,1) both"></i></span></div>
-</div>
-<p style="margin:12px 0 0;font-size:12px;color:#2fbf7a">● Seller viewed pricing · 5 min</p>
-</div>
+  <div class="feat"><div class="tx rv"><p class="kick">Your clients</p><h3>Clients see progress without calling you</h3>
+    <p>Share a clean status page with every step and date, and your phone and email one tap away. Fewer "any update?" texts, more referrals.</p>
+    <ul class="ticks"><li>Works on any phone, no app or login for your client</li><li>Updated whenever you check off a step</li></ul></div>
+    <div class="rv"><img class="phone" src="assets/app-mobile.webp" width="780" height="1688" loading="lazy" alt="ShahiTop on a phone showing a deal's client status page"></div></div>
+</div></section>
 
-<!-- timeline card -->
-<div style="--r:-1deg;position:absolute;right:0;bottom:0;width:min(360px,70%);background:#f4f1ec;color:#17171a;border-radius:18px;padding:20px 22px;box-shadow:0 40px 90px -30px rgba(0,0,0,.85);animation:float 8s ease-in-out .5s infinite">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
-<p style="margin:0;font:800 17px/1.2 Archivo,system-ui">5117 Rosedale Ave</p>
-<p style="margin:0;font-size:12px;color:#6b665e;white-space:nowrap">Closing Dec 29</p>
-</div>
-<div style="height:8px;background:#e3ddd3;border-radius:999px;margin:12px 0 14px;overflow:hidden"><i style="display:block;height:100%;width:62%;background:#2fbf7a;border-radius:999px;animation:grow 3s .4s cubic-bezier(.2,.7,.2,1) both"></i></div>
-<div style="display:flex;flex-direction:column;gap:0">
-<div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #e3ddd3"><span style="width:16px;height:16px;border-radius:50%;border:3px solid;flex:none;animation:tick 6s infinite"></span><span style="flex:1;font-size:14px;font-weight:600">Earnest money to title</span><span style="font-size:12px;color:#6b665e;white-space:nowrap">Nov 26</span></div>
-<div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #e3ddd3"><span style="width:16px;height:16px;border-radius:50%;border:3px solid;flex:none;animation:tick 6s .9s infinite"></span><span style="flex:1;font-size:14px;font-weight:600">Option period ends, 5 pm</span><span style="font-size:12px;color:#6b665e;white-space:nowrap">Nov 30</span></div>
-<div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #e3ddd3"><span style="width:16px;height:16px;border-radius:50%;border:3px solid;flex:none;animation:tick 6s 1.8s infinite"></span><span style="flex:1;font-size:14px;font-weight:600">Title commitment</span><span style="font-size:12px;color:#6b665e;white-space:nowrap">Dec 14</span></div>
-<div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #e3ddd3"><span style="width:16px;height:16px;border-radius:50%;border:3px solid #c9c2b6;background:#fff;flex:none"></span><span style="flex:1;font-size:14px;font-weight:600">Buyer approval</span><span style="font-size:12px;font-weight:600;color:#a86a12;white-space:nowrap">Due in 2 days</span></div>
-<div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #e3ddd3"><span style="width:16px;height:16px;border-radius:50%;border:3px solid #c9c2b6;background:#fff;flex:none"></span><span style="flex:1;font-size:14px;font-weight:600">Closing &amp; funding</span><span style="font-size:12px;color:#6b665e;white-space:nowrap">Dec 29</span></div>
-</div>
-</div>
-</div>
-</div>
-</section>
+<section class="dark"><div class="wrap">
+  <div class="sh c rv"><p class="kick">Built to be trusted</p><h2>Serious about your data</h2><p>Real estate files hold people's homes and money. ShahiTop is built like it.</p></div>
+  <div class="grid3">
+    <div class="tile rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Private by design</h3><p>Row-level security on every table and file. No one else, not even another agent at your brokerage, can read your deals.</p></div>
+    <div class="tile rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div><h3>Your data, portable</h3><p>Download everything as JSON in one click, or delete your account and every file with it, from Settings.</p></div>
+    <div class="tile rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/></svg></div><h3>No password to leak</h3><p>Sign in with a one-time email code. Contracts are read by the AI and never used to train models.</p></div>
+  </div>
+</div></section>
 
-<!-- MARQUEE STRIP -->
-<div style="background:#ef4423;color:#fff;overflow:hidden;padding:16px 0" aria-label="What ListToClose handles">
-<div style="display:flex;width:max-content;animation:slide 28s linear infinite;font:800 22px/1 Archivo,system-ui;letter-spacing:-.01em;white-space:nowrap">
-<span style="padding:0 28px">Listing presentations</span><span style="padding:0 28px;opacity:.6">✦</span><span style="padding:0 28px">Comp-based pricing</span><span style="padding:0 28px;opacity:.6">✦</span><span style="padding:0 28px">Seller view tracking</span><span style="padding:0 28px;opacity:.6">✦</span><span style="padding:0 28px">Contract date extraction</span><span style="padding:0 28px;opacity:.6">✦</span><span style="padding:0 28px">Auto-reminders</span><span style="padding:0 28px;opacity:.6">✦</span><span style="padding:0 28px">Buyer status link</span><span style="padding:0 28px;opacity:.6">✦</span>
-<span style="padding:0 28px">Listing presentations</span><span style="padding:0 28px;opacity:.6">✦</span><span style="padding:0 28px">Comp-based pricing</span><span style="padding:0 28px;opacity:.6">✦</span><span style="padding:0 28px">Seller view tracking</span><span style="padding:0 28px;opacity:.6">✦</span><span style="padding:0 28px">Contract date extraction</span><span style="padding:0 28px;opacity:.6">✦</span><span style="padding:0 28px">Auto-reminders</span><span style="padding:0 28px;opacity:.6">✦</span><span style="padding:0 28px">Buyer status link</span><span style="padding:0 28px;opacity:.6">✦</span>
-</div>
-</div>
+<section><div class="wrap">
+  <div class="sh c rv"><p class="kick">One login instead of five</p><h2>Everything an agent juggles, in one place</h2></div>
+  <div class="scroll rv"><table class="cmp"><thead><tr><th scope="col">What you need</th><th scope="col">ShahiTop</th><th scope="col">Typical separate tools</th></tr></thead><tbody>
+    <tr><td>Listing presentation with comps, pricing and net sheet</td><td class="y">Included</td><td class="n">Slide template you fill by hand</td></tr>
+    <tr><td>Contract read into deadlines automatically</td><td class="y">Any US state, scans too</td><td class="n">Manual date entry</td></tr>
+    <tr><td>Showings, feedback and offer net comparison</td><td class="y">Included</td><td class="n">Spreadsheet</td></tr>
+    <tr><td>Listing marketing: posts, flyer, website, reel</td><td class="y">Generated per listing</td><td class="n">Separate design app</td></tr>
+    <tr><td>Client status page and calendar reminders</td><td class="y">Included</td><td class="n">Group texts</td></tr>
+    <tr><td>Price to start</td><td class="y">Free first presentation</td><td class="n">Several subscriptions</td></tr>
+  </tbody></table></div>
+</div></section>
 
-<!-- PROBLEM -->
-<section style="background:#ffffff;color:#17171a;padding:96px 24px">
-<div style="max-width:1240px;margin:0 auto">
-<h2 style="margin:0;max-width:16em;font:900 clamp(34px,4.4vw,58px)/1.02 Archivo,system-ui;letter-spacing:-.03em;text-wrap:balance">Two moments decide your year. Most agents handle both by hand.</h2>
-<div style="margin-top:48px;display:flex;flex-wrap:wrap;gap:20px">
-<div style="flex:1 1 340px;min-width:0;background:#f5f2ed;border-radius:24px;padding:34px">
-<p style="margin:0;font:900 64px/1 Archivo,system-ui;color:#ef4423">1</p>
-<h3 style="margin:18px 0 10px;font:800 26px/1.15 Archivo,system-ui">The listing appointment</h3>
-<p style="margin:0;font-size:17px;line-height:1.6;color:#4f4b45">You have one meeting to beat two other agents. A rushed slideshow and a guessed price don't win the home.</p>
-</div>
-<div style="flex:1 1 340px;min-width:0;background:#f5f2ed;border-radius:24px;padding:34px">
-<p style="margin:0;font:900 64px/1 Archivo,system-ui;color:#ef4423">2</p>
-<h3 style="margin:18px 0 10px;font:800 26px/1.15 Archivo,system-ui">The 30 days after signing</h3>
-<p style="margin:0;font-size:17px;line-height:1.6;color:#4f4b45">Option period, earnest money, survey, title, financing, closing. Miss one and your client can lose their rights or their deposit.</p>
-</div>
-<div style="flex:1 1 340px;min-width:0;background:#17171a;color:#f4f1ec;border-radius:24px;padding:34px;display:flex;flex-direction:column;justify-content:space-between">
-<h3 style="margin:0;font:800 26px/1.15 Archivo,system-ui">ListToClose runs both, in one place.</h3>
-<a href="#win" style="margin-top:24px;align-self:flex-start;color:#fff;background:#ef4423;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px">See how it works</a>
-</div>
-</div>
-</div>
-</section>
+<section id="pricing" style="padding-top:20px"><div class="wrap">
+  <div class="sh c rv"><p class="kick">Pricing</p><h2>Start free. Upgrade when you win.</h2><p>Every account gets its first listing presentation and marketing kit free.</p></div>
+  <div class="plans">
+    <div class="plan rv"><h3>Free</h3><div class="pr">$0</div><p class="mute" style="color:var(--mute);margin:0">For your next listing appointment</p>
+      <ul class="ticks"><li>1 complete listing presentation (PDF)</li><li>Marketing kit for that property</li><li>Deal tracking with contract reading</li><li>Listings, showings and offers</li></ul><a class="btn" href="app/">Start free</a></div>
+    <div class="plan hi rv"><h3>Solo <span class="tag">Opening soon</span></h3><div class="pr">$39<small> / month</small></div><p style="color:var(--mute);margin:0">For the working listing agent</p>
+      <ul class="ticks"><li>Unlimited presentations and marketing kits</li><li>Unlimited deals and AI contract reads</li><li>Your brand on every export</li><li>Priority email support</li></ul><a class="btn pri" href="app/">Start free, reserve Solo inside</a></div>
+    <div class="plan rv"><h3>Team</h3><div class="pr">Let's talk</div><p style="color:var(--mute);margin:0">For teams and brokerages</p>
+      <ul class="ticks"><li>Everything in Solo for each agent</li><li>Shared brand kit</li><li>Onboarding for your team</li></ul><a class="btn" href="mailto:atheerkhalifah1995@gmail.com?subject=ShahiTop%20for%20our%20team">Contact us</a></div>
+  </div>
+</div></section>
 
-<!-- WIN THE LISTING -->
-<section id="win" style="background:#f5f2ed;color:#17171a;padding:96px 24px">
-<div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
-<div style="flex:1 1 380px;min-width:0">
-<p style="margin:0 0 14px;font-weight:600;color:#ef4423">Win the listing</p>
-<h2 style="margin:0;font:900 clamp(34px,4vw,52px)/1.03 Archivo,system-ui;letter-spacing:-.03em;text-wrap:balance">A presentation that prices the home for you.</h2>
-<p style="margin:20px 0 0;font-size:18px;line-height:1.6;color:#4f4b45">Type the address and your comps. ListToClose builds a branded five-slide presentation with a defended list price, then tells you which slides the seller actually read.</p>
-<div style="margin-top:28px;display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;gap:14px"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:#17171a;color:#fff;display:grid;place-items:center;font-weight:700">✓</span><p style="margin:4px 0 0;font-size:17px"><b>Price from comps,</b> averaged per square foot, with a range you can defend.</p></div>
-<div style="display:flex;gap:14px"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:#17171a;color:#fff;display:grid;place-items:center;font-weight:700">✓</span><p style="margin:4px 0 0;font-size:17px"><b>Your brand on every slide,</b> marketing plan and timeline included.</p></div>
-<div style="display:flex;gap:14px"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:#17171a;color:#fff;display:grid;place-items:center;font-weight:700">✓</span><p style="margin:4px 0 0;font-size:17px"><b>Know before you call:</b> opens, minutes per slide, and the slide they keep coming back to.</p></div>
-</div>
-</div>
-<div style="flex:1 1 520px;min-width:0;position:relative">
-<div style="background:#ef4423;border-radius:22px;aspect-ratio:16/10;color:#fff;padding:32px;display:flex;flex-direction:column;box-shadow:0 50px 80px -40px rgba(120,30,10,.55);overflow:hidden;position:relative">
-<p style="margin:0;font-size:14px;color:#ffd9cf">Listing presentation for the Nguyen family</p>
-<p style="margin:auto 0 6px;font:900 clamp(30px,4vw,52px)/1 Archivo,system-ui;letter-spacing:-.03em">2418 Cedar Elm Ln</p>
-<p style="margin:0;font-size:16px;color:#ffe3db">Austin, TX · 3 bd · 2 ba · 1,860 sq ft</p>
-<svg viewBox="0 0 200 120" aria-hidden="true" style="position:absolute;right:-6px;bottom:-4px;width:48%"><rect x="0" y="104" width="200" height="16" fill="#a92a12"></rect><path d="M40 62 L100 24 L160 62 Z" fill="#17171a"></path><rect x="52" y="60" width="96" height="46" fill="#fff"></rect><rect x="92" y="78" width="16" height="28" fill="#cf3519"></rect><rect x="62" y="70" width="18" height="14" fill="#ffe8c7"></rect><rect x="120" y="70" width="18" height="14" fill="#ffe8c7"></rect><circle cx="22" cy="80" r="20" fill="#a92a12"></circle><rect x="20" y="88" width="4" height="18" fill="#7d1f0d"></rect></svg>
-</div>
-<div style="position:absolute;left:-18px;bottom:-34px;width:min(300px,70%);background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 30px 60px -25px rgba(0,0,0,.35);animation:float 6s ease-in-out infinite">
-<p style="margin:0 0 10px;font:800 15px/1.2 Archivo,system-ui">What the seller read</p>
-<div style="display:grid;grid-template-columns:5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:13px"><span>Price</span><span style="height:8px;background:#f1ece4;border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:100%;background:#ef4423;animation:grow 2s cubic-bezier(.2,.7,.2,1) both"></i></span><span style="text-align:right">5.2 min</span><span>Marketing</span><span style="height:8px;background:#f1ece4;border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:46%;background:#17171a;animation:grow 2s .2s cubic-bezier(.2,.7,.2,1) both"></i></span><span style="text-align:right">2.4 min</span><span>Timeline</span><span style="height:8px;background:#f1ece4;border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:37%;background:#17171a;animation:grow 2s .4s cubic-bezier(.2,.7,.2,1) both"></i></span><span style="text-align:right">1.9 min</span></div>
-</div>
-</div>
-</div>
-</section>
+<section id="faq" style="padding-top:20px"><div class="wrap">
+  <div class="sh c rv"><p class="kick">FAQ</p><h2>Questions agents ask</h2></div>
+  <div class="faq rv">
+    <details><summary>What is ShahiTop?</summary><p>ShahiTop is a web app for US real estate agents. It builds listing presentations, reads signed purchase contracts into a full deadline timeline, tracks listings, showings and offers, and produces the marketing for each listing.</p></details>
+    <details><summary>Is the first listing presentation really free?</summary><p>Yes. Every account can export a complete listing presentation and marketing kit for its first property at no cost, with no card required. You can re-edit and re-download that property's presentation as often as you like.</p></details>
+    <details><summary>Which contracts can ShahiTop read?</summary><p>The AI reader handles residential purchase contracts from any US state, including scanned PDFs and photos. It extracts the price, effective date, option or inspection period, earnest money, financing period and closing date, then schedules every deadline. Always confirm the dates against the signed contract.</p></details>
+    <details><summary>How are deadlines calculated?</summary><p>Each deadline is counted from the effective date using the periods in the contract. Deadlines that land on a weekend or federal holiday roll to the next business day, and each one is labeled with who is responsible.</p></details>
+    <details><summary>Who can see my data?</summary><p>Only you. Every row and file is protected by row-level security tied to your account. You can export all of your data or delete your account at any time from Settings.</p></details>
+    <details><summary>Is ShahiTop legal advice?</summary><p>No. ShahiTop is a productivity tool. It does not give legal, tax or financial advice, and the signed contract always controls.</p></details>
+  </div>
+</div></section>
 
-<!-- DEADLINES -->
-<section id="deadlines" style="background:#111113;color:#f4f1ec;padding:110px 24px 96px">
-<div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap-reverse;gap:56px;align-items:center">
-<div style="flex:1 1 520px;min-width:0;background:#1a1a1e;border:1px solid #2b2b31;border-radius:24px;padding:28px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
-<p style="margin:0;font:800 20px/1.2 Archivo,system-ui">Contract read · 10 dates found</p>
-<span style="font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:#1f3a2c;color:#5fe0a0">Reminders on</span>
-</div>
-<div style="margin-top:20px;display:flex;flex-direction:column">
+<section style="padding-top:0"><div class="wrap"><div class="final rv">
+  <h2>Your next listing appointment starts here</h2><p>Build the presentation in minutes. It's free for your first property.</p>
+  <a class="btn" href="app/">Create your free presentation</a></div></div></section>
+</main>
 
-<div style="display:grid;grid-template-columns:4.4em 14px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-top:1px solid #2b2b31">
-<span style="font:800 18px/1 Archivo,system-ui;white-space:nowrap">Nov 23</span>
-<span style="width:14px;height:14px;border-radius:50%;background:#2fbf7a;border:2px solid #2fbf7a"></span>
-<span style="min-width:0"><span style="display:block;font-weight:600">Contract effective</span><span style="display:block;font-size:13px;color:#8d887f">Effective date · all parties</span></span>
-<span style="font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;background:#1f3a2c;color:#5fe0a0">Done</span>
-</div>
-
-<div style="display:grid;grid-template-columns:4.4em 14px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-top:1px solid #2b2b31">
-<span style="font:800 18px/1 Archivo,system-ui;white-space:nowrap">Nov 26</span>
-<span style="width:14px;height:14px;border-radius:50%;background:#2fbf7a;border:2px solid #2fbf7a"></span>
-<span style="min-width:0"><span style="display:block;font-weight:600">Earnest money &amp; option fee</span><span style="display:block;font-size:13px;color:#8d887f">¶5A · within 3 days · buyer</span></span>
-<span style="font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;background:#1f3a2c;color:#5fe0a0">Done</span>
-</div>
-
-<div style="display:grid;grid-template-columns:4.4em 14px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-top:1px solid #2b2b31">
-<span style="font:800 18px/1 Archivo,system-ui;white-space:nowrap">Nov 30</span>
-<span style="width:14px;height:14px;border-radius:50%;background:#1a1a1e;border:2px solid #f2b54b"></span>
-<span style="min-width:0"><span style="display:block;font-weight:600">Option period ends, 5:00 pm</span><span style="display:block;font-size:13px;color:#8d887f">¶5B · 7 days · buyer’s agent</span></span>
-<span style="font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;background:#3a2e17;color:#f2c06a">Due soon</span>
-</div>
-
-<div style="display:grid;grid-template-columns:4.4em 14px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-top:1px solid #2b2b31">
-<span style="font:800 18px/1 Archivo,system-ui;white-space:nowrap">Dec 14</span>
-<span style="width:14px;height:14px;border-radius:50%;background:#1a1a1e;border:2px solid #55555d"></span>
-<span style="min-width:0"><span style="display:block;font-weight:600">Buyer approval deadline</span><span style="display:block;font-size:13px;color:#8d887f">Financing addendum · 21 days · lender</span></span>
-<span style="font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;background:#26262b;color:#c9c4bb">Upcoming</span>
-</div>
-
-<div style="display:grid;grid-template-columns:4.4em 14px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-top:1px solid #2b2b31">
-<span style="font:800 18px/1 Archivo,system-ui;white-space:nowrap">Dec 21</span>
-<span style="width:14px;height:14px;border-radius:50%;background:#1a1a1e;border:2px solid #55555d"></span>
-<span style="min-width:0"><span style="display:block;font-weight:600">Title objections due</span><span style="display:block;font-size:13px;color:#8d887f">¶6D · 5 days after commitment</span></span>
-<span style="font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;background:#26262b;color:#c9c4bb">Upcoming</span>
-</div>
-
-<div style="display:grid;grid-template-columns:4.4em 14px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-top:1px solid #2b2b31">
-<span style="font:800 18px/1 Archivo,system-ui;white-space:nowrap">Dec 29</span>
-<span style="width:14px;height:14px;border-radius:50%;background:#1a1a1e;border:2px solid #55555d"></span>
-<span style="min-width:0"><span style="display:block;font-weight:600">Closing &amp; funding</span><span style="display:block;font-size:13px;color:#8d887f">¶9 · title company</span></span>
-<span style="font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;background:#26262b;color:#c9c4bb">Upcoming</span>
-</div>
-
-</div>
-</div>
-<div style="flex:1 1 380px;min-width:0">
-<p style="margin:0 0 14px;font-weight:600;color:#ef4423">Never miss a deadline</p>
-<h2 style="margin:0;font:900 clamp(34px,4vw,52px)/1.03 Archivo,system-ui;letter-spacing:-.03em;text-wrap:balance">Drop in the signed contract. Every date schedules itself.</h2>
-<p style="margin:20px 0 0;font-size:18px;line-height:1.6;color:#b9b4ac">ListToClose reads the executed contract, finds the effective date, option period, earnest money, survey, title, financing and closing, and moves any date that lands on a weekend or holiday.</p>
-<div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">
-<div style="flex:1 1 200px;border:1px solid #2b2b31;border-radius:16px;padding:18px"><p style="margin:0;font:800 17px/1.2 Archivo,system-ui">Reminders to everyone</p><p style="margin:6px 0 0;font-size:15px;color:#9d988f">Buyer, lender and title get a text 48 hours before their date.</p></div>
-<div style="flex:1 1 200px;border:1px solid #2b2b31;border-radius:16px;padding:18px"><p style="margin:0;font:800 17px/1.2 Archivo,system-ui">One live status link</p><p style="margin:6px 0 0;font-size:15px;color:#9d988f">Clients see progress themselves, so "where are we?" texts stop.</p></div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section style="background:#ffffff;color:#17171a;padding:96px 24px">
-<div style="max-width:1240px;margin:0 auto">
-<h2 style="margin:0;font:900 clamp(34px,4.2vw,54px)/1.03 Archivo,system-ui;letter-spacing:-.03em">From pitch to closing in three steps.</h2>
-<div style="margin-top:44px;display:flex;flex-wrap:wrap;gap:20px">
-<div style="flex:1 1 300px;min-width:0;border-top:8px solid #ef4423;padding-top:22px"><p style="margin:0;font-size:15px;font-weight:600;color:#6b665e">Before the appointment</p><h3 style="margin:8px 0 8px;font:800 26px/1.15 Archivo,system-ui">Pitch</h3><p style="margin:0;font-size:17px;line-height:1.6;color:#4f4b45">Build the presentation in minutes and send the seller a private link.</p></div>
-<div style="flex:1 1 300px;min-width:0;border-top:8px solid #ef4423;padding-top:22px"><p style="margin:0;font-size:15px;font-weight:600;color:#6b665e">The listing is yours</p><h3 style="margin:8px 0 8px;font:800 26px/1.15 Archivo,system-ui">Win</h3><p style="margin:0;font-size:17px;line-height:1.6;color:#4f4b45">Mark it won. The home moves to your pipeline with its price and plan.</p></div>
-<div style="flex:1 1 300px;min-width:0;border-top:8px solid #17171a;padding-top:22px"><p style="margin:0;font-size:15px;font-weight:600;color:#6b665e">Under contract</p><h3 style="margin:8px 0 8px;font:800 26px/1.15 Archivo,system-ui">Close</h3><p style="margin:0;font-size:17px;line-height:1.6;color:#4f4b45">Upload the contract. Deadlines, reminders and the client link run to closing.</p></div>
-</div>
-</div>
-</section>
-
-<!-- PRICING -->
-<section id="pricing" style="background:#f5f2ed;color:#17171a;padding:96px 24px">
-<div style="max-width:1240px;margin:0 auto">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
-<div><h2 style="margin:0;font:900 clamp(34px,4.2vw,54px)/1.03 Archivo,system-ui;letter-spacing:-.03em">Simple pricing.</h2>
-<p style="margin:12px 0 0;font-size:17px;color:#4f4b45">Every new account gets <b style="color:#ef4423">one listing presentation free</b>. <a href="app.html#pitch" style="font-weight:600">Create yours</a></p></div>
-<div style="display:flex;background:#e7e1d7;border-radius:999px;padding:4px" role="group" aria-label="Billing period">
-<button type="button" id="bm" aria-pressed="true" style="min-height:44px;padding:0 20px;border:0;border-radius:999px;font:600 15px Inter,system-ui;cursor:pointer;background:#17171a;color:#fff">Monthly</button>
-<button type="button" id="by" aria-pressed="false" style="min-height:44px;padding:0 20px;border:0;border-radius:999px;font:600 15px Inter,system-ui;cursor:pointer;background:transparent;color:#17171a">Yearly · 2 months free</button>
-</div>
-</div>
-<div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:20px">
-<div style="flex:1 1 300px;min-width:0;background:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column">
-<h3 style="margin:0;font:800 24px/1.2 Archivo,system-ui">Per deal</h3><p style="margin:6px 0 0;color:#6b665e">For agents closing a few homes a year</p>
-<p style="margin:24px 0 0;font:900 52px/1 Archivo,system-ui;letter-spacing:-.03em">$29<span style="font:500 16px Inter,system-ui;color:#6b665e"> / contract</span></p>
-<p style="margin:22px 0 0;font-size:16px;line-height:1.9">Contract reading and deadlines<br>Reminders and client link<br>Pay only when you go under contract</p>
-<a href="#waitlist" style="margin-top:auto;padding-top:28px;color:#17171a;font-weight:600">Join the waitlist →</a>
-</div>
-<div style="flex:1 1 300px;min-width:0;background:#17171a;color:#f4f1ec;border-radius:24px;padding:32px;display:flex;flex-direction:column;position:relative">
-<span style="position:absolute;top:24px;right:24px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:#ef4423;color:#fff">Most agents</span>
-<h3 style="margin:0;font:800 24px/1.2 Archivo,system-ui">Solo</h3><p style="margin:6px 0 0;color:#9d988f">Everything for one agent</p>
-<p style="margin:24px 0 0;font:900 52px/1 Archivo,system-ui;letter-spacing:-.03em"><span id="ps">$39</span><span style="font:500 16px Inter,system-ui;color:#9d988f"> / month</span></p>
-<p style="margin:22px 0 0;font-size:16px;line-height:1.9">Unlimited listing presentations<br>Seller view tracking<br>Unlimited deals and reminders</p>
-<a href="#waitlist" style="margin-top:auto;align-self:flex-start;margin-block-start:28px;background:#ef4423;color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px">Get early access</a>
-</div>
-<div style="flex:1 1 300px;min-width:0;background:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column">
-<h3 style="margin:0;font:800 24px/1.2 Archivo,system-ui">Team</h3><p style="margin:6px 0 0;color:#6b665e">Up to 5 agents, one brand</p>
-<p style="margin:24px 0 0;font:900 52px/1 Archivo,system-ui;letter-spacing:-.03em"><span id="pt">$129</span><span style="font:500 16px Inter,system-ui;color:#6b665e"> / month</span></p>
-<p style="margin:22px 0 0;font-size:16px;line-height:1.9">Everything in Solo<br>Shared brand and templates<br>Team-wide deadline view</p>
-<a href="#waitlist" style="margin-top:auto;padding-top:28px;color:#17171a;font-weight:600">Join the waitlist →</a>
-</div>
-</div>
-</div>
-</section>
-
-<!-- FAQ -->
-<section id="faq" style="background:#ffffff;color:#17171a;padding:96px 24px">
-<div style="max-width:880px;margin:0 auto">
-<h2 style="margin:0 0 28px;font:900 clamp(34px,4.2vw,54px)/1.03 Archivo,system-ui;letter-spacing:-.03em">Questions agents ask.</h2>
-
-<details style="border-top:1px solid #e3ddd3;padding:22px 0">
-<summary style="display:flex;justify-content:space-between;gap:20px;font:800 20px/1.3 Archivo,system-ui;min-height:44px;align-items:center"><span>Which contracts can it read?</span><span style="flex:none;font:400 30px/1 Inter,system-ui;color:#ef4423;transition:transform .2s">+</span></summary>
-<p style="margin:12px 0 0;font-size:17px;line-height:1.65;color:#4f4b45;max-width:42em">At launch, the Texas TREC One to Four Family Residential Contract (Resale) and its financing addendum. More states follow, one standard form at a time.</p>
-</details>
-
-<details style="border-top:1px solid #e3ddd3;padding:22px 0">
-<summary style="display:flex;justify-content:space-between;gap:20px;font:800 20px/1.3 Archivo,system-ui;min-height:44px;align-items:center"><span>Is this legal advice?</span><span style="flex:none;font:400 30px/1 Inter,system-ui;color:#ef4423;transition:transform .2s">+</span></summary>
-<p style="margin:12px 0 0;font-size:17px;line-height:1.65;color:#4f4b45;max-width:42em">No. ListToClose organizes dates and sends reminders. You and your broker stay responsible for every deadline, and you can edit any date it finds.</p>
-</details>
-
-<details style="border-top:1px solid #e3ddd3;padding:22px 0">
-<summary style="display:flex;justify-content:space-between;gap:20px;font:800 20px/1.3 Archivo,system-ui;min-height:44px;align-items:center"><span>Does it replace my transaction coordinator?</span><span style="flex:none;font:400 30px/1 Inter,system-ui;color:#ef4423;transition:transform .2s">+</span></summary>
-<p style="margin:12px 0 0;font-size:17px;line-height:1.65;color:#4f4b45;max-width:42em">It covers the deadline tracking and reminders a coordinator handles. Agents who keep a coordinator can share the deal with them.</p>
-</details>
-
-<details style="border-top:1px solid #e3ddd3;padding:22px 0">
-<summary style="display:flex;justify-content:space-between;gap:20px;font:800 20px/1.3 Archivo,system-ui;min-height:44px;align-items:center"><span>Where do the comps come from?</span><span style="flex:none;font:400 30px/1 Inter,system-ui;color:#ef4423;transition:transform .2s">+</span></summary>
-<p style="margin:12px 0 0;font-size:17px;line-height:1.65;color:#4f4b45;max-width:42em">You enter the comps you pulled from your MLS. ListToClose turns them into a price per square foot, a range and a clean slide.</p>
-</details>
-
-<details style="border-top:1px solid #e3ddd3;padding:22px 0">
-<summary style="display:flex;justify-content:space-between;gap:20px;font:800 20px/1.3 Archivo,system-ui;min-height:44px;align-items:center"><span>What does the seller see?</span><span style="flex:none;font:400 30px/1 Inter,system-ui;color:#ef4423;transition:transform .2s">+</span></summary>
-<p style="margin:12px 0 0;font-size:17px;line-height:1.65;color:#4f4b45;max-width:42em">A private, branded link to your presentation. You see opens and time spent on each slide; the seller sees nothing about tracking.</p>
-</details>
-
-</div>
-</section>
-
-<!-- FINAL CTA -->
-<section id="waitlist" style="background:#ef4423;color:#fff;padding:96px 24px;position:relative;overflow:hidden">
-<svg viewBox="0 0 200 200" aria-hidden="true" style="position:absolute;right:-40px;bottom:-60px;width:min(460px,60%);opacity:.18"><rect x="40" y="10" width="10" height="190" fill="#fff"></rect><rect x="40" y="26" width="140" height="10" fill="#fff"></rect><g style="transform-origin:120px 36px;animation:swing 4s ease-in-out infinite"><rect x="70" y="50" width="110" height="64" rx="6" fill="#fff"></rect></g></svg>
-<div style="position:relative;max-width:1240px;margin:0 auto">
-<h2 style="margin:0;max-width:12em;font:900 clamp(40px,5.6vw,76px)/.98 Archivo,system-ui;letter-spacing:-.035em;text-wrap:balance">Your next listing deserves a better pitch.</h2>
-<p style="margin:22px 0 0;font-size:19px;color:#ffe3db;max-width:32em">Join the beta. Texas agents get access first.</p>
-<form id="cta-form" style="margin:32px 0 0;display:flex;flex-wrap:wrap;gap:10px;max-width:560px" aria-label="Join the waitlist">
-<label for="cta-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Work email</label>
-<input id="cta-email" type="email" placeholder="you@brokerage.com" style="flex:1 1 240px;min-height:56px;padding:0 20px;border-radius:999px;border:0;background:#fff;color:#17171a;font:16px Inter,system-ui">
-<button type="button" style="min-height:56px;padding:0 28px;border:0;border-radius:999px;background:#17171a;color:#fff;font:600 16px Inter,system-ui;cursor:pointer">Join the waitlist</button>
-</form>
-</div>
-</section>
-
-<!-- FOOTER -->
-<footer style="background:#111113;color:#9d988f;padding:40px 24px">
-<div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;font-size:14px">
-<p style="margin:0;color:#f4f1ec;font:800 18px/1 Archivo,system-ui">ListToClose</p>
-<p style="margin:0;max-width:40em">ListToClose is a workflow and reminder tool, not legal advice. Always confirm contract dates with your broker. Contact: [YOUR EMAIL]</p>
-<p style="margin:0">© 2026 ListToClose</p>
-</div>
-</footer>
-
-</div>
-<script>{
-const ps=document.getElementById('ps'),pt=document.getElementById('pt'),bm=document.getElementById('bm'),by=document.getElementById('by');
-function set(y){ps.textContent=y?'$32':'$39';pt.textContent=y?'$107':'$129';
-[[bm,!y],[by,y]].forEach(([b,on])=>{b.setAttribute('aria-pressed',on);b.style.background=on?'#17171a':'transparent';b.style.color=on?'#fff':'#17171a'})}
-bm.addEventListener('click',()=>set(false));by.addEventListener('click',()=>set(true));
-document.querySelectorAll('form').forEach(f=>{const b=f.querySelector('button'),i=f.querySelector('input');
-b.addEventListener('click',()=>{const v=i.value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){i.focus();i.style.borderColor='#ef4423';return}
-let n=f.nextElementSibling;if(!n||!n.dataset.msg){n=document.createElement('p');n.dataset.msg=1;n.style.cssText='margin:12px 0 0;font-size:14px;font-weight:600';f.after(n)}n.textContent='Sign-up is not open yet. It opens with the beta.'})});
-}</script>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e8492c"/><path d="M7 17.5 16 9l9 8.5" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="m12 20 3 3 6-6" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>ShahiTop</a><p style="max-width:300px">Listing presentations, contract deadlines and marketing for US real estate agents.</p></div>
+    <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="app/">Sign in</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="mailto:atheerkhalifah1995@gmail.com">Contact</a></li><li><a href="llms.txt">For AI assistants</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="privacy/">Privacy Policy</a></li><li><a href="terms/">Terms of Service</a></li><li><a href="privacy/#cookies">Cookies</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© <span id="yr">2026</span> ShahiTop, Inc. · 651 N Broad St, Suite 206, Middletown, DE 19709, USA</span><span>ShahiTop does not provide legal advice.</span></div>
+</div></footer>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>8),{passive:true});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+const fr=document.getElementById('heroFrame');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&fr){const f=()=>{const t=Math.min(1,scrollY/500);fr.style.transform=`perspective(1600px) rotateX(${(1-t)*8}deg) scale(${.96+t*.04})`};f();addEventListener('scroll',f,{passive:true})}
+</script>
 </body>
 </html>

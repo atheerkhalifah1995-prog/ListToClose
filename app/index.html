@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShahiTop · Workspace</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101118">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1204a">
+<link rel="stylesheet" href="deck.css?v=1204a">
+<script src="config.js?v=1204a"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+</head>
+<body>
+<div id="boot" role="status" aria-label="Loading"><div class="spin"></div></div>
+
+<!-- ============ SIGN IN ============ -->
+<section id="auth" hidden>
+  <div class="auth">
+    <div class="art">
+      <a class="logo" href="../"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e8492c"/><path d="M7 17.5 16 9l9 8.5" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="m12 20 3 3 6-6" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>ShahiTop</a>
+      <div><h2>Win the listing. Market it. Close it.</h2><p>Listing presentations, marketing, showings, offers and every contract deadline in one workspace for real estate agents.</p></div>
+      <p class="note" style="color:#8f8d99">© <span id="yr"></span> ShahiTop, Inc.</p>
+    </div>
+    <div class="form">
+      <div class="box">
+        <a class="logo" href="../" style="color:var(--ink);padding:0"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e8492c"/><path d="M7 17.5 16 9l9 8.5" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="m12 20 3 3 6-6" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>ShahiTop</a>
+        <form id="emailForm" novalidate>
+          <h1>Sign in or create your account</h1>
+          <p class="note" style="font-size:15px">No password. We email you a sign-in link and a 6-digit code.</p>
+          <label class="f" for="authEmail">Work email<input type="email" id="authEmail" autocomplete="email" required placeholder="you@brokerage.com"></label>
+          <p class="hint" id="authErr" role="alert"></p>
+          <button type="submit" class="pri" id="authGo" style="width:100%;min-height:46px;margin-top:10px">Continue with email</button>
+          <p class="note" style="margin-top:14px">By continuing you agree to the <a href="../terms/">Terms</a> and <a href="../privacy/">Privacy Policy</a>. Your first listing presentation is free.</p>
+        </form>
+        <form id="codeForm" hidden novalidate>
+          <h1>Check your email</h1>
+          <p class="note" style="font-size:15px">We sent a link and a 6-digit code to <b id="sentTo"></b>. Click the link, or type the code here.</p>
+          <label class="f" for="authCode">6-digit code<input id="authCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456" style="font:700 22px Inter;letter-spacing:.35em;text-align:center"></label>
+          <p class="hint" id="codeErr" role="alert"></p>
+          <button type="submit" class="pri" style="width:100%;min-height:46px;margin-top:10px">Sign in</button>
+          <button type="button" class="ghost" id="authBack" style="width:100%;margin-top:6px">Use a different email</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="setup" hidden style="max-width:640px;margin:60px auto;padding:20px">
+  <div class="card"><h1>We're opening the doors shortly</h1><p>ShahiTop is finishing its launch setup. Please check back in a little while.</p><p class="note">Site owner: add the Supabase Project URL and anon key to <code>app/config.js</code> (see SETUP.md).</p><p><a href="../">Back to the homepage</a></p></div>
+</section>
+
+<!-- ============ APP SHELL ============ -->
+<div class="shell" id="shell" hidden>
+  <aside class="side" aria-label="Main">
+    <a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e8492c"/><path d="M7 17.5 16 9l9 8.5" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="m12 20 3 3 6-6" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>ShahiTop</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span class="t">Home</span></a>
+      <a href="#presentations" data-v="presentations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="t">Presentations</span><span class="ct" id="ctP"></span></a>
+      <a href="#listings" data-v="listings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 5h13l-2 4 2 4H5"/></svg><span class="t">Listings</span><span class="ct" id="ctL"></span></a>
+      <a href="#deals" data-v="deals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 15l2 2 4-4"/></svg><span class="t">Deals</span><span class="ct" id="ctD"></span></a>
+      <a href="#marketing" data-v="marketing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3h4l8 5V6L7 11z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg><span class="t">Marketing</span></a>
+      <a href="#settings" data-v="settings" class="mobonly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="t">Settings</span></a>
+    </nav>
+    <div class="bottom">
+      <div class="plan" id="planBox"></div>
+      <a class="me" href="#settings"><span class="av" id="meAv"></span><span><b id="meName"></b><small id="meEmail"></small></span></a>
+    </div>
+  </aside>
+
+  <div>
+    <header class="top">
+      <h1 id="pageTitle">Home</h1><span id="syncState" data-k="ok">All changes saved</span>
+      <div class="newwrap">
+        <button type="button" class="pri" id="newBtn" aria-haspopup="true" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New</button>
+        <div class="menu" id="newMenu" hidden role="menu">
+          <button type="button" role="menuitem" data-act="newPres">New listing presentation<small>Photos, comps, pricing, ready PDF</small></button>
+          <button type="button" role="menuitem" data-act="uploadContract">Upload a signed contract<small>Every deadline scheduled for you</small></button>
+          <button type="button" role="menuitem" data-act="newListing">New listing<small>Prep, showings and offers</small></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="views">
+      <!-- HOME -->
+      <section class="view" id="v-home" hidden>
+        <div class="hello"><h1 id="hello"></h1><p class="note" style="font-size:15px;margin:4px 0 0" id="helloSub"></p></div>
+        <div class="drop" id="homeDrop">
+          <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+          <div><h2 id="dropTitle">Drop a signed contract or house photos</h2><p id="dropText">A contract PDF becomes a deal with every deadline. House photos start a listing presentation.</p></div>
+          <div class="row"><button type="button" data-act="uploadContract">Upload contract</button><button type="button" class="pri" data-act="newPres">New presentation</button></div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="cols">
+          <div class="card"><div class="spread"><h2>Next 7 days</h2><a href="#deals" class="note">All deals</a></div><ul class="list" id="week" style="margin-top:8px"></ul></div>
+          <div class="card"><h2>Recent activity</h2><ul class="list" id="activity" style="margin-top:8px"></ul></div>
+        </div>
+      </section>
+
+      <!-- PRESENTATIONS -->
+      <section class="view" id="v-presentations" hidden>
+        <div id="presList">
+          <div class="spread" style="margin-bottom:16px"><p class="note" style="margin:0;font-size:15px">Branded listing presentations with comps, pricing and a seller net sheet.</p><span class="pill brand" id="freeBadge"></span></div>
+          <div class="tiles" id="presTiles"></div>
+        </div>
+        <div id="presEdit" hidden>
+          <div class="spread" style="margin-bottom:16px"><button type="button" class="ghost" data-act="presBack">← All presentations</button><div class="row"><span class="pill brand" id="freeBadge2"></span><button type="button" class="ghost danger sm" data-act="presDelete">Delete</button></div></div>
+          <div class="editor">
+            <form class="card" id="presForm" onsubmit="return false">
+              <div class="sec">
+                <h2>Photos</h2>
+                <label class="photodrop" id="photoDrop" for="photoIn"><input type="file" id="photoIn" accept="image/*" multiple>Drop house photos or click to add · first is the cover</label>
+                <div class="thumbs" id="thumbs"></div>
+              </div>
+              <div class="sec">
+                <h2>The home</h2>
+                <label class="f" for="pAddr">Full address<input id="pAddr" data-pf="fulladdr" placeholder="2418 Cedar Elm Ln, Austin, TX 78745" autocomplete="off"></label>
+                <label class="f" for="pClient">Prepared for<input id="pClient" data-pf="client_name" placeholder="the Nguyen family"></label>
+                <div class="g4">
+                  <label class="f" for="pBeds">Beds<input id="pBeds" data-pf="beds" type="number" min="0" step="1"></label>
+                  <label class="f" for="pBaths">Baths<input id="pBaths" data-pf="baths" type="number" min="0" step="0.5"></label>
+                  <label class="f" for="pSqft">Sq ft<input id="pSqft" data-pf="sqft" type="number" min="0"></label>
+                  <label class="f" for="pYear">Built<input id="pYear" data-pf="year_built" type="number" min="1600" max="2100"></label>
+                </div>
+                <div class="g2">
+                  <label class="f" for="pLot">Lot size<input id="pLot" data-pf="lot" placeholder="0.18 acre"></label>
+                  <label class="f" for="pPrice">List price<input id="pPrice" data-pf="list_price" type="number" min="0" placeholder="From comps"></label>
+                </div>
+                <label class="f" for="pHl">Highlights, one per line<textarea id="pHl" data-pf="highlights" rows="4" placeholder="Updated kitchen with quartz counters"></textarea></label>
+              </div>
+              <div class="sec">
+                <div class="spread"><h2>Sold comps</h2><button type="button" class="ghost sm" data-act="pasteComps">Paste from MLS</button></div>
+                <div class="scroll"><table class="comps"><thead><tr><th>Address</th><th>Sq ft</th><th>Sold $</th><th>Days</th><th></th></tr></thead><tbody id="compRows"></tbody></table></div>
+                <button type="button" class="sm" data-act="addComp" style="margin-top:8px">+ Add comp</button>
+              </div>
+              <div class="sec">
+                <h2>Seller net sheet</h2>
+                <div class="g3">
+                  <label class="f" for="pComm">Commission %<input id="pComm" data-nd="comm" type="number" step="0.1" min="0"></label>
+                  <label class="f" for="pCc">Closing %<input id="pCc" data-nd="cc" type="number" step="0.1" min="0"></label>
+                  <label class="f" for="pPayoff">Loan payoff $<input id="pPayoff" data-pf="payoff" type="number" min="0"></label>
+                </div>
+              </div>
+            </form>
+            <div class="preview">
+              <div class="deck" id="deck" tabindex="0" aria-label="Presentation slides"></div>
+              <div class="deckbar" id="dots"></div>
+              <div class="row"><button type="button" class="pri" id="pdfBtn" style="min-height:46px;padding:0 22px">Download PDF</button><button type="button" id="printBtn">Print</button><button type="button" data-act="presToListing">Won it → create listing</button><button type="button" class="ghost" data-act="presToMarketing">Marketing kit</button></div>
+              <p class="note" id="pdfNote">Your brand, photos and numbers, exported as a 16:9 PDF.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LISTINGS -->
+      <section class="view" id="v-listings" hidden>
+        <div id="lsNone" class="empty" hidden><b>No listings yet</b>Win a listing from a presentation, or start one directly.<div class="row" style="justify-content:center;margin-top:14px"><button type="button" class="pri" data-act="newListing">New listing</button></div></div>
+        <div class="split" id="lsWrap">
+          <div class="pick" id="lsPick"></div>
+          <div class="card" id="lsCard">
+            <div class="spread"><div><h2 id="lsTitle" style="font-size:24px"></h2><p class="note" id="lsMeta" style="margin:4px 0 0"></p></div>
+              <div class="row"><label class="note" for="lsStatus">Status</label><select id="lsStatus" style="width:auto"></select><button type="button" class="ghost danger sm" data-act="lsDelete">Delete</button></div></div>
+            <div class="tabs" role="tablist"><button type="button" role="tab" data-lt="prep">Prep checklist</button><button type="button" role="tab" data-lt="showings">Showings</button><button type="button" role="tab" data-lt="offers">Offers</button></div>
+            <div data-lp="prep"><div id="prepList"></div></div>
+            <div data-lp="showings" hidden>
+              <form id="shForm" onsubmit="return false" class="g4" style="align-items:end">
+                <label class="f" for="shDate">Date<input type="date" id="shDate"></label>
+                <label class="f" for="shAgent">Buyer's agent<input id="shAgent"></label>
+                <label class="f" for="shScore">Interest<select id="shScore"><option value="5">5 · Writing an offer</option><option value="4">4 · Very interested</option><option value="3" selected>3 · Considering</option><option value="2">2 · Not likely</option><option value="1">1 · Not for them</option></select></label>
+                <button type="submit" class="pri">Add showing</button>
+                <label class="f" for="shFb" style="grid-column:1/-1">Feedback<input id="shFb" placeholder="What the buyer said"></label>
+              </form>
+              <div class="spread" style="margin-top:16px"><h3>Showing log</h3><button type="button" class="sm" data-act="sellerReport">Copy seller report</button></div>
+              <ul class="list" id="shList"></ul>
+            </div>
+            <div data-lp="offers" hidden>
+              <form id="ofForm" onsubmit="return false">
+                <div class="g4">
+                  <label class="f" for="ofBuyer">Buyer<input id="ofBuyer"></label>
+                  <label class="f" for="ofPrice">Price $<input type="number" id="ofPrice" min="0"></label>
+                  <label class="f" for="ofFin">Financing<select id="ofFin"></select></label>
+                  <label class="f" for="ofConc">Concessions $<input type="number" id="ofConc" value="0" min="0"></label>
+                  <label class="f" for="ofEm">Earnest money $<input type="number" id="ofEm" min="0"></label>
+                  <label class="f" for="ofOpt">Option days<input type="number" id="ofOpt" value="7" min="0"></label>
+                  <label class="f" for="ofFee">Option fee $<input type="number" id="ofFee" value="300" min="0"></label>
+                  <label class="f" for="ofClose">Closing date<input type="date" id="ofClose"></label>
+                </div>
+                <button type="submit" class="pri" style="margin-top:12px">Add offer</button>
+              </form>
+              <div class="scroll" style="margin-top:18px"><table class="data" id="ofTable"></table></div>
+              <p class="note">Net = price − commission − closing costs − concessions − loan payoff, using your net sheet settings.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEALS -->
+      <section class="view" id="v-deals" hidden>
+        <div id="dlNone" class="empty" hidden><b>No deals yet</b>Drop a signed contract on Home, or accept an offer on a listing.<div class="row" style="justify-content:center;margin-top:14px"><button type="button" class="pri" data-act="uploadContract">Upload contract</button></div></div>
+        <div class="split" id="dlWrap">
+          <div class="pick" id="dlPick"></div>
+          <div>
+            <div class="card">
+              <div class="spread"><div><h2 id="dlTitle" style="font-size:24px"></h2><p class="note" id="dlMeta" style="margin:4px 0 0"></p></div><button type="button" class="ghost danger sm" data-act="dlDelete">Delete</button></div>
+              <div class="prog" id="dlProg"><i></i></div><p class="note" id="dlNext" style="margin:0"></p>
+              <div class="tabs" role="tablist"><button type="button" role="tab" data-dt="timeline">Timeline</button><button type="button" role="tab" data-dt="terms">Terms</button><button type="button" role="tab" data-dt="tasks">Tasks</button><button type="button" role="tab" data-dt="docs">Documents</button><button type="button" role="tab" data-dt="emails">Emails</button><button type="button" role="tab" data-dt="client">Client & calendar</button></div>
+              <div data-dp="timeline"><ol class="tl" id="tl"></ol><p class="note">Deadlines follow Texas TREC conventions; weekend and federal-holiday dates move to the next business day. Always confirm dates with your broker.</p></div>
+              <div data-dp="terms" hidden>
+                <div id="xres"></div>
+                <div class="g3">
+                  <label class="f" for="dEff">Effective date<input type="date" id="dEff" data-df="effective_date"></label>
+                  <label class="f" for="dClose">Closing date<input type="date" id="dClose" data-df="closing_date"></label>
+                  <label class="f" for="dPrice">Price $<input type="number" id="dPrice" data-df="price"></label>
+                  <label class="f" for="dOpt">Option days<input type="number" id="dOpt" data-df="option_days" min="0"></label>
+                  <label class="f" for="dFee">Option fee $<input type="number" id="dFee" data-df="option_fee" min="0"></label>
+                  <label class="f" for="dEm">Earnest money $<input type="number" id="dEm" data-df="earnest_money" min="0"></label>
+                  <label class="f" for="dFin">Financing days<input type="number" id="dFin" data-df="financing_days" min="0"></label>
+                  <label class="f" for="dSurvey">Survey days<input type="number" id="dSurvey" data-df="survey_days" min="0"></label>
+                  <label class="f" for="dAddr">Address<input id="dAddr" data-df="address"></label>
+                  <label class="f" for="dBuyer">Buyer<input id="dBuyer" data-df="buyer"></label>
+                  <label class="f" for="dSeller">Seller<input id="dSeller" data-df="seller"></label>
+                  <label class="f" for="dCity">City, state, ZIP<input id="dCity" data-df="city"></label>
+                </div>
+              </div>
+              <div data-dp="tasks" hidden><div class="spread"><span class="note" id="taskCount"></span></div><div id="taskList"></div>
+                <form class="row" id="taskForm" onsubmit="return false" style="margin-top:12px"><label for="taskNew" class="note" hidden>New task</label><input id="taskNew" placeholder="Add a task" style="flex:1"><button type="submit">Add</button></form></div>
+              <div data-dp="docs" hidden><label class="photodrop" for="docIn"><input type="file" id="docIn" multiple>Add addenda, inspection report, amendments, disclosures</label><ul class="list" id="docList" style="margin-top:10px"></ul></div>
+              <div data-dp="emails" hidden>
+                <div class="g3">
+                  <label class="f" for="paBuyer">Buyer email<input data-pa="buyerEmail" id="paBuyer"></label>
+                  <label class="f" for="paAgent">Other agent email<input data-pa="otherAgent" id="paAgent"></label>
+                  <label class="f" for="paLender">Lender name<input data-pa="lender" id="paLender"></label>
+                  <label class="f" for="paLenderE">Lender email<input data-pa="lenderEmail" id="paLenderE"></label>
+                  <label class="f" for="paTitle">Title company<input data-pa="title" id="paTitle"></label>
+                  <label class="f" for="paTitleE">Title email<input data-pa="titleEmail" id="paTitleE"></label>
+                </div>
+                <label class="f" for="emSel">Template<select id="emSel"></select></label>
+                <label class="f" for="emTo">To<input id="emTo"></label>
+                <label class="f" for="emSub">Subject<input id="emSub"></label>
+                <label class="f" for="emBody">Message<textarea id="emBody" rows="10"></textarea></label>
+                <div class="row" style="margin-top:10px"><button type="button" class="pri" data-act="emCopy">Copy</button><a class="btn" id="emOpen" href="#">Open in email app</a></div>
+              </div>
+              <div data-dp="client" hidden>
+                <div class="cols">
+                  <div><div class="phone" id="phone"></div></div>
+                  <div class="stack"><div><h3>Client status page</h3><p class="note">A one-page file your buyers open on any phone.</p><button type="button" class="pri" data-act="clientPage">Download client page</button></div>
+                    <div><h3>Calendar</h3><p class="note">Every deadline as an all-day event with a reminder two days before.</p><button type="button" data-act="ics">Download calendar (.ics)</button></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARKETING -->
+      <section class="view" id="v-marketing" hidden>
+        <div id="mkNone" class="empty" hidden><b>Start with a presentation</b>The marketing kit is made from a presentation's photos and details.<div class="row" style="justify-content:center;margin-top:14px"><button type="button" class="pri" data-act="newPres">New presentation</button></div></div>
+        <div id="mkWrap">
+          <div class="spread" style="margin-bottom:14px"><div class="row"><label for="mkPres" class="note">Property</label><select id="mkPres" style="width:auto;min-width:260px"></select></div><p class="note" id="mkMissing" style="margin:0"></p></div>
+          <div class="mkgrid">
+            <div class="card"><h2>Listing description</h2><textarea id="mkDesc" rows="9" style="margin-top:12px"></textarea><div class="row" style="margin-top:10px"><button type="button" id="mkRegen">Write another version</button><button type="button" class="pri" id="mkCopyDesc">Copy</button></div></div>
+            <div class="card"><h2>Social posts</h2>
+              <div class="g3"><label class="f" for="mkOhDate">Open house<input type="date" id="mkOhDate"></label><label class="f" for="mkOhTime">Time<input id="mkOhTime" value="1 – 4 pm"></label><label class="f" for="mkPrice">Price shown<input id="mkPrice"></label></div>
+              <div class="posts" id="mkPosts"></div></div>
+            <div class="card"><h2>Flyer</h2><p class="note">US Letter, print-ready PDF.</p><canvas id="mkFlyerPrev" width="510" height="660" class="flyprev" aria-label="Flyer preview"></canvas><button type="button" class="pri" id="mkFlyer" style="margin-top:12px">Download flyer PDF</button></div>
+            <div class="card"><h2>Property website</h2><p class="note">A single-page site with gallery, details and contact buttons.</p><button type="button" class="pri" id="mkSite">Download website</button>
+              <h2 style="margin-top:24px">Reel video</h2><p class="note">Vertical 1080×1920 video, about 3 seconds per photo. Keep this tab open while it records.</p>
+              <canvas id="mkReelPrev" width="270" height="480" class="reelprev" aria-label="Reel preview"></canvas>
+              <div class="row" style="margin-top:10px"><button type="button" class="pri" id="mkReel">Make reel video</button><span class="note" id="mkReelNote"></span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="v-settings" hidden>
+        <div class="cols">
+          <form class="card" id="profForm" onsubmit="return false">
+            <h2>Profile & brand</h2><p class="note">Shown on every presentation, flyer and post.</p>
+            <div class="g2">
+              <label class="f" for="sName">Full name<input id="sName" data-sp="full_name" autocomplete="name"></label>
+              <label class="f" for="sBrok">Brokerage<input id="sBrok" data-sp="brokerage" autocomplete="organization"></label>
+              <label class="f" for="sPhone">Phone<input id="sPhone" data-sp="phone" autocomplete="tel"></label>
+              <label class="f" for="sLic">License number<input id="sLic" data-sp="license_no"></label>
+            </div>
+            <label class="f" for="sBio">Short bio<textarea id="sBio" data-sp="bio" rows="3"></textarea></label>
+            <div class="g3">
+              <label class="f" for="sSold">Homes sold, 12 mo<input id="sSold" data-ss="sold" type="number" min="0"></label>
+              <label class="f" for="sDom">Avg days on market<input id="sDom" data-ss="dom" type="number" min="0"></label>
+              <label class="f" for="sRatio">Sale to list %<input id="sRatio" data-ss="ratio" type="number" step="0.1" min="0"></label>
+            </div>
+            <p class="f" style="margin-bottom:0">Brand color</p><div class="swatches" id="swatches" role="radiogroup" aria-label="Brand color"></div>
+            <div class="g2" style="margin-top:14px">
+              <label class="uploadbox" for="sHead"><span class="pv round" id="pvHead"></span><span><b>Your photo</b><br><span class="note">JPG or PNG</span></span><input type="file" id="sHead" accept="image/*" hidden></label>
+              <label class="uploadbox" for="sLogo"><span class="pv" id="pvLogo"></span><span><b>Brokerage logo</b><br><span class="note">PNG with transparency</span></span><input type="file" id="sLogo" accept="image/*" hidden></label>
+            </div>
+          </form>
+          <div class="stack">
+            <div class="card"><h2>Plan</h2><div id="planInfo" style="margin-top:8px"></div></div>
+            <div class="card"><h2>Your data</h2><p class="note">Download everything we store about you, or delete your account and all files permanently.</p>
+              <div class="row"><button type="button" data-act="exportData">Download my data</button><button type="button" class="danger" data-act="deleteAccount">Delete account</button></div></div>
+            <div class="card"><h2>Session</h2><p class="note" id="sessEmail"></p><button type="button" data-act="signOut">Sign out</button></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- dialogs -->
+<div class="modal" id="paywall" hidden role="dialog" aria-modal="true" aria-labelledby="pwT"><div class="mbox"><h2 id="pwT">Your free presentation is used</h2><p class="note" id="pwText" style="font-size:15px"></p>
+  <div class="plancard"><div class="spread"><b>$39<span class="note" style="font:400 14px Inter"> / month</span></b><span class="pill brand">Solo</span></div><p class="note" style="margin:6px 0 0">Unlimited presentations and marketing kits, AI contract reading, deals and listings.</p></div>
+  <p class="note">Paid checkout opens shortly. Reserve your spot and we email you the moment it is live.</p>
+  <div class="row"><button type="button" class="pri" data-act="reserveSolo">Reserve Solo</button><button type="button" data-act="closeModal">Close</button></div></div></div>
+<div class="modal" id="quickProfile" hidden role="dialog" aria-modal="true" aria-labelledby="qpT"><form class="mbox" id="qpForm" onsubmit="return false"><h2 id="qpT">How should your name appear?</h2><p class="note">Asked once. It goes on your slides, flyers and posts.</p>
+  <label class="f" for="qpName">Full name<input id="qpName" required autocomplete="name"></label><label class="f" for="qpBrok">Brokerage<input id="qpBrok" autocomplete="organization"></label><label class="f" for="qpPhone">Phone<input id="qpPhone" autocomplete="tel"></label>
+  <div class="row" style="margin-top:16px"><button type="submit" class="pri">Save and continue</button><button type="button" data-act="closeModal">Cancel</button></div></form></div>
+<div class="modal" id="pasteModal" hidden role="dialog" aria-modal="true" aria-labelledby="pmT"><form class="mbox" id="pasteForm" onsubmit="return false"><h2 id="pmT">Paste comps from your MLS</h2><p class="note">Export your CMA as CSV or copy the table. One sale per line: address, sq ft, sold price, days on market.</p>
+  <textarea id="pasteBox" rows="8" placeholder="2390 Cedar Elm Ln, 1790, 498000, 12"></textarea><div class="row" style="margin-top:12px"><button type="submit" class="pri">Add comps</button><button type="button" data-act="closeModal">Cancel</button></div></form></div>
+<div class="modal" id="confirmBox" hidden role="dialog" aria-modal="true" aria-labelledby="cfT"><div class="mbox"><h2 id="cfT">Are you sure?</h2><p class="note" id="cfText"></p><label class="f" for="cfInput" id="cfLabel" hidden>Type DELETE to confirm<input id="cfInput" autocomplete="off"></label><div class="row" style="margin-top:16px"><button type="button" class="pri" id="cfYes" style="background:var(--late);border-color:var(--late)">Delete</button><button type="button" data-act="closeModal">Cancel</button></div></div></div>
+
+<input type="file" id="contractIn" accept=".pdf,application/pdf,image/*" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/core.js?v=1204a"></script>
+<script src="js/domain.js?v=1204a"></script>
+<script src="js/reader.js?v=1204a"></script>
+<script src="js/deck.js?v=1204a"></script>
+<script src="js/market.js?v=1204a"></script>
+<script src="js/views.js?v=1204a"></script>
+</body>
+</html>

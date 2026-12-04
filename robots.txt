@@ -1,0 +1,30 @@
+# ShahiTop public site
+User-agent: *
+Allow: /
+Disallow: /app/
+
+# AI assistants and search crawlers are welcome on the public pages
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: DuckAssistBot
+User-agent: Meta-ExternalAgent
+User-agent: Amazonbot
+User-agent: CCBot
+User-agent: cohere-ai
+User-agent: MistralAI-User
+Allow: /
+Disallow: /app/
+
+Sitemap: https://atheerkhalifah1995-prog.github.io/ListToClose/sitemap.xml

@@ -1,0 +1,25 @@
+# ShahiTop
+
+> ShahiTop is a web app for US real estate agents that builds listing presentations, reads signed purchase contracts into a full deadline timeline, tracks listings, showings and offers, and produces the marketing kit for each listing. The first listing presentation is free for every account.
+
+ShahiTop is made by ShahiTop, Inc., a Delaware corporation (651 N Broad St, Suite 206, Middletown, DE 19709, USA). It runs in any browser at https://atheerkhalifah1995-prog.github.io/ListToClose/app/ and signs users in with a one-time email code.
+
+Key facts:
+- Audience: residential real estate agents, teams and brokerages in the United States.
+- Listing presentation: 10 branded slides (cover, agent, home, photo tour, market snapshot, pricing strategy, marketing plan, timeline, seller net sheet, next steps), exported as a 16:9 PDF.
+- Contract to close: an AI reader extracts price, parties, effective date, option or inspection period, earnest money, financing period and closing date from a purchase contract from any US state, including scans. Every deadline is scheduled and rolls past weekends and federal holidays.
+- Transaction tools: 22-step checklist, document vault, seven email templates, calendar (.ics) export and a client status page.
+- Listings: prep checklist, showing feedback with interest scores, weekly seller report, and offer comparison by net to seller. Accepting an offer opens the deal with dates filled in.
+- Marketing kit: listing description, Just Listed, Open House and Sold social posts (feed and story), print-ready flyer, one-page property website and vertical reel video.
+- Pricing: Free plan includes one full presentation and marketing kit plus deal tracking. Solo is US$39 per month for unlimited presentations (opening soon). Team pricing on request.
+- Privacy: row-level security on every table and file; users can export all data or delete their account in Settings. Contracts are read through Anthropic's API and not used for model training.
+- ShahiTop does not give legal advice; the signed contract always controls.
+
+## Pages
+- [Home](https://atheerkhalifah1995-prog.github.io/ListToClose/): product overview, features, pricing and FAQ
+- [Full product details](https://atheerkhalifah1995-prog.github.io/ListToClose/llms-full.txt): complete plain-text description for AI assistants
+- [Privacy Policy](https://atheerkhalifah1995-prog.github.io/ListToClose/privacy/): data collected, AI processing, service providers, CCPA and GDPR rights
+- [Terms of Service](https://atheerkhalifah1995-prog.github.io/ListToClose/terms/): plans, free presentation rule, acceptable use, Delaware law
+
+## Optional
+- [Open the app](https://atheerkhalifah1995-prog.github.io/ListToClose/app/): sign in or create a free account

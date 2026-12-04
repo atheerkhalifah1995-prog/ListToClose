@@ -1,0 +1,54 @@
+# تشغيل ShahiTop على Supabase (مرة واحدة، حوالي 15 دقيقة)
+
+الموقع والتطبيق جاهزان على GitHub Pages. يبقى ربطهما بقاعدة البيانات. **لا ترسل لأحد** كلمة سر قاعدة البيانات ولا مفتاح `service_role` ولا مفتاح Anthropic. المسموح نشره فقط: Project URL و anon public key.
+
+## 1) إنشاء المشروع
+1. ادخل https://supabase.com واضغط **New project**.
+2. الاسم: `shahitop`، المنطقة: **East US (North Virginia)**، واحفظ كلمة سر قاعدة البيانات عندك.
+
+## 2) إنشاء الجداول والحماية
+1. من القائمة: **SQL Editor** ثم **New query**.
+2. افتح الملف `supabase/migrations/20261204000000_init.sql` وانسخ محتواه كاملاً، ثم **Run**.
+3. يجب أن تظهر رسالة Success. (يمكن تشغيله أكثر من مرة بأمان.)
+
+## 3) تسجيل الدخول بالإيميل
+1. **Authentication → Sign In / Providers → Email**: تأكد أنه مفعّل.
+2. **Authentication → URL Configuration**:
+   - Site URL: `https://atheerkhalifah1995-prog.github.io/ListToClose/app/`
+   - Redirect URLs: أضف `https://atheerkhalifah1995-prog.github.io/ListToClose/app/**`
+3. **Authentication → Emails → Magic Link**: استبدل النص بهذا (حتى يصل الرمز المكوّن من 6 أرقام مع الرابط):
+
+```html
+<h2>Your ShahiTop sign-in code</h2>
+<p style="font-size:28px;font-weight:700;letter-spacing:6px">{{ .Token }}</p>
+<p>Or <a href="{{ .ConfirmationURL }}">click here to sign in</a>. The code expires in 1 hour.</p>
+```
+   وكرر نفس الشيء في قالب **Confirm signup**.
+4. (مستحسن قبل الإطلاق) **Project Settings → Authentication → SMTP**: اربط مزود إيميل (مثل Resend أو Postmark) لأن البريد المجاني في Supabase محدود بعدد قليل من الرسائل في الساعة.
+
+## 4) قراءة العقود بالذكاء الاصطناعي وحذف الحساب (Edge Functions)
+تحتاج تثبيت Supabase CLI على جهازك مرة واحدة، ثم من داخل مجلد المشروع:
+
+```bash
+npx supabase login
+npx supabase link --project-ref <PROJECT_REF>
+npx supabase secrets set ANTHROPIC_API_KEY=<مفتاحك من console.anthropic.com>
+npx supabase functions deploy read-contract
+npx supabase functions deploy delete-account
+```
+`<PROJECT_REF>` هو الجزء قبل `.supabase.co` في رابط المشروع. أدخل المفتاح بنفسك في الطرفية ولا تلصقه في أي محادثة.
+بدون هذه الخطوة يعمل التطبيق، لكن قراءة العقود تتم بالقارئ المدمج في المتصفح (صيغة TREC في تكساس فقط).
+
+## 5) ربط الموقع بالقاعدة
+1. **Project Settings → API**: انسخ **Project URL** و **anon public key**.
+2. افتح `app/config.js` وضعهما:
+```js
+window.SHAHITOP_CONFIG={SUPABASE_URL:"https://xxxx.supabase.co",SUPABASE_ANON_KEY:"eyJ...",SITE_URL:"https://atheerkhalifah1995-prog.github.io/ListToClose/",SUPPORT_EMAIL:"..."};
+```
+3. احفظ، ثم Commit و Push من GitHub Desktop. بعد دقيقة افتح `/app/` وسجّل دخولك.
+
+## 6) الترقية لاحقاً لخطة مدفوعة
+عند فتح خطة Solo سنربط Stripe ونحدّث جدول `subscriptions` من الخادم فقط. لتجربة الخطة المدفوعة على حسابك الآن: في **Table Editor → subscriptions** غيّر `plan` إلى `solo`.
+
+## ملاحظة عن محركات البحث
+الموقع على رابط فرعي (`/ListToClose/`)، والبوتات تقرأ `robots.txt` و `llms.txt` من جذر النطاق فقط. صفحات الموقع وبيانات schema.org وخريطة الموقع تعمل الآن، لكن للاستفادة الكاملة من `robots.txt` و `llms.txt` اربط نطاقاً خاصاً (مثل shahitop.com) من **Settings → Pages → Custom domain** في GitHub.

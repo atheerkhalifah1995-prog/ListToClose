@@ -1,0 +1,50 @@
+# ShahiTop: full product description
+
+ShahiTop is a browser-based workspace for residential real estate agents in the United States. It covers the work from the listing appointment to the closing table: winning the listing with a presentation, running the listing, and managing the contract-to-close period. It is published by ShahiTop, Inc., a Delaware corporation with its registered office at 651 N Broad St, Suite 206, Middletown, DE 19709, USA.
+
+Website: https://atheerkhalifah1995-prog.github.io/ListToClose/
+App: https://atheerkhalifah1995-prog.github.io/ListToClose/app/
+
+## Who it is for
+- Listing agents who present to sellers and want a professional, data-backed presentation quickly.
+- Buyer and listing agents who need to track contract deadlines without re-typing dates.
+- Small teams and brokerages that want one tool instead of a slide template, a spreadsheet, a design app and a calendar.
+
+## How a user works
+1. Sign in with an email and a 6-digit code. There is no password.
+2. On the Home screen, drop a file. A contract PDF becomes a deal with every deadline. House photos start a new listing presentation.
+3. Presentation: type the full address once, add beds, baths, square feet and year built, paste comparable sales from the MLS, and export a PDF. The agent's name, brokerage and phone are asked once, at the first export.
+4. When the listing is won, one click creates a listing with a prep checklist. Going live on the MLS moves its status to Active.
+5. Showings are logged with buyer-agent feedback and an interest score from 1 to 5. A weekly seller report can be copied in one click.
+6. Offers are compared side by side, including financing, concessions, earnest money, option terms and net to seller after commission, closing costs and loan payoff. Accepting an offer opens a deal with dates filled in and marks the listing Under contract.
+7. In the deal, the agent checks off steps as they happen. Closing the deal marks the listing Sold.
+
+## Listing presentation
+Ten slides in the agent's brand color: cover with the home photo; agent introduction with sales statistics; the home's facts and price per square foot; photo tour (up to two gallery slides); market snapshot table of comparable sales; pricing strategy with suggested list price and a low to high range; marketing plan; timeline from signing to sold; seller net sheet; next steps with contact details. The suggested price is the average price per square foot of the comps multiplied by the home's square feet, unless the agent enters a list price. Export formats: 16:9 PDF and print.
+
+## Contract reading and deadlines
+- The AI reader (Anthropic Claude via the ShahiTop server) reads residential purchase contracts from any US state, from text PDFs, scanned PDFs or images.
+- Extracted fields: address, city, price, buyer, seller, effective date, option or inspection period days and fee, earnest money, financing approval days, survey days, closing date, plus notes.
+- If the AI reader is unavailable, a built-in reader in the browser extracts terms from Texas TREC wording.
+- Deadlines generated: contract effective, earnest money and option fee to title, survey delivered, option period end, title commitment, appraisal target, title objections, buyer approval (financing), final walkthrough and closing. Dates landing on weekends or US federal holidays roll to the next business day and are labeled.
+- Daily fair-use limit: 25 AI contract reads per account.
+
+## Transaction tools
+22 default tasks grouped by phase, custom tasks, a private document vault (up to 50 MB per file), parties (buyer email, other agent, lender, title company), seven email templates (contract executed, earnest money reminder with wire-fraud warning, option period ending, lender check-in, title commitment and survey, closing details, congratulations and review request), calendar export with reminders two days before each deadline, and a downloadable client status page.
+
+## Marketing kit
+For each property: listing description, social posts (Just Listed in feed and story sizes, Open House, Sold) as PNG, a US Letter flyer as PDF, a one-page property website as HTML, and a vertical 1080x1920 reel video. All carry the agent's name, brokerage and brand color.
+
+## Pricing
+- Free: one complete listing presentation and marketing kit for one property, which can be re-edited and re-exported; deal tracking with contract reading; listings, showings and offers. Enforced on the server, one free property per account.
+- Solo: US$39 per month, unlimited presentations and marketing kits (opening soon; users can reserve inside the app).
+- Team: contact sales.
+
+## Security and privacy
+Data is stored in Supabase (PostgreSQL) with row-level security on every table and storage folder, so each user can only read their own rows and files. Sign-in uses one-time email codes. Users can download all their data as JSON and delete their account, which removes their rows and files. Contract content is sent to Anthropic only to extract terms and is not used for model training. ShahiTop does not sell personal information or use advertising trackers.
+
+## Limitations
+ShahiTop is not a law firm or brokerage and does not provide legal, tax or financial advice. Extracted terms and deadlines must be checked against the signed contract. The Solo paid plan is not yet open. The app is in English and designed for US practice.
+
+## Contact
+See https://atheerkhalifah1995-prog.github.io/ListToClose/privacy/#contact

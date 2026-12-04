@@ -1,28 +1,20 @@
-# ListToClose
+# ShahiTop
 
-From the first pitch to the closing table: a workspace for US real-estate agents.
+Listing presentations, contract deadlines and marketing for US real estate agents. Built by ShahiTop, Inc.
 
-## What's here
+- Website: https://atheerkhalifah1995-prog.github.io/ListToClose/
+- App: https://atheerkhalifah1995-prog.github.io/ListToClose/app/
 
-`index.html` is a self-contained interactive prototype with three screens:
+## Structure
+| Path | What it is |
+|---|---|
+| `index.html`, `site.css`, `assets/` | Marketing website |
+| `privacy/`, `terms/`, `404.html` | Legal and error pages |
+| `app/` | The web app (static, talks to Supabase) |
+| `app/config.js` | Supabase URL and anon key (public values only) |
+| `supabase/migrations/` | Database schema, row-level security, storage buckets |
+| `supabase/functions/read-contract` | AI contract reader (Anthropic API, server-side key) |
+| `supabase/functions/delete-account` | Deletes a user's files and account |
+| `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt` | Search and AI crawler files |
 
-- **Pipeline**: every home from pitching to closed, with this week's deadlines.
-- **Win the listing**: type the home and comps; a branded five-slide seller presentation builds itself, with a comp-based list price and seller reading activity.
-- **Deal deadlines**: upload the executed contract; deadlines are calculated using Texas TREC 1-4 Family conventions (weekend and federal-holiday roll-forward), with a client status preview.
-
-Open `index.html` in any browser to try it.
-
-## Notes
-
-- Contract reading uses Claude and works when the page is opened inside Claude. Opened elsewhere, dates are entered by hand.
-- Sample agent, homes and clients are fictional.
-- Data is not saved between visits yet.
-- ListToClose is a workflow and reminder tool, not legal advice. Agents confirm all dates with their broker.
-
-## Roadmap
-
-1. Waitlist on the marketing site
-2. Accounts and saved deals (Supabase)
-3. Contract reading through the Claude API
-4. SMS and email reminders (Twilio, Resend)
-5. Subscriptions (Stripe)
+Setup steps are in [SETUP.md](SETUP.md).

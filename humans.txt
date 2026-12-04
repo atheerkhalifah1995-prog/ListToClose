@@ -1,0 +1,8 @@
+/* TEAM */
+Company: ShahiTop, Inc. (Delaware, USA)
+Contact: https://atheerkhalifah1995-prog.github.io/ListToClose/privacy/#contact
+
+/* SITE */
+Last update: 2026/12/04
+Standards: HTML5, CSS3, schema.org
+Components: Supabase, pdf.js, jsPDF, html2canvas
