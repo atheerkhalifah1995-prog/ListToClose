@@ -10,9 +10,9 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=1204a">
-<link rel="stylesheet" href="deck.css?v=1204a">
-<script src="config.js?v=1204a"></script>
+<link rel="stylesheet" href="app.css?v=1204b">
+<link rel="stylesheet" href="deck.css?v=1204b">
+<script src="config.js?v=1204b"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
@@ -41,8 +41,8 @@
         </form>
         <form id="codeForm" hidden novalidate>
           <h1>Check your email</h1>
-          <p class="note" style="font-size:15px">We sent a link and a 6-digit code to <b id="sentTo"></b>. Click the link, or type the code here.</p>
-          <label class="f" for="authCode">6-digit code<input id="authCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456" style="font:700 22px Inter;letter-spacing:.35em;text-align:center"></label>
+          <p class="note" style="font-size:15px">We sent a sign-in link to <b id="sentTo"></b>. Open it in this browser and you are in. Check spam if it is not there in a minute.</p>
+          <label class="f" for="authCode">Got a 6-digit code instead? Enter it here<input id="authCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456" style="font:700 22px Inter;letter-spacing:.35em;text-align:center"></label>
           <p class="hint" id="codeErr" role="alert"></p>
           <button type="submit" class="pri" style="width:100%;min-height:46px;margin-top:10px">Sign in</button>
           <button type="button" class="ghost" id="authBack" style="width:100%;margin-top:6px">Use a different email</button>
@@ -327,11 +327,11 @@
 <input type="file" id="contractIn" accept=".pdf,application/pdf,image/*" hidden>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/core.js?v=1204a"></script>
-<script src="js/domain.js?v=1204a"></script>
-<script src="js/reader.js?v=1204a"></script>
-<script src="js/deck.js?v=1204a"></script>
-<script src="js/market.js?v=1204a"></script>
-<script src="js/views.js?v=1204a"></script>
+<script src="js/core.js?v=1204b"></script>
+<script src="js/domain.js?v=1204b"></script>
+<script src="js/reader.js?v=1204b"></script>
+<script src="js/deck.js?v=1204b"></script>
+<script src="js/market.js?v=1204b"></script>
+<script src="js/views.js?v=1204b"></script>
 </body>
 </html>
