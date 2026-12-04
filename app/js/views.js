@@ -15,7 +15,9 @@ async function boot(){
 let starting=false;
 async function start(user){
   if(starting)return;starting=true;show('boot');
-  try{S=await loadAll(user);snapshot();await loadBrand();await loadPhotoURLs(curPres());show('shell');
+  try{S=await loadAll(user);snapshot();
+    try{const {data:ss}=await sb.auth.getSession();if(window.stTrack&&ss&&ss.session)stTrack.identify(ss.session.access_token,user.id);if(!S.profile.acquisition){S.profile.acquisition=(window.stTrack&&stTrack.firstTouch())||{};save();if(window.stTrack)stTrack.event('signup')}}catch(_){}
+    await loadBrand();await loadPhotoURLs(curPres());show('shell');
     if(!location.hash||location.hash.length<2||location.hash.includes('access_token'))history.replaceState(null,'',location.pathname+'#home');
     route();if(!S.profile.full_name&&!S.presentations.length&&!S.deals.length)toast('Welcome to ShahiTop. Drop a contract or house photos to begin.');}
   catch(e){console.error(e);show('auth');$('#authErr').textContent='We could not load your workspace. Refresh to try again.'}
@@ -34,7 +36,7 @@ $('#authBack').addEventListener('click',()=>{$('#codeForm').hidden=true;$('#emai
 
 /* ================= routing ================= */
 function route(){
-  if(!S)return;let v=location.hash.slice(1);if(!VIEWS[v])v='home';
+  if(!S)return;let v=location.hash.slice(1);if(!VIEWS[v])v='home';if(window.stTrack)stTrack.view('/app/#'+v);
   Object.keys(VIEWS).forEach(k=>$('#v-'+k).hidden=k!==v);
   $$('.nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#pageTitle').textContent=VIEWS[v];document.title=VIEWS[v]+' · ShahiTop';
@@ -219,6 +221,7 @@ function renderSettings(){const pr=S.profile,st2=pr.stats||{};
   const used=freeUsedOn();
   $('#planInfo').innerHTML=isPaid()?`<p><b>${esc(S.sub.plan)}</b> · unlimited presentations</p>`:`<p style="margin-top:0"><b>Free plan.</b> ${used?'Your free presentation is used on <b>'+esc(used)+'</b>. You can keep editing and downloading it.':'Your first listing presentation and marketing kit are free.'}</p><div class="plancard" style="margin:0"><div class="spread"><b>$39<span class="note" style="font:400 14px Inter"> / month</span></b><span class="pill brand">Solo</span></div><p class="note" style="margin:6px 0 10px">Unlimited presentations and marketing, AI contract reading, listings and deals.</p><button type="button" class="pri" data-act="reserveSolo">Reserve Solo</button></div>`;
   $('#sessEmail').textContent='Signed in as '+S.user.email;
+  $('#sOptIn').checked=!S.profile.marketing_opt_out;
 }
 async function uploadBrand(kind,file){try{const png=kind==='logo';const blob=await readImg(file,png?800:600,png);const path=`${S.user.id}/brand/${kind}.${png?'png':'jpg'}`;await putFile('media',path,blob,png?'image/png':'image/jpeg');
   S.profile[kind==='logo'?'logo_path':'headshot_path']=path;save();BRAND[kind]=URL.createObjectURL(blob);renderSettings();renderShell();toast(kind==='logo'?'Logo saved':'Photo saved')}catch(e){toast(e.message||'Upload failed','err')}}
@@ -292,6 +295,7 @@ document.addEventListener('input',e=>{if(!S)return;const t=e.target;
   else if(t.dataset.pa){const D=curD();D.parties=Object.assign({},D.parties,{[t.dataset.pa]:t.value.trim()});save();clearTimeout(fillEmail.h);fillEmail.h=setTimeout(fillEmail,300)}
   else if(['emTo','emSub','emBody'].includes(t.id))mailLink();
   else if(t.dataset.sp){S.profile[t.dataset.sp]=t.value;save();renderShell()}
+  else if(t.id==='sOptIn'){S.profile.marketing_opt_out=!t.checked;save()}
   else if(t.dataset.ss){S.profile.stats=Object.assign({},S.profile.stats,{[t.dataset.ss]:num(t.value)});save()}
 });
 document.addEventListener('change',async e=>{if(!S)return;const t=e.target;

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="app.css?v=1204c">
 <link rel="stylesheet" href="deck.css?v=1204c">
 <script src="config.js?v=1204c"></script>
+<script src="../track.js?v=1204f"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
@@ -305,7 +306,7 @@
             <div class="card"><h2>Plan</h2><div id="planInfo" style="margin-top:8px"></div></div>
             <div class="card"><h2>Your data</h2><p class="note">Download everything we store about you, or delete your account and all files permanently.</p>
               <div class="row"><button type="button" data-act="exportData">Download my data</button><button type="button" class="danger" data-act="deleteAccount">Delete account</button></div></div>
-            <div class="card"><h2>Session</h2><p class="note" id="sessEmail"></p><button type="button" data-act="signOut">Sign out</button></div>
+            <div class="card"><h2>Session</h2><label style="display:flex;gap:8px;align-items:center;margin:10px 0;font-size:14px"><input type="checkbox" id="sOptIn" style="width:auto;min-height:0"> Email me product tips and offers</label><p class="note" id="sessEmail"></p><button type="button" data-act="signOut">Sign out</button></div>
           </div>
         </div>
       </section>

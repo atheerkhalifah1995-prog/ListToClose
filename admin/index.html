@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShahiTop Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=1">
+<script src="../app/config.js?v=1204c"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+</head>
+<body>
+<div id="boot" class="center"><div class="spin"></div></div>
+
+<section id="gate" class="center" hidden>
+  <form class="gate" id="gateForm" novalidate>
+    <div class="glogo"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e8492c"/><path d="M7 17.5 16 9l9 8.5" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="m12 20 3 3 6-6" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>ShahiTop Admin</b></div>
+    <p id="gateMsg">Sign in with your admin email. We will send a sign-in link.</p>
+    <label for="gEmail">Email<input id="gEmail" type="email" autocomplete="email" required></label>
+    <button class="pri" id="gGo">Send sign-in link</button>
+    <p class="err" id="gErr" role="alert"></p>
+  </form>
+</section>
+
+<div id="shell" hidden>
+  <aside class="side">
+    <div class="slogo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e8492c"/><path d="M7 17.5 16 9l9 8.5" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="m12 20 3 3 6-6" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>ShahiTop</b><span>Admin</span></div>
+    <nav aria-label="Admin"><a href="#overview" data-v="overview">Overview</a><a href="#customers" data-v="customers">Customers</a><a href="#billing" data-v="billing">Subscriptions &amp; payments</a><a href="#marketing" data-v="marketing">Marketing</a><a href="#emails" data-v="emails">Emails</a><a href="#waitlist" data-v="waitlist">Waitlist</a></nav>
+    <div class="sfoot"><a href="../app/" target="_blank" rel="noopener">Open the app</a><a href="../" target="_blank" rel="noopener">Open the website</a><button type="button" id="signOut">Sign out</button><span id="meMail"></span></div>
+  </aside>
+
+  <main class="main">
+    <header class="top"><h1 id="title">Overview</h1>
+      <div class="range" id="range" role="group" aria-label="Date range"><button data-days="7">7 days</button><button data-days="30" aria-pressed="true">30 days</button><button data-days="90">90 days</button><button data-days="365">12 months</button></div>
+      <button type="button" class="ghost" id="refresh" title="Refresh">Refresh</button>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="view" id="v-overview">
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2">
+        <div class="card"><div class="ch"><h2>Visitors and sign-ups</h2><div class="legend"><span class="k1">Visitors</span><span class="k2">Sign-ups</span></div></div><div id="chart" class="chart"></div></div>
+        <div class="card"><div class="ch"><h2>Conversion funnel</h2></div><ol class="funnel" id="funnel"></ol></div>
+      </div>
+      <div class="grid3">
+        <div class="card"><div class="ch"><h2>Top sources</h2><a href="#marketing">All</a></div><div id="ovSources"></div></div>
+        <div class="card"><div class="ch"><h2>Product usage</h2></div><div id="ovUsage" class="usage"></div></div>
+        <div class="card"><div class="ch"><h2>Newest customers</h2><a href="#customers">All</a></div><div id="ovNew"></div></div>
+      </div>
+    </section>
+
+    <!-- CUSTOMERS -->
+    <section class="view" id="v-customers" hidden>
+      <div class="bar">
+        <input type="search" id="cSearch" placeholder="Search name, email or brokerage" aria-label="Search customers">
+        <select id="cPlan" aria-label="Plan"><option value="">All plans</option><option value="free">Free</option><option value="solo">Solo</option><option value="team">Team</option></select>
+        <select id="cStage" aria-label="Stage"><option value="">All stages</option></select>
+        <span class="grow"></span>
+        <button type="button" id="cEmailSel" class="ghost" disabled>Email selected</button>
+        <button type="button" id="cExport" class="ghost">Export CSV</button>
+      </div>
+      <div class="card flush"><div class="tscroll"><table class="tbl" id="cTable"></table></div></div>
+    </section>
+
+    <!-- BILLING -->
+    <section class="view" id="v-billing" hidden>
+      <div class="kpis" id="bKpis"></div>
+      <div class="note-strip" id="stripeNote" hidden>Payments appear here automatically once Stripe is connected. Until then you can grant a plan to any customer from their profile.</div>
+      <div class="grid2">
+        <div class="card"><div class="ch"><h2>Paid subscriptions</h2></div><div class="tscroll"><table class="tbl" id="bSubs"></table></div></div>
+        <div class="card"><div class="ch"><h2>Payments</h2></div><div class="tscroll"><table class="tbl" id="bPays"></table></div></div>
+      </div>
+    </section>
+
+    <!-- MARKETING -->
+    <section class="view" id="v-marketing" hidden>
+      <div class="grid2">
+        <div class="card"><div class="ch"><h2>Where visitors come from</h2><span class="hint">First visit per person</span></div><div class="tscroll"><table class="tbl" id="mSources"></table></div></div>
+        <div class="card"><div class="ch"><h2>Most visited pages</h2></div><div class="tscroll"><table class="tbl" id="mPages"></table></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="ch"><h2>Campaigns</h2><button type="button" class="ghost sm" id="mBuilder">Build a tracked link</button></div><div class="tscroll"><table class="tbl" id="mCamps"></table></div></div>
+        <div class="card"><div class="ch"><h2>Button clicks</h2></div><div class="tscroll"><table class="tbl" id="mCtas"></table></div><div class="ch" style="margin-top:16px"><h2>Devices</h2></div><div id="mDevices" class="bars"></div></div>
+      </div>
+      <div class="card"><div class="ch"><h2>Live feed</h2><span class="hint">Last 40 events</span></div><div class="tscroll"><table class="tbl" id="mFeed"></table></div></div>
+    </section>
+
+    <!-- EMAILS -->
+    <section class="view" id="v-emails" hidden>
+      <div class="tabs" role="tablist"><button role="tab" data-et="compose" aria-selected="true">Compose</button><button role="tab" data-et="templates">Templates</button><button role="tab" data-et="history">History</button></div>
+      <div data-ep="compose" class="compose">
+        <div class="card">
+          <div class="note-strip" id="mailSetup" hidden></div>
+          <label>Audience<select id="eAud">
+            <option value="all">All customers</option><option value="free">Free plan</option><option value="paid">Paying customers</option>
+            <option value="free_used">Used the free presentation, not paying</option><option value="no_presentation">Signed up, no presentation yet</option>
+            <option value="no_deal">No deal created yet</option><option value="inactive_14">Inactive for 14 days</option><option value="new_7">Joined in the last 7 days</option>
+            <option value="waitlist">Waitlist</option><option value="selected" id="eSelOpt" hidden>Selected customers</option></select></label>
+          <p class="hint" id="eAudN">Counting…</p>
+          <label>Start from a template<select id="eTpl"><option value="">Blank message</option></select></label>
+          <label>Subject<input id="eSub" maxlength="200"></label>
+          <label>Message<textarea id="eBody" rows="12" maxlength="20000"></textarea></label>
+          <div class="chips" aria-label="Insert a personal field"><button type="button" data-var="first_name">First name</button><button type="button" data-var="name">Full name</button><button type="button" data-var="brokerage">Brokerage</button><button type="button" data-var="app_url">App link</button></div>
+          <div class="row"><button type="button" class="ghost" id="eTest">Send a test to me</button><span class="grow"></span><button type="button" class="pri" id="eSend">Send</button></div>
+          <p class="hint">Every marketing email includes your company address and a one-click unsubscribe link. People who unsubscribed are skipped automatically.</p>
+        </div>
+        <div class="card"><div class="ch"><h2>Preview</h2><span class="hint">Shown for a sample customer</span></div><div class="mailprev"><p class="mp-sub" id="pSub"></p><div id="pBody"></div><p class="mp-foot">ShahiTop, Inc. · 651 N Broad St, Suite 206, Middletown, DE 19709, USA<br><u>Unsubscribe from these emails</u></p></div></div>
+      </div>
+      <div data-ep="templates" hidden class="tplwrap">
+        <div class="card"><div class="ch"><h2>Templates</h2><button type="button" class="pri sm" id="tNew">New template</button></div><ul class="tlist" id="tList"></ul></div>
+        <div class="card" id="tEdit" hidden>
+          <label>Name<input id="tName" maxlength="120"></label>
+          <label>Type<select id="tCat"><option value="onboarding">Onboarding</option><option value="marketing">Marketing</option><option value="product">Product news</option><option value="billing">Billing</option><option value="transactional">Transactional (no unsubscribe)</option></select></label>
+          <label>Subject<input id="tSub" maxlength="200"></label>
+          <label>Message<textarea id="tBody" rows="14"></textarea></label>
+          <div class="row"><button type="button" class="ghost danger" id="tDel">Delete</button><span class="grow"></span><button type="button" class="ghost" id="tUse">Use in compose</button><button type="button" class="pri" id="tSave">Save template</button></div>
+        </div>
+      </div>
+      <div data-ep="history" hidden>
+        <div class="card"><div class="ch"><h2>Campaigns</h2></div><div class="tscroll"><table class="tbl" id="hCamps"></table></div></div>
+        <div class="card"><div class="ch"><h2>Delivery log</h2></div><div class="tscroll"><table class="tbl" id="hLog"></table></div></div>
+      </div>
+    </section>
+
+    <!-- WAITLIST -->
+    <section class="view" id="v-waitlist" hidden>
+      <div class="bar"><span class="hint" id="wCount"></span><span class="grow"></span><button type="button" class="ghost" id="wEmail">Email the waitlist</button><button type="button" class="ghost" id="wExport">Export CSV</button></div>
+      <div class="card flush"><div class="tscroll"><table class="tbl" id="wTable"></table></div></div>
+    </section>
+  </main>
+</div>
+
+<!-- customer drawer -->
+<div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dName">
+  <div class="dscrim" data-close></div>
+  <aside class="dpanel">
+    <header class="dhead"><div><h2 id="dName"></h2><p id="dMeta"></p></div><button type="button" class="ghost sm" data-close aria-label="Close">Close</button></header>
+    <div class="dbody" id="dBody"></div>
+  </aside>
+</div>
+
+<!-- link builder -->
+<div class="modal" id="linkModal" hidden role="dialog" aria-modal="true" aria-labelledby="lbT">
+  <form class="mcard" id="lbForm"><h2 id="lbT">Tracked link</h2>
+    <p class="hint">Use this link in ads, posts and bios. Visits and sign-ups from it show under Campaigns.</p>
+    <label>Page<select id="lbPage"><option value="">Homepage</option><option value="app/">Sign-in page</option><option value="#pricing">Pricing section</option></select></label>
+    <div class="g2"><label>Source<input id="lbSrc" placeholder="instagram" required></label><label>Medium<input id="lbMed" placeholder="social"></label></div>
+    <label>Campaign<input id="lbCamp" placeholder="december_launch"></label>
+    <label>Link<input id="lbOut" readonly></label>
+    <div class="row"><span class="grow"></span><button type="button" class="ghost" data-mclose>Close</button><button class="pri" id="lbCopy">Copy link</button></div>
+  </form>
+</div>
+<div class="modal" id="confirmM" hidden role="dialog" aria-modal="true" aria-labelledby="cmT">
+  <div class="mcard"><h2 id="cmT">Confirm</h2><p id="cmText"></p><div class="row"><span class="grow"></span><button type="button" class="ghost" data-mclose>Cancel</button><button type="button" class="pri" id="cmYes">Confirm</button></div></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="admin.js?v=1"></script>
+</body>
+</html>

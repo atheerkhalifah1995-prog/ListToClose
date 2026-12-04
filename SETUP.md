@@ -52,3 +52,23 @@ window.SHAHITOP_CONFIG={SUPABASE_URL:"https://xxxx.supabase.co",SUPABASE_ANON_KE
 
 ## ملاحظة عن محركات البحث
 الموقع على رابط فرعي (`/ListToClose/`)، والبوتات تقرأ `robots.txt` و `llms.txt` من جذر النطاق فقط. صفحات الموقع وبيانات schema.org وخريطة الموقع تعمل الآن، لكن للاستفادة الكاملة من `robots.txt` و `llms.txt` اربط نطاقاً خاصاً (مثل shahitop.com) من **Settings → Pages → Custom domain** في GitHub.
+
+## 7) لوحة الإدارة (CRM)
+- الرابط: `https://atheerkhalifah1995-prog.github.io/ListToClose/admin/` (لا تظهر في محركات البحث).
+- شغّل `supabase/migrations/20261204020000_crm.sql` في SQL Editor.
+- **Authentication → URL Configuration → Redirect URLs**: أضف `https://atheerkhalifah1995-prog.github.io/ListToClose/admin/**`.
+- لجعل إيميل ما مديراً: شغّل الأمرين المكتوبين في آخر ملف الـ CRM بعد وضع الإيميل.
+
+### إرسال الإيميلات (Resend)
+1. أنشئ حساباً في resend.com وأضف نطاقك (Domain) وفعّله.
+2. ثبّت الدالة: `npx supabase functions deploy send-email --no-verify-jwt`
+3. ضع الأسرار بنفسك:
+```bash
+npx supabase secrets set RESEND_API_KEY=<من Resend> EMAIL_FROM="ShahiTop <hello@نطاقك>" UNSUB_SECRET=<نص عشوائي طويل>
+```
+
+### المدفوعات (Stripe) – بعد تجهيز الشركة
+1. أنشئ منتجين في Stripe (Solo و Team) وانسخ Price IDs.
+2. ثبّت: `npx supabase functions deploy stripe-webhook --no-verify-jwt`
+3. في Stripe → Developers → Webhooks أضف رابط الدالة واختر الأحداث: checkout.session.completed, customer.subscription.*, invoice.paid, invoice.payment_failed, charge.refunded
+4. ضع الأسرار: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_SOLO`, `STRIPE_PRICE_TEAM`.

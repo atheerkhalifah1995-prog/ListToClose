@@ -57,7 +57,7 @@ let syncTimer=null,syncing=false,syncAgain=false;
 function setSync(t,kind){const el=$('#syncState');if(el){el.textContent=t;el.dataset.k=kind||''}}
 function save(){if(!S)return;setSync('Saving…','busy');clearTimeout(syncTimer);syncTimer=setTimeout(sync,500)}
 function snapshot(){TABLES.forEach(([t,f])=>{LAST[t]=new Map(f().map(r=>[r.id,JSON.stringify(r)]))});profileLast=JSON.stringify(profileRow())}
-const profileRow=()=>pick(S.profile||{},['full_name','brokerage','phone','license_no','accent','bio','headshot_path','logo_path','stats','net_defaults']);
+const profileRow=()=>pick(S.profile||{},['full_name','brokerage','phone','license_no','accent','bio','headshot_path','logo_path','stats','net_defaults','acquisition','marketing_opt_out']);
 async function sync(){
   if(!S)return;if(syncing){syncAgain=true;return}syncing=true;
   try{
