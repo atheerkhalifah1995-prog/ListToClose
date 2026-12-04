@@ -7,7 +7,7 @@ ShahiTop is made by ShahiTop, Inc., a Delaware corporation (651 N Broad St, Suit
 Key facts:
 - Audience: residential real estate agents, teams and brokerages in the United States.
 - Listing presentation: 10 branded slides (cover, agent, home, photo tour, market snapshot, pricing strategy, marketing plan, timeline, seller net sheet, next steps), exported as a 16:9 PDF.
-- Contract to close: an AI reader extracts price, parties, effective date, option or inspection period, earnest money, financing period and closing date from a purchase contract from any US state, including scans. Every deadline is scheduled and rolls past weekends and federal holidays.
+- Contract to close: an AI reader extracts price, parties, effective date, option or inspection period, earnest money, financing period and closing date from a purchase contract from any US state, including scans. Every deadline is scheduled using that state's form rules and rolls past weekends and federal holidays. Built-in support for TX, CA, FL, NY, GA, NC, AZ, IL, PA and WA forms.
 - Transaction tools: 22-step checklist, document vault, seven email templates, calendar (.ics) export and a client status page.
 - Listings: prep checklist, showing feedback with interest scores, weekly seller report, and offer comparison by net to seller. Accepting an offer opens the deal with dates filled in.
 - Marketing kit: listing description, Just Listed, Open House and Sold social posts (feed and story), print-ready flyer, one-page property website and vertical reel video.

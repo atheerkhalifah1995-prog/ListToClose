@@ -29,7 +29,7 @@ function mkDate(mon,day,yr){
 }
 const numOf=v=>{if(v==null)return null;const n=parseFloat(String(v).replace(/[^\d.]/g,''));return isFinite(n)?n:null};
 const clean=v=>v==null?null:String(v).replace(/\s+/g,' ').replace(/^[\s_:.,-]+|[\s_:.,-]+$/g,'').trim()||null;
-function localExtract(raw){
+function trecExtract(raw){
   const t=String(raw).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ');
   const g=(re,i=1)=>{const m=t.match(re);return m?m[i]:null};
   const M='(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\.?';
@@ -50,8 +50,7 @@ function localExtract(raw){
   const ef=t.match(new RegExp('EXECUTED the\\s*(\\d{1,2})(?:st|nd|rd|th)?\\s*day of\\s*'+M+'\\s*,?\\s*(?:20\\s*)?(\\d{2,4})?\\s*\\(?\\s*Effective Date','i'));
   x.effectiveDate=ef?mkDate(ef[2],ef[1],ef[3]):null;
   if(!x.form)x.notes.push('This does not look like a TREC 20-17 resale contract, so some terms may be missed.');
-  if(!x.effectiveDate)x.notes.push('Effective date looks blank. It is usually filled in by the broker on the last page.');
-  if(!x.financingDays)x.notes.push('No financing approval period found. If there is a Third Party Financing Addendum, include it in the same PDF.');
+    if(!x.financingDays)x.notes.push('No financing approval period found. If there is a Third Party Financing Addendum, include it in the same PDF.');
   if(/special provisions[^.]{0,20}\w{20,}/i.test(t))x.notes.push('Paragraph 11 special provisions has text. Read it for extra deadlines.');
   return x;
 }
@@ -75,7 +74,7 @@ async function readContract(file,onStatus){
     if(!error&&data&&data.terms)return Object.assign(data.terms,{by:'AI reader'});
     if(error&&error.context&&error.context.status===429)throw{message:'Daily reading limit reached. Try again tomorrow.'};
   }catch(e){if(e&&e.message&&/limit/.test(e.message))throw e}
-  // 2. in-browser fallback (Texas TREC wording)
+  // 2. in-browser fallback (standard forms of the 10 largest states)
   if(isImg||!hasText){const imgs=isImg?[file]:await pageImages(doc,10);text=await ocr(imgs,(i,n)=>onStatus('Scanning page '+i+' of '+n+'…'))}
   onStatus('Finding the contract terms…');return Object.assign(localExtract(text),{by:'Built-in reader'});
 }

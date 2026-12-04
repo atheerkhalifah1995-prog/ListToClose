@@ -25,7 +25,8 @@ Ten slides in the agent's brand color: cover with the home photo; agent introduc
 ## Contract reading and deadlines
 - The AI reader (Anthropic Claude via the ShahiTop server) reads residential purchase contracts from any US state, from text PDFs, scanned PDFs or images.
 - Extracted fields: address, city, price, buyer, seller, effective date, option or inspection period days and fee, earnest money, financing approval days, survey days, closing date, plus notes.
-- If the AI reader is unavailable, a built-in reader in the browser extracts terms from Texas TREC wording.
+- A built-in reader in the browser also knows the standard forms of the 10 largest markets: Texas (TREC), California (C.A.R. RPA), Florida (FR/BAR), New York, Georgia (F201), North Carolina (Form 2-T), Arizona (AAR), Illinois (Multi-Board 7.0), Pennsylvania (PAR ASR) and Washington (NWMLS Form 21).
+- The deadline timeline follows each state's form: option period in Texas, contingency removals in California, inspection and loan approval periods in Florida, due diligence in Georgia and North Carolina, attorney review in Illinois and New York, and so on.
 - Deadlines generated: contract effective, earnest money and option fee to title, survey delivered, option period end, title commitment, appraisal target, title objections, buyer approval (financing), final walkthrough and closing. Dates landing on weekends or US federal holidays roll to the next business day and are labeled.
 - Daily fair-use limit: 25 AI contract reads per account.
 

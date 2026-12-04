@@ -37,7 +37,8 @@ const blankState=user=>({user,profile:null,sub:{plan:'free'},presentations:[],li
 
 /* table map: how state turns into rows (parents before children) */
 const PCOLS=['id','address','city','client_name','beds','baths','sqft','year_built','lot','list_price','highlights','description','payoff','photo_order'];
-const DCOLS=['id','listing_id','source','address','city','price','buyer','seller','effective_date','option_days','option_fee','earnest_money','financing_days','survey_days','closing_date','steps_done','parties','extraction','source_file','closed_at'];
+const DCOLS=['id','state','listing_id','source','address','city','price','buyer','seller','effective_date','option_days','option_fee','earnest_money','financing_days','survey_days','closing_date','steps_done','parties','extraction','source_file','closed_at'];
+let STATECOL=true; // deals.state column; falls back to extraction.state until the migration runs
 const pick=(o,cols)=>{const r={};cols.forEach(c=>{if(o[c]!==undefined)r[c]=o[c]});return r};
 const TABLES=[
   ['presentations',()=>S.presentations.map(p=>pick(p,PCOLS))],
@@ -47,7 +48,7 @@ const TABLES=[
   ['listing_tasks',()=>S.listings.flatMap(l=>l.tasks.map((t,i)=>({id:t.id,listing_id:l.id,title:t.title,done:!!t.done,position:i})))],
   ['showings',()=>S.listings.flatMap(l=>l.showings.map(s=>({id:s.id,listing_id:l.id,shown_on:s.shown_on,agent_name:s.agent_name||'',interest:+s.interest||3,feedback:s.feedback||''})))],
   ['offers',()=>S.listings.flatMap(l=>l.offers.map(o=>({id:o.id,listing_id:l.id,buyer_name:o.buyer_name||'',price:+o.price,financing:o.financing,concessions:+o.concessions||0,earnest_money:+o.earnest_money||0,option_days:+o.option_days||0,option_fee:+o.option_fee||0,closing_date:o.closing_date||null,accepted_at:o.accepted_at||null})))],
-  ['deals',()=>S.deals.map(d=>pick(d,DCOLS))],
+  ['deals',()=>S.deals.map(d=>{const r=pick(d,STATECOL?DCOLS:DCOLS.filter(c=>c!=='state'));r.extraction=Object.assign({},d.extraction||{},{state:d.state||'TX'});return r})],
   ['deal_tasks',()=>S.deals.flatMap(d=>d.tasks.map((t,i)=>({id:t.id,deal_id:d.id,phase:t.phase,title:t.title,done:!!t.done,position:i})))],
   ['documents',()=>S.deals.flatMap(d=>d.documents.map(x=>({id:x.id,deal_id:d.id,file_name:x.file_name,mime_type:x.mime_type||'application/octet-stream',size_bytes:x.size_bytes||0,storage_path:x.storage_path})))]
 ];
@@ -62,7 +63,7 @@ async function sync(){
   try{
     const cur={};TABLES.forEach(([t,f])=>cur[t]=f());
     for(const [t] of TABLES){const prev=LAST[t]||new Map();const ch=cur[t].filter(r=>prev.get(r.id)!==JSON.stringify(r));
-      if(ch.length){const {error}=await sb.from(t).upsert(ch);if(error)throw error}}
+      if(ch.length){let {error}=await sb.from(t).upsert(ch);if(error&&t==='deals'&&STATECOL&&/state/i.test(error.message||'')){STATECOL=false;({error}=await sb.from(t).upsert(ch.map(r=>{const c=Object.assign({},r);delete c.state;return c})))}if(error)throw error}}
     for(const [t] of [...TABLES].reverse()){const ids=new Set(cur[t].map(r=>r.id));const gone=[...(LAST[t]||new Map()).keys()].filter(id=>!ids.has(id));
       if(gone.length){const {error}=await sb.from(t).delete().in('id',gone);if(error)throw error}}
     const pr=JSON.stringify(profileRow());if(pr!==profileLast){const {error}=await sb.from('profiles').update(profileRow()).eq('id',S.user.id);if(error)throw error}
@@ -87,7 +88,7 @@ async function loadAll(user){
   const LT=by(R.listing_tasks,'listing_id'),SH=by(R.showings,'listing_id'),OF=by(R.offers,'listing_id');
   st.listings=R.listings.sort((a,b)=>b.created_at>a.created_at?1:-1).map(l=>Object.assign(l,{tasks:(LT[l.id]||[]).sort((a,b)=>a.position-b.position),showings:(SH[l.id]||[]).sort((a,b)=>b.shown_on>a.shown_on?1:-1),offers:OF[l.id]||[]}));
   const DT=by(R.deal_tasks,'deal_id'),DO=by(R.documents,'deal_id');
-  st.deals=R.deals.sort((a,b)=>a.closing_date>b.closing_date?1:-1).map(d=>Object.assign(d,{parties:d.parties||{},steps_done:d.steps_done||['eff'],tasks:(DT[d.id]||[]).sort((a,b)=>a.position-b.position),documents:DO[d.id]||[]}));
+  st.deals=R.deals.sort((a,b)=>a.closing_date>b.closing_date?1:-1).map(d=>Object.assign(d,{state:d.state||(d.extraction&&d.extraction.state)||'TX',parties:d.parties||{},steps_done:d.steps_done||['eff'],tasks:(DT[d.id]||[]).sort((a,b)=>a.position-b.position),documents:DO[d.id]||[]}));
   st.activity=R.activity.sort((a,b)=>b.created_at>a.created_at?1:-1).slice(0,40);
   st.exports=R.exports;
   try{Object.assign(st.ui,JSON.parse(localStorage.getItem('shahitop:ui:'+user.id)||'{}'))}catch(_){}
