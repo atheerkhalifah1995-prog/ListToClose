@@ -46,9 +46,9 @@ ${tourSets().map((s,j)=>galSlide(s,j)).join('')}
  <tr class="avg"><td>Average of ${k.c.length} sales</td><td class="n"></td><td class="n">${k.c.length?money(k.c.reduce((s,x)=>s+num(x.sold_price),0)/k.c.length):'—'}</td><td class="n">${money(k.pp)}</td><td class="n">${k.avgDom??'—'}</td></tr></tbody></table></div>${foot()}</div>
 
 <div class="sl"><div class="pad"><p class="lb">Pricing strategy</p><h3>Where we list ${esc(p.addr)}</h3>
- <div class="prc"><div><p class="mu">Suggested list price</p><p class="p">${money(k.sug)}</p><p style="font-size:calc(var(--u)*1.45)">${money(k.pp)} per sq ft, the average of ${k.c.length} nearby sales, applied to ${Number(p.sqft||0).toLocaleString('en-US')} sq ft. The range allows for condition and timing.</p></div>
- <div><div class="rg"><i style="left:8%"></i><i style="left:50%;border-color:var(--ac)"></i><i style="left:92%"></i>
-  <span class="tp" style="left:8%"><b>${money(k.lo)}</b><br>low</span><span class="tp" style="left:50%"><b style="color:var(--ac)">${money(k.sug)}</b><br>list</span><span class="tp" style="left:92%"><b>${money(k.hi)}</b><br>high</span></div>
+ <div class="prc"><div><p class="mu">Suggested list price</p><p class="p">${money(k.sug)}</p><p style="font-size:calc(var(--u)*1.45)">${k.ranged?`${money(k.pp)} per sq ft, the average of ${k.c.length} sales you entered, applied to ${Number(p.sqft||0).toLocaleString('en-US')} sq ft. The range allows for condition and timing.`:k.own?'The list price your agent recommends.':'Add at least three comparable sales to see a suggested range.'}</p></div>
+ <div>${k.ranged?`<div class="rg"><i style="left:8%"></i><i style="left:50%;border-color:var(--ac)"></i><i style="left:92%"></i>
+  <span class="tp" style="left:8%"><b>${money(k.lo)}</b><br>low</span><span class="tp" style="left:50%"><b style="color:var(--ac)">${money(k.sug)}</b><br>list</span><span class="tp" style="left:92%"><b>${money(k.hi)}</b><br>high</span></div>`:''}
   <div class="bars">${k.c.map(x=>`<div class="r2"><span>${esc(x.address)}</span><span class="tk"><i style="width:${(num(x.sold_price)/num(x.sqft)/k.mx*100).toFixed(1)}%"></i></span><em>${money(num(x.sold_price)/num(x.sqft))}</em></div>`).join('')}
   <div class="r2 me"><span><b>${esc(p.addr)}</b></span><span class="tk"><i style="width:${(k.pp/k.mx*100).toFixed(1)}%"></i></span><em style="color:var(--ac)">${money(k.pp)}</em></div></div></div></div></div>${foot()}</div>
 

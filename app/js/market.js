@@ -86,7 +86,9 @@ ${p.phone?`<a href="tel:${esc(String(p.phone).replace(/[^\d+]/g,''))}">Call ${es
 }
 async function renderMarket(){
   if(!S)return;PLAN=null;buildPosts();await fontsReady();
-  if(!$('#mkPrice').value)$('#mkPrice').value=money(calc().sug);
+  // the price and open-house fields belong to one property: reset them when the selected property changes
+  const pid=String(curPres()&&curPres().id);if($('#mkPrice').dataset.pres!==pid){$('#mkPrice').value='';$('#mkOhDate').value='';$('#mkPrice').dataset.pres=pid}
+  if(!$('#mkPrice').value&&calc().sug)$('#mkPrice').value=money(calc().sug);
   if(!$('#mkDesc').value||$('#mkDesc').dataset.pres!==String(curPres()&&curPres().id)){$('#mkDesc').value=(curPres()&&curPres().description)||genDesc(0);$('#mkDesc').dataset.pres=String(curPres()&&curPres().id)}
   if(!$('#mkOhDate').value)$('#mkOhDate').value=iso(addD(today,(6-today.getDay()+7)%7||7));
   $('#mkMissing').textContent=gal().length?gal().length+' photos · '+PV().addr:'No house photos yet. Add them to the presentation for the best results.';
