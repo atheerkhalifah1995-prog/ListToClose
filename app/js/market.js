@@ -59,8 +59,10 @@ async function drawFlyer(cv){
   const lg=await imgEl(p.logo);if(lg){const lh=90,lw=Math.min(260,lg.width*lh/lg.height);ctx.fillStyle='#fff';rrect(ctx,1275-60-lw-24,1520,lw+24,lh+16,12);ctx.fill();ctx.drawImage(lg,1275-60-lw-12,1528,lw,lh)}
   ctx.setTransform(1,0,0,1,0,0);
 }
-function siteHTML(){
-  const p=PV(),u=UV(),G=gal(),ac=p.accent||'#cf3519',price=$('#mkPrice').value||money(calc().sug),desc=$('#mkDesc').value||genDesc(0);
+/* The downloaded website carries its photos inside the file, so they show on any computer */
+const asDataURL=u=>fetch(u).then(r=>r.blob()).then(b=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=no;fr.readAsDataURL(b)}));
+function siteHTML(G0){
+  const p=PV(),u=UV(),G=G0||gal(),ac=p.accent||'#cf3519',price=$('#mkPrice').value||money(calc().sug),desc=$('#mkDesc').value||genDesc(0);
   const ph=G.map((g,i)=>`<img src="${esc(g)}" alt="${esc(p.addr)} photo ${i+1}" loading="lazy">`).join('');
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.addr)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -116,27 +118,28 @@ async function reelFrame(ctx,W,H,t){
 async function makeReel(){
   const note=$('#mkReelNote'),b=$('#mkReel');if(b.disabled)return;PLAN=await reelPlan();if(!PLAN.length){note.textContent='Add house photos first.';return}
   if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){note.textContent='This browser cannot record video. Try Chrome.';return}
-  if(!await allowExport(fullAddr(curPres()),'reel'))return;b.disabled=true;await fontsReady();
+  const R=await allowExport(curPres(),'reel');if(!R)return;b.disabled=true;await fontsReady();
   const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const ctx=cv.getContext('2d'),pv=$('#mkReelPrev').getContext('2d');
   const type=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'video/webm';
   const rec=new MediaRecorder(cv.captureStream(30),{mimeType:type,videoBitsPerSecond:8e6}),chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   const total=PLAN.reduce((s,x)=>s+x.d,0);await reelFrame(ctx,1080,1920,0);rec.start(250);const t0=performance.now();
   await new Promise(done=>{const tick=async()=>{const t=(performance.now()-t0)/1000;if(t>=total){done();return}await reelFrame(ctx,1080,1920,t);pv.drawImage(cv,0,0,270,480);note.textContent='Recording '+Math.ceil(total-t)+' s… keep this tab open';requestAnimationFrame(tick)};tick()});
   await new Promise(r=>{rec.onstop=r;rec.stop()});const ext=type.includes('mp4')?'mp4':'webm';
-  dl(new Blob(chunks,{type:type.split(';')[0]}),'Reel - '+safeName(PV().addr)+'.'+ext);logAct('Reel video · '+PV().addr);note.textContent='Downloaded ('+ext.toUpperCase()+').'+(ext==='webm'?' Convert to MP4 for Instagram if needed.':'');b.disabled=false;
+  dl(new Blob(chunks,{type:type.split(';')[0]}),'Reel - '+safeName(PV().addr)+'.'+ext);confirmExport(R);logAct('Reel video · '+PV().addr);note.textContent='Downloaded ('+ext.toUpperCase()+').'+(ext==='webm'?' Convert to MP4 for Instagram if needed.':'');b.disabled=false;
 }
 /* events */
-document.addEventListener('click',async e=>{if(!S)return;const b=e.target.closest('[data-postdl]');if(!b)return;if(!await allowExport(fullAddr(curPres()),'post'))return;
-  const k=b.dataset.postdl,x=POSTS.find(p=>p.k===k),cv=document.createElement('canvas');cv.width=x.w;cv.height=x.h;await fontsReady();await drawPost(cv,k);cv.toBlob(bl=>{dl(bl,x.l.replace(/\W+/g,'-')+' - '+safeName(PV().addr)+'.png');logAct('Social post · '+PV().addr)},'image/png')});
+document.addEventListener('click',async e=>{if(!S)return;const b=e.target.closest('[data-postdl]');if(!b)return;const R=await allowExport(curPres(),'post');if(!R)return;
+  const k=b.dataset.postdl,x=POSTS.find(p=>p.k===k),cv=document.createElement('canvas');cv.width=x.w;cv.height=x.h;await fontsReady();await drawPost(cv,k);cv.toBlob(bl=>{if(!bl){releaseExport(R);toast('The image could not be made.','err');return}confirmExport(R);dl(bl,x.l.replace(/\W+/g,'-')+' - '+safeName(PV().addr)+'.png');logAct('Social post · '+PV().addr)},'image/png')});
 $('#mkRegen').addEventListener('click',async()=>{const b=$('#mkRegen');b.disabled=true;b.textContent='Writing…';const c=await claudeDesc();MK.v=(MK.v||0)+1;$('#mkDesc').value=c||genDesc(MK.v);{const p=curPres();if(p){p.description=$('#mkDesc').value;save()}}b.disabled=false;b.textContent='Write another version';drawFlyer($('#mkFlyerPrev'))});
 const MK={v:0};
 $('#mkDesc').addEventListener('input',()=>{const p=curPres();if(p){p.description=$('#mkDesc').value;save()}});
 $('#mkCopyDesc').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#mkDesc').value);toast('Description copied')}catch(_){$('#mkDesc').select();toast('Select all and copy')}});
 ['mkOhDate','mkOhTime','mkPrice'].forEach(id=>$('#'+id).addEventListener('input',()=>{clearTimeout(MK.h);MK.h=setTimeout(renderMarket,300)}));
-$('#mkFlyer').addEventListener('click',async()=>{if(!await allowExport(fullAddr(curPres()),'flyer'))return;const b=$('#mkFlyer'),old=b.textContent;b.disabled=true;b.textContent='Preparing…';
+$('#mkFlyer').addEventListener('click',async()=>{const R=await allowExport(curPres(),'flyer');if(!R)return;const b=$('#mkFlyer'),old=b.textContent;b.disabled=true;b.textContent='Preparing…';
   try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');await fontsReady();const cv=document.createElement('canvas');cv.width=2550;cv.height=3300;await drawFlyer(cv);
-    const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'pt',format:'letter',compress:true});pdf.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',0,0,612,792);pdf.save('Flyer - '+safeName(PV().addr)+'.pdf');logAct('Flyer · '+PV().addr)}
+    const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'pt',format:'letter',compress:true});pdf.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',0,0,612,792);pdf.save('Flyer - '+safeName(PV().addr)+'.pdf');confirmExport(R);logAct('Flyer · '+PV().addr)}
   catch(err){toast((err&&err.message)||'The flyer could not be made')}finally{b.disabled=false;b.textContent=old}});
-$('#mkSite').addEventListener('click',async()=>{if(!await allowExport(fullAddr(curPres()),'website'))return;dl(new Blob([siteHTML()],{type:'text/html'}),safeName(PV().addr)+' - website.html');logAct('Property website · '+PV().addr);toast('Website downloaded')});
+$('#mkSite').addEventListener('click',async()=>{const r=await allowExport(curPres(),'website');if(!r)return;let G;try{G=await Promise.all(gal().map(asDataURL))}catch(_){await releaseExport(r);toast('The photos could not be added to the website file. Nothing was downloaded.','err');return}
+  dl(new Blob([siteHTML(G)],{type:'text/html'}),safeName(PV().addr)+' - website.html');await confirmExport(r);logAct('Property website · '+PV().addr);toast('Website downloaded')});
 $('#mkReel').addEventListener('click',()=>{makeReel().catch(()=>{$('#mkReelNote').textContent='The video could not be recorded.';$('#mkReel').disabled=false})});
 

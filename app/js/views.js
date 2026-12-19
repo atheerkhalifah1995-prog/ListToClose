@@ -29,7 +29,14 @@ $('#emailForm').addEventListener('submit',async e=>{e.preventDefault();const ema
   const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
   b.disabled=false;b.textContent='Continue with email';
   if(error){$('#authErr').textContent=/rate|seconds/i.test(error.message)?'Please wait a minute before asking for another email.':'We could not send the email. Try again.';return}
-  CODE_EMAIL=email;$('#sentTo').textContent=email;$('#emailForm').hidden=true;$('#codeForm').hidden=false;$('#authCode').focus()});
+  CODE_EMAIL=email;$('#sentTo').textContent=email;$('#emailForm').hidden=true;$('#codeForm').hidden=false;$('#authCode').focus();resendWait()});
+/* a new sign-in email can be asked for after a short wait */
+function resendWait(){const b=$('#authResend');let n=30;b.disabled=true;clearInterval(resendWait.h);b.textContent='Send a new email in '+n+' s';
+  resendWait.h=setInterval(()=>{n--;if(n<=0){clearInterval(resendWait.h);b.disabled=false;b.textContent='Send a new email'}else b.textContent='Send a new email in '+n+' s'},1000)}
+$('#authResend').addEventListener('click',async()=>{const b=$('#authResend');if(b.disabled||!CODE_EMAIL)return;b.disabled=true;b.textContent='Sending…';$('#codeErr').textContent='';
+  const {error}=await sb.auth.signInWithOtp({email:CODE_EMAIL,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
+  if(error){$('#codeErr').textContent=/rate|seconds/i.test(error.message)?'Please wait a minute before asking for another email.':'We could not send the email. Try again.';b.disabled=false;b.textContent='Send a new email';return}
+  $('#codeErr').textContent='A new email is on its way.';resendWait()});
 $('#codeForm').addEventListener('submit',async e=>{e.preventDefault();const token=$('#authCode').value.replace(/\D/g,'');if(token.length!==6){$('#codeErr').textContent='Enter the 6 digits from the email.';return}
   const {error}=await sb.auth.verifyOtp({email:CODE_EMAIL,token,type:'email'});if(error)$('#codeErr').textContent='That code is not valid or has expired.'});
 $('#authBack').addEventListener('click',()=>{$('#codeForm').hidden=true;$('#emailForm').hidden=false;$('#authEmail').focus()});
@@ -92,6 +99,19 @@ async function handleContract(file){
 async function addDoc(D,file){const id=uid(),path=`${S.user.id}/${D.id}/${id}-${safeName(file.name)}`;
   try{await putFile('documents',path,file,file.type);D.documents.push({id,file_name:file.name.slice(0,255),mime_type:file.type||'application/octet-stream',size_bytes:file.size,storage_path:path,created_at:new Date().toISOString()});save()}
   catch(e){toast('The file could not be uploaded: '+(e.message||'storage error'),'err')}}
+/* Amendments: the new file is read, the changed terms are shown, and nothing changes until the agent approves */
+const AMEND_KEYS=[['effective_date','Effective date'],['closing_date','Closing date'],['option_days','Option or inspection days'],['financing_days','Financing days'],['survey_days','Survey days'],['price','Price'],['option_fee','Option fee'],['earnest_money','Earnest money']];
+let AMEND=null;
+const amendVal=(k,v)=>v===null||v===undefined||v===''?'not set':/_date$/.test(k)?fmt(parse(v)):/_days$/.test(k)?v+' days':money(v);
+function renderAmend(){const box=$('#amendBox');if(!box)return;const D=curD();if(!AMEND||!D||AMEND.deal!==D.id){box.innerHTML='';return}
+  box.innerHTML=AMEND.changes.length?`<div class="card" style="margin:0 0 12px"><p style="margin-top:0"><b>${esc(AMEND.file)}: ${AMEND.changes.length} changed term${AMEND.changes.length>1?'s':''}</b></p><ul class="list">${AMEND.changes.map(c=>`<li><span>${esc(c.label)}</span><span>${esc(amendVal(c.k,c.from))} → <b>${esc(amendVal(c.k,c.to))}</b></span><span></span></li>`).join('')}</ul><p class="note">Approving updates the terms and asks you to confirm them again.</p><div class="row"><button type="button" class="pri sm" data-act="amendApply">Apply these changes</button><button type="button" class="ghost sm" data-act="amendDrop">Ignore</button></div></div>`
+  :`<p class="note">${esc(AMEND.file)}: no changed terms were found. Read it yourself to be sure.</p>`}
+$('#amendIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';const D=curD();if(!f||!D)return;
+  try{toast('Reading '+f.name+'…');const x=await readContract(f,()=>{});const {t:tm}=termsFromRead(x);
+    const changes=AMEND_KEYS.filter(([k])=>tm[k]!==null&&tm[k]!==undefined&&!((k==='price'||k==='option_fee'||k==='earnest_money')&&!tm[k])&&String(tm[k])!==String(D[k]??'')).map(([k,label])=>({k,label,from:D[k],to:tm[k]}));
+    const bad=changes.find(c=>checkTerm(Object.assign({},D,Object.fromEntries(changes.map(z=>[z.k,z.to]))),c.k,c.to));if(bad)throw{message:'The amendment gives a '+bad.label.toLowerCase()+' that does not fit the other terms. Nothing was changed.'};
+    AMEND={deal:D.id,file:f.name,changes};await addDoc(D,f);renderAmend();renderDeals()}
+  catch(err){toast((err&&err.message)||'Could not read this file.','err')}});
 $('#contractIn').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f){if(location.hash!=='#home')go('home');handleContract(f)}});
 
 /* ================= presentations ================= */
@@ -133,8 +153,8 @@ const curSlide=()=>{const d=$('#deck');return Math.round(d.scrollLeft/Math.max(1
 const markDot=()=>{const c=curSlide();$$('#dots button').forEach((b,i)=>b.classList.toggle('on',i===c))};
 $('#deck').addEventListener('scroll',()=>{clearTimeout(markDot.h);markDot.h=setTimeout(markDot,80)});
 $('#deck').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goSlide(curSlide()+1)}if(e.key==='ArrowLeft'){e.preventDefault();goSlide(Math.max(0,curSlide()-1))}});
-function freeBadges(){const used=freeUsedOn(),p=curPres(),k=p?normKey(fullAddr(p)):'';
-  const t=isPaid()?'Unlimited plan':!used?'Your first presentation is free':used===k?'Free presentation: this property':'Free presentation used';
+function freeBadges(){const used=freeUsedOn(),p=curPres();
+  const t=isPaid()?'Unlimited plan':!used?'Your first presentation is free':freeUsedFor(p)?'Free presentation: this property':'Free presentation used';
   ['#freeBadge','#freeBadge2'].forEach(s=>{const b=$(s);if(b)b.textContent=t})}
 $('#pdfBtn').addEventListener('click',()=>exportPDF());
 $('#printBtn').addEventListener('click',()=>printDeck());
@@ -176,7 +196,7 @@ function emails(D){const P=D.parties||{},u=UV(),ph=S.profile.phone||'',first=Str
   {n:'Congratulations and review request',to:P.buyerEmail||'',s:`Congratulations on ${D.address}!`,b:`Hi ${first},\n\nCongratulations on your new home! It was a pleasure working with you. If you have a minute, a short review would mean a lot.${sig}`}]}
 function fillEmail(){const D=curD();if(!D)return;const E=emails(D)[+($('#emSel').value||0)];$('#emTo').value=E.to;$('#emSub').value=E.s;$('#emBody').value=E.b;mailLink()}
 function mailLink(){$('#emOpen').href='mailto:'+encodeURIComponent($('#emTo').value).replace(/%2C/g,',')+'?subject='+encodeURIComponent($('#emSub').value)+'&body='+encodeURIComponent($('#emBody').value)}
-const SRC={read:'read from the contract · check it',typed:'typed by you',offer:'from the accepted offer'};
+const SRC={read:'read from the contract · check it',typed:'typed by you',offer:'from the accepted offer',amendment:'from an amendment you approved'};
 function reviewHTML(D,miss){const P=stateOf(D);
   const row=(k,label)=>{const m=termMissing(D,k),src=termSrc(D,k);const v=m?'<b class="danger">Missing</b>':/_date$/.test(k)?esc(fmt(parse(D[k]))):esc(D[k]+' days');
     return `<li><span>${esc(label)}</span><span>${v}</span><span class="note">${m?'enter it in Terms':esc(SRC[src]||'entered')}</span></li>`};
@@ -197,6 +217,7 @@ function renderDeals(){
     const moved=i.moved?` · contract date ${esc(fmt(i.contract))}; ${esc(i.rule)}, so it is due ${esc(fmt(i.d))}`:'';
     return `<li class="${s}"><div class="dt">${when}</div><span class="dot"></span><div><p class="nm">${esc(i.name)}</p><p class="ref">${esc(i.need||i.ref)} · ${esc(i.who)}${moved}</p></div><div class="rt"><span class="pill ${s==='done'?'ok':s==='soon'?'warn':s==='late'||s==='missing'?'late':''}">${LAB[s]}</span><input type="checkbox" class="ck" data-step="${i.id}" ${D.steps_done.includes(i.id)?'checked':''} aria-label="Mark done: ${esc(i.name)}"></div></li>`}).join(''):'';
   $$('[data-df]').forEach(el=>{if(document.activeElement!==el)el.value=D[el.dataset.df]??''});
+  renderAmend();
   const x=D.extraction;$('#xres').innerHTML=x&&x.by?`<p class="note" style="margin-top:0">Read from <b>${esc(D.source_file||'contract')}</b> by the ${esc(x.by||'reader')}. Check every value against the contract.</p>${Array.isArray(x.notes)&&x.notes.length?`<ul class="note">${x.notes.slice(0,8).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}`:'';
   const ph=[...new Set(D.tasks.map(t=>t.phase))],tdn=D.tasks.filter(t=>t.done).length;$('#taskCount').textContent=tdn+' of '+D.tasks.length+' done';
   $('#taskList').innerHTML=ph.map(p=>`<p class="phase">${esc(p)}</p>`+D.tasks.filter(t=>t.phase===p).map(t=>`<label class="task${t.done?' done':''}"><input type="checkbox" data-tk="${t.id}"${t.done?' checked':''}><span>${esc(t.title)}</span><button type="button" class="ghost sm" data-rmtask="${t.id}" aria-label="Remove task">×</button></label>`).join('')).join('');
@@ -243,8 +264,13 @@ $('#sHead').addEventListener('change',e=>{const f=e.target.files[0];e.target.val
 $('#sLogo').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)uploadBrand('logo',f)});
 
 /* ================= dialogs ================= */
-const openModal=id=>{$('#'+id).hidden=false;const f=$('#'+id).querySelector('input,button.pri');if(f)f.focus()};
-const closeModals=()=>$$('.modal').forEach(m=>m.hidden=true);
+/* dialogs keep keyboard focus inside while open, and give it back to where it was when they close */
+let MODAL_RETURN=null;
+const openModal=id=>{if(!$$('.modal').some(m=>!m.hidden))MODAL_RETURN=document.activeElement;$('#'+id).hidden=false;const f=$('#'+id).querySelector('input,button.pri');if(f)f.focus()};
+const closeModals=()=>{const was=$$('.modal').some(m=>!m.hidden);$$('.modal').forEach(m=>m.hidden=true);if(was&&MODAL_RETURN&&MODAL_RETURN.focus){try{MODAL_RETURN.focus()}catch(_){}}MODAL_RETURN=null};
+document.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const m=$$('.modal').find(x=>!x.hidden);if(!m)return;
+  const f=[...m.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);if(!f.length)return;
+  const first=f[0],last=f[f.length-1];if(!m.contains(document.activeElement)){e.preventDefault();first.focus()}else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModals();$('#newMenu').hidden=true}});
 $$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.hidden=true}));
 function paywall(addr){$('#pwText').textContent=`Your free presentation is for ${freeUsedOn()||'another property'}. You can edit and download it as often as you like. A presentation or marketing kit for ${addr||'another home'} needs the Solo plan.`;openModal('paywall')}
@@ -275,12 +301,22 @@ document.addEventListener('click',async e=>{
   else if(a==='emCopy'){try{await navigator.clipboard.writeText($('#emSub').value+'\n\n'+$('#emBody').value);toast('Email copied')}catch(_){$('#emBody').select()}}
   else if(a==='confirmTerms'){const D=curD();if(!D||missingTerms(D).length)return;D.extraction=Object.assign({},D.extraction,{confirmed_at:new Date().toISOString(),confirmed_by:S.user.email});save();logAct('Terms confirmed · '+D.address);renderDeals();renderShell();toast('Terms confirmed. Every date is still a draft: check it against the contract.')}
   else if(a==='unconfirm'){const D=curD();if(!D)return;const x=Object.assign({},D.extraction);delete x.confirmed_at;delete x.confirmed_by;D.extraction=x;save();renderDeals()}
+  else if(a==='amendApply'){const D=curD();if(!AMEND||!D||AMEND.deal!==D.id)return;const src=Object.assign({},D.extraction&&D.extraction.src);AMEND.changes.forEach(c=>{D[c.k]=c.to;src[c.k]='amendment'});const x=Object.assign({},D.extraction,{src});delete x.confirmed_at;delete x.confirmed_by;D.extraction=x;
+    logAct('Amendment applied · '+D.address+' · '+AMEND.changes.map(c=>c.label).join(', '));AMEND=null;save();renderAmend();renderDeals();toast('Terms updated. Check them and confirm again.')}
+  else if(a==='amendDrop'){AMEND=null;renderAmend()}
   else if(a==='ics')downloadICS();
   else if(a==='clientPage')downloadClientPage();
   else if(a==='reserveSolo'){const {error}=await sb.from('waitlist').insert({email:S.user.email,source:'solo-upgrade'});closeModals();toast(error&&!/duplicate|unique/i.test(error.message)?'Could not reserve. Try again.':'Reserved. We will email you when Solo opens.')}
   else if(a==='closeModal')closeModals();
   else if(a==='signOut'){await sb.auth.signOut();S=null;show('auth')}
-  else if(a==='exportData'){const strip=o=>JSON.parse(JSON.stringify(o));dl(new Blob([JSON.stringify({exported_at:new Date().toISOString(),account:{email:S.user.email},profile:strip(S.profile),plan:S.sub,presentations:strip(S.presentations),listings:strip(S.listings),deals:strip(S.deals),activity:S.activity},null,2)],{type:'application/json'}),'shahitop-data.json');toast('Your data was downloaded')}
+  else if(a==='exportData'){/* one archive: the data as JSON plus every document and photo file */
+    const strip=o=>JSON.parse(JSON.stringify(o)),enc=new TextEncoder(),files=[],missing=[];toast('Preparing your archive…');
+    const add=async(bucket,path,name)=>{const {data,error}=await sb.storage.from(bucket).download(path);if(error||!data){missing.push(name);return}files.push({name,data:new Uint8Array(await data.arrayBuffer())})};
+    for(const D of S.deals)for(const d of D.documents)await add('documents',d.storage_path,'documents/'+safeName(D.address)+'/'+safeName(d.file_name));
+    for(const p of S.presentations)for(const [i,f] of p.photos.entries())await add('media',f.storage_path,'photos/'+safeName(p.address||'presentation')+'/'+(i+1)+'.jpg');
+    for(const k of ['headshot_path','logo_path'])if(S.profile[k])await add('media',S.profile[k],'brand/'+S.profile[k].split('/').pop());
+    files.unshift({name:'shahitop-data.json',data:enc.encode(JSON.stringify({exported_at:new Date().toISOString(),account:{email:S.user.email},profile:strip(S.profile),plan:S.sub,presentations:strip(S.presentations),listings:strip(S.listings),deals:strip(S.deals),activity:S.activity,files_not_included:missing},null,2))});
+    dl(makeZip(files),'shahitop-data.zip');toast(missing.length?'Downloaded. '+missing.length+' file'+(missing.length>1?'s':'')+' could not be included; the list is in shahitop-data.json.':'Your data and files were downloaded',missing.length?'err':undefined)}
   else if(a==='deleteAccount')confirmDel('This permanently deletes your account, presentations, photos, listings, deals and documents.',async()=>{const {error}=await sb.functions.invoke('delete-account',{body:{confirm:'DELETE'}});if(error){toast('Could not delete the account. Email support.','err');return}await sb.auth.signOut();S=null;show('auth');toast('Your account was deleted')},true);
   if(t.dataset.openPres){S.ui.pres=t.dataset.openPres;S.ui.editing=true;saveUI();await loadPhotoURLs(curPres());renderPres()}
   if(t.dataset.openDeal){S.ui.deal=t.dataset.openDeal;S.ui.dealTab='timeline';saveUI()}

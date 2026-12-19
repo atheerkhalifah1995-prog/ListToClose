@@ -44,7 +44,8 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav nav-ink" id="nav"><div class="wrap">
   <a class="logo" href="./" aria-label="ShahiTop home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e8492c"/><path d="M7 17.5 16 9l9 8.5" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="m12 20 3 3 6-6" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>ShahiTop</a>
-  <nav aria-label="Main"><ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="app/">Sign in</a></li></ul></nav>
+  <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainMenu">Menu</button>
+  <nav aria-label="Main"><ul id="mainMenu"><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="app/">Sign in</a></li></ul></nav>
   <a class="btn pri sm" href="app/">Start free</a>
 </div></header>
 
@@ -58,7 +59,7 @@
     <ul class="assure"><li>No card required</li><li>Works in any browser</li><li>Only you can see your deals</li></ul>
   </div>
 
-  <div class="stage" id="stage" aria-label="A signed contract turning into a deadline timeline">
+  <div class="stage" id="stage" aria-label="Sample data: a signed contract turning into a deadline timeline">
     <figure class="shot-back"><img src="assets/app-deal.webp" width="1600" height="1000" alt="" fetchpriority="high"></figure>
 
     <article class="paper" aria-hidden="true">
@@ -127,7 +128,7 @@
        <div class="d-cols">
         <div class="d-card"><div class="d-ch"><b>Next 7 days</b><u>All deals</u></div>
          <ul class="d-list" id="dWeek">
-          <li class="new"><time>Dec 7</time><span>Earnest money &amp; option fee to title</span><em>2418 Cedar Elm</em></li>
+          <li class="new"><time>Dec 4</time><span>Earnest money &amp; option fee to title</span><em>2418 Cedar Elm</em></li>
           <li><time>Dec 8</time><span>Survey delivered to buyer</span><em>77 Palm Shore</em></li>
           <li><time>Dec 9</time><span>Inspection period ends</span><em>77 Palm Shore</em></li>
           <li class="new"><time>Dec 11</time><span>Option period ends, 5:00 pm</span><em>2418 Cedar Elm</em></li>
@@ -199,7 +200,7 @@
 
 <section><div class="wrap">
   <div class="sh c rv"><p class="kick">One login instead of five</p><h2>Everything an agent juggles, in one place</h2></div>
-  <div class="scroll rv"><table class="cmp"><thead><tr><th scope="col">What you need</th><th scope="col">ShahiTop</th><th scope="col">Typical separate tools</th></tr></thead><tbody>
+  <p class="scroll-hint">Swipe the table sideways to see every column.</p><div class="scroll rv"><table class="cmp"><thead><tr><th scope="col">What you need</th><th scope="col">ShahiTop</th><th scope="col">Typical separate tools</th></tr></thead><tbody>
     <tr><td>Listing presentation with comps, pricing and net sheet</td><td class="y">Included</td><td class="n">Slide template you fill by hand</td></tr>
     <tr><td>Contract read into draft deadlines you confirm</td><td class="y">Text PDFs and scans</td><td class="n">Manual date entry</td></tr>
     <tr><td>Showings, feedback and offer net comparison</td><td class="y">Included</td><td class="n">Spreadsheet</td></tr>
@@ -249,7 +250,7 @@
 </div></footer>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
-const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>8),{passive:true});
+const nav=document.getElementById('nav');{const mb=document.getElementById('menuBtn'),mm=document.getElementById('mainMenu');mb.addEventListener('click',()=>{const o=mb.getAttribute('aria-expanded')!=='true';mb.setAttribute('aria-expanded',String(o));mm.classList.toggle('open',o)});mm.addEventListener('click',e=>{if(e.target.closest('a')){mb.setAttribute('aria-expanded','false');mm.classList.remove('open')}})}addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>8),{passive:true});
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
 document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;

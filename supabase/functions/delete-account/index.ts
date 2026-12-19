@@ -21,23 +21,35 @@ Deno.serve(async (req) => {
   if (body?.confirm !== "DELETE") return json({ error: "Confirmation missing." }, 400);
 
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-  for (const bucket of ["media", "documents"]) {
-    // remove every file in the user's folder, page by page
-    for (;;) {
-      const { data } = await admin.storage.from(bucket).list(user.id, { limit: 100 });
-      if (!data?.length) break;
-      const paths: string[] = [];
-      for (const f of data) {
-        if (f.id) paths.push(`${user.id}/${f.name}`);
-        else {
-          const { data: inner } = await admin.storage.from(bucket).list(`${user.id}/${f.name}`, { limit: 1000 });
-          inner?.forEach((g) => paths.push(`${user.id}/${f.name}/${g.name}`));
-        }
+  // Every file in the user's folders is listed (any depth), removed, and checked. Removal is retried a bounded
+  // number of times. If any file is left, the account is kept and the caller is told what was not deleted.
+  async function listAll(bucket: string, prefix: string, depth = 0): Promise<string[]> {
+    if (depth > 5) return [];
+    const out: string[] = [];
+    for (let offset = 0; ; offset += 1000) {
+      const { data, error } = await admin.storage.from(bucket).list(prefix, { limit: 1000, offset });
+      if (error) throw new Error(`list ${bucket}: ${error.message}`);
+      for (const f of data ?? []) {
+        const p = `${prefix}/${f.name}`;
+        if (f.id) out.push(p); else out.push(...await listAll(bucket, p, depth + 1));
       }
-      if (!paths.length) break;
-      await admin.storage.from(bucket).remove(paths);
+      if (!data || data.length < 1000) return out;
     }
   }
+  const left: Record<string, number> = {};
+  try {
+    for (const bucket of ["media", "documents"]) {
+      let paths = await listAll(bucket, user.id);
+      for (let attempt = 0; attempt < 3 && paths.length; attempt++) {
+        for (let i = 0; i < paths.length; i += 100) await admin.storage.from(bucket).remove(paths.slice(i, i + 100));
+        paths = await listAll(bucket, user.id);
+      }
+      if (paths.length) left[bucket] = paths.length;
+    }
+  } catch (e) {
+    return json({ error: "Could not delete your files. Nothing else was deleted. Try again, or contact support.", detail: (e as Error).message }, 500);
+  }
+  if (Object.keys(left).length) return json({ error: "Some files could not be deleted, so your account was kept. Try again, or contact support.", not_deleted: left }, 500);
   // all table rows cascade from auth.users
   const { error } = await admin.auth.admin.deleteUser(user.id);
   if (error) return json({ error: "Could not delete the account. Contact support." }, 500);

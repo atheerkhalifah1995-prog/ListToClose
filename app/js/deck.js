@@ -84,9 +84,9 @@ async function waitImgs(root){await Promise.all([...root.querySelectorAll('img')
 async function exportPDF(){
   const b=$('#pdfBtn'),note=$('#pdfNote');if(b.disabled)return;const p=PV();
   if(!S.profile.full_name){openProfileQuick(exportPDF);return}
-  b.disabled=true;const old=b.textContent;let stage=null;
+  b.disabled=true;const old=b.textContent;let stage=null,R=null;
   try{
-    b.textContent='Checking…';if(!await allowExport(fullAddr(p._p),'presentation_pdf'))return;
+    b.textContent='Checking…';R=await allowExport(p._p,'presentation_pdf');if(!R)return;
     b.textContent='Preparing…';
     await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
     await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
@@ -98,9 +98,9 @@ async function exportPDF(){
       const c=await window.html2canvas(sl[i],{scale:1.5,backgroundColor:'#ffffff',width:1600,height:900,useCORS:true,logging:false});
       if(i)pdf.addPage([1600,900],'landscape');pdf.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,1600,900)}
     const name='Listing Presentation - '+safeName(p.addr)+'.pdf';
-    pdf.save(name);note.textContent='Downloaded “'+name+'”.';logAct('Presentation PDF · '+p.addr);
-  }catch(err){note.textContent=(err&&err.message)||'The PDF could not be made. Try again.'}
+    pdf.save(name);await confirmExport(R);R=null;note.textContent='Downloaded “'+name+'”.';logAct('Presentation PDF · '+p.addr);
+  }catch(err){if(R)releaseExport(R);note.textContent=(err&&err.message)||'The PDF could not be made. Try again.'}
   finally{if(stage)stage.remove();b.disabled=false;b.textContent=old}
 }
-async function printDeck(){const p=PV();if(!S.profile.full_name){openProfileQuick(printDeck);return}if(!await allowExport(fullAddr(p._p),'print'))return;
-  let ps=$('#printStage');if(!ps){ps=document.createElement('div');ps.id='printStage';document.body.appendChild(ps)}ps.style.setProperty('--ac',p.accent);ps.innerHTML=slidesHTML();await waitImgs(ps);window.print()}
+async function printDeck(){const p=PV();if(!S.profile.full_name){openProfileQuick(printDeck);return}const R=await allowExport(p._p,'print');if(!R)return;
+  let ps=$('#printStage');if(!ps){ps=document.createElement('div');ps.id='printStage';document.body.appendChild(ps)}ps.style.setProperty('--ac',p.accent);ps.innerHTML=slidesHTML();await waitImgs(ps);window.print();confirmExport(R)}

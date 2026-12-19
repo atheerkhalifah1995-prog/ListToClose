@@ -127,13 +127,39 @@ async function putFile(bucket,path,blob,type){const {error}=await sb.storage.fro
 function readImg(file,max,png){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=()=>no({message:'That image could not be read.'});fr.onload=()=>{const im=new Image();im.onerror=()=>no({message:'That image could not be read.'});im.onload=()=>{const r=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);
   const x=c.getContext('2d');if(!png){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no({message:'That image could not be read.'}),png?'image/png':'image/jpeg',.85)};im.src=fr.result};fr.readAsDataURL(file)})}
 
-/* ---------- exports: server enforces one free property per account ---------- */
-async function allowExport(propKey,kind){
-  const key=normKey(propKey);if(!key){toast('Add the property address first','err');return false}
-  const {error}=await sb.from('exports').insert({property_key:key,kind});
-  if(!error){S.exports.push({property_key:key,kind});return true}
-  if(String(error.code)==='42501'||/row-level security/i.test(error.message||'')){paywall(propKey);return false}
+/* ---------- exports: server enforces one free property per account ----------
+   The free allowance belongs to a saved presentation, not to the address text. The server reserves the export
+   before the file is made (the key is worked out on the server), the app confirms it once the file is delivered,
+   and a reservation that is never confirmed lapses after 10 minutes. */
+async function flushSave(){clearTimeout(syncTimer);for(let i=0;syncing&&i<50;i++)await new Promise(r=>setTimeout(r,100));await sync()}
+async function allowExport(p,kind){
+  if(!p||!String(p.address||'').trim()){toast('Add the property address first','err');return false}
+  await flushSave();
+  const {data,error}=await sb.rpc('reserve_export',{p_presentation:p.id,p_kind:kind});
+  if(!error){S.exports.push({property_key:'pres:'+p.id,presentation_id:p.id,kind});return{id:data}}
+  if(/free_export_used/.test(error.message||'')){paywall(fullAddr(p));return false}
+  if(String(error.code)==='PGRST202'||/could not find the function|does not exist/i.test(error.message||'')){ // database not updated yet: the earlier check
+    const key=normKey(fullAddr(p));const r=await sb.from('exports').insert({property_key:key,kind});
+    if(!r.error){S.exports.push({property_key:key,kind});return{legacy:true}}
+    if(String(r.error.code)==='42501'||/row-level security/i.test(r.error.message||'')){paywall(fullAddr(p));return false}}
   toast('Could not check your plan. Try again.','err');return false;
 }
-const freeUsedOn=()=>{const e=S.exports.find(x=>x.property_key);return e?e.property_key:null};
+const confirmExport=r=>r&&r.id?sb.rpc('confirm_export',{p_id:r.id}).then(()=>{},()=>{}):Promise.resolve();
+const releaseExport=r=>r&&r.id?sb.rpc('release_export',{p_id:r.id}).then(()=>{},()=>{}):Promise.resolve();
+/* which property the free allowance went to, as an address the agent recognises */
+const freeUsedOn=()=>{const e=S.exports.find(x=>x.property_key);if(!e)return null;const pid=e.presentation_id||(String(e.property_key).startsWith('pres:')?e.property_key.slice(5):null);
+  const p=pid&&S.presentations.find(x=>x.id===pid);return p?fullAddr(p):pid?'another presentation':e.property_key};
+const freeUsedFor=p=>{if(!p)return false;const e=S.exports.find(x=>x.property_key);if(!e)return false;return e.presentation_id===p.id||e.property_key==='pres:'+p.id||e.property_key===normKey(fullAddr(p))};
 const isPaid=()=>S.sub&&S.sub.plan&&S.sub.plan!=='free';
+
+/* ---------- a plain .zip file (stored, no compression), for the data export ---------- */
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC_T[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function makeZip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  const u16=(v,a,i)=>{a[i]=v&255;a[i+1]=(v>>>8)&255},u32=(v,a,i)=>{u16(v&0xFFFF,a,i);u16(v>>>16,a,i+2)};
+  for(const f of files){const name=enc.encode(f.name),data=f.data,crc=crc32(data);
+    const h=new Uint8Array(30+name.length);u32(0x04034b50,h,0);u16(20,h,4);u16(0x0800,h,6);u16(0,h,8);u32(0,h,10);u32(crc,h,14);u32(data.length,h,18);u32(data.length,h,22);u16(name.length,h,26);u16(0,h,28);h.set(name,30);
+    const c=new Uint8Array(46+name.length);u32(0x02014b50,c,0);u16(20,c,4);u16(20,c,6);u16(0x0800,c,8);u16(0,c,10);u32(0,c,12);u32(crc,c,16);u32(data.length,c,20);u32(data.length,c,24);u16(name.length,c,28);u32(off,c,42);c.set(name,46);
+    parts.push(h,data);cen.push(c);off+=h.length+data.length}
+  const cs=cen.reduce((n,c)=>n+c.length,0),e=new Uint8Array(22);u32(0x06054b50,e,0);u16(files.length,e,8);u16(files.length,e,10);u32(cs,e,12);u32(off,e,16);
+  return new Blob([...parts,...cen,e],{type:'application/zip'})}
