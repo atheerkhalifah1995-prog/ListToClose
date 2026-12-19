@@ -1,12 +1,14 @@
 /* ShahiTop state profiles: contract wording, default periods and the deadline timeline for the 10 largest US markets.
-   Days are calendar days unless biz:true. Defaults are what the standard form uses when a blank is left empty. */
+   Days are calendar days unless biz:true. inspDays and finDays are reference numbers only: they are never filled into a deal.
+   roll: the deadline ids that move past a weekend or holiday, each with the reason shown to the agent. Off unless listed.
+   optTime: the time of day the option or due diligence period ends, for the calendar file. */
 const STATES={
-  TX:{name:'Texas',form:'TREC One to Four Family Residential Contract (Resale)',insp:'Option period',inspEnd:'Option period ends, 5:00 pm',fee:'Option fee',emDays:3,inspDays:7,finDays:21,finLabel:'Buyer approval deadline (financing addendum)',title:true,survey:true},
+  TX:{name:'Texas',form:'TREC One to Four Family Residential Contract (Resale)',insp:'Option period',inspEnd:'Option period ends, 5:00 pm',optTime:'17:00',fee:'Option fee',roll:{em:'the form extends delivery to the next day that is not a Saturday, Sunday or legal holiday'},emDays:3,inspDays:7,finDays:21,finLabel:'Buyer approval deadline (financing addendum)',title:true,survey:true},
   CA:{name:'California',form:'C.A.R. Residential Purchase Agreement (RPA)',insp:'Investigation contingency',inspEnd:'Investigation contingency removal',fee:null,emDays:3,emBiz:true,inspDays:17,finDays:17,finLabel:'Loan contingency removal',extra:[['apl','Appraisal contingency removal','17 days after acceptance','Buyer’s agent',(d0)=>addD(d0,17)],['dsc','Seller disclosures signed and returned','Within the contingency period','Buyer',(d0)=>addD(d0,17)]],walkDays:5,walkLabel:'Final verification of condition'},
   FL:{name:'Florida',form:'Florida Realtors / Florida Bar (FR/BAR) contract',insp:'Inspection period',inspEnd:'Inspection period ends',fee:null,emDays:3,inspDays:15,finDays:30,finLabel:'Loan approval period ends',extra:[['ad','Additional deposit due','10 days after effective date','Buyer',(d0)=>addD(d0,10),'addl'],['app','Loan application submitted','5 days after effective date','Buyer',(d0)=>addD(d0,5)]],titleBeforeClose:5},
   NY:{name:'New York',form:'New York residential contract of sale',insp:'Inspection period',inspEnd:'Inspection results due',fee:null,emDays:0,inspDays:10,finDays:45,finLabel:'Mortgage commitment deadline',extra:[['atty','Attorney review and contract signing','Usually within 10 days','Attorneys',(d0)=>addD(d0,10)]],noteEm:'Down payment held in escrow by the seller’s attorney'},
   GA:{name:'Georgia',form:'Georgia Realtors Purchase and Sale Agreement (F201)',insp:'Due diligence period',inspEnd:'Due diligence period ends',fee:null,emDays:3,emBiz:true,inspDays:10,finDays:0,finLabel:'Financing contingency ends'},
-  NC:{name:'North Carolina',form:'NC Offer to Purchase and Contract (Form 2-T)',insp:'Due diligence period',inspEnd:'Due diligence period ends, 5:00 pm',fee:'Due diligence fee',feeOnEffective:true,emDays:5,inspDays:21,finDays:0,finLabel:'Loan approval'},
+  NC:{name:'North Carolina',form:'NC Offer to Purchase and Contract (Form 2-T)',insp:'Due diligence period',inspEnd:'Due diligence period ends, 5:00 pm',optTime:'17:00',fee:'Due diligence fee',feeOnEffective:true,emDays:5,inspDays:21,finDays:0,finLabel:'Loan approval'},
   AZ:{name:'Arizona',form:'Arizona Realtors Residential Resale Purchase Contract',insp:'Inspection period',inspEnd:'Inspection period ends (BINSR due)',fee:null,emDays:0,inspDays:10,finDays:0,finBeforeClose:3,finLabel:'Loan approval without PTD conditions',extra:[['lsu','Loan Status Update (LSU) to seller','10 days after acceptance','Buyer’s lender',(d0)=>addD(d0,10)]]},
   IL:{name:'Illinois',form:'Multi-Board Residential Real Estate Contract 7.0',insp:'Inspection period',inspEnd:'Inspection notice due',inspBiz:true,fee:null,emDays:3,emBiz:true,inspDays:5,finDays:30,finLabel:'Mortgage contingency date',extra:[['atty','Attorney review period ends','5 business days after acceptance','Attorneys',(d0)=>addBiz(d0,5)]]},
   PA:{name:'Pennsylvania',form:'PAR Standard Agreement for the Sale of Real Estate (ASR)',insp:'Inspection contingency period',inspEnd:'Inspection contingency period ends',fee:null,emDays:5,inspDays:10,finDays:45,finLabel:'Mortgage commitment date'},
@@ -15,7 +17,7 @@ const STATES={
 };
 const STATE_CODES=['TX','CA','FL','NY','GA','NC','AZ','IL','PA','WA'];
 const stateOf=D=>STATES[(D&&D.state)||'TX']||STATES.OT;
-function addBiz(d,n){let x=new Date(d),k=0;while(k<n){x=addD(x,1);if(x.getDay()!==0&&x.getDay()!==6&&!HOL.includes(iso(x)))k++}return x}
+function addBiz(d,n){let x=new Date(d),k=0;while(k<n){x=addD(x,1);if(isBiz(x))k++}return x}
 
 /* ---------- detection ---------- */
 const SIGS=[
@@ -122,14 +124,16 @@ function localExtract(raw){
   const t=String(raw).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ');
   const st=detectState(t)||'OT',P=STATES[st]||STATES.OT;
   const sx=(EXTRACT[st]||EXTRACT.OT)(t),gx=genericExtract(t),x={notes:[]};
-  for(const k of new Set([...Object.keys(gx),...Object.keys(sx)])){const v=sx[k]!=null&&sx[k]!==''?sx[k]:gx[k];if(v!=null&&v!=='')x[k]=v}
+  // Texas: the form's own reader decides; general wording never fills a Texas term the form reader looked for and did not find
+  for(const k of new Set([...Object.keys(gx),...Object.keys(sx)])){const v=st==='TX'&&k in sx?sx[k]:sx[k]!=null&&sx[k]!==''?sx[k]:gx[k];if(v!=null&&v!=='')x[k]=v}
   x.notes=(sx.notes||[]).slice();x.state=STATES[st]?st:'OT';x.form=sx.form||P.form;
   if(!x.effectiveDate)x.notes.push('Effective (acceptance) date looks blank. Enter it in Terms so every deadline is right.');
   if(x.ddEnd&&x.effectiveDate)x.optionDays=Math.max(0,Math.round((parse(x.ddEnd)-parse(x.effectiveDate))/864e5));
   if(x.mortgageDate&&x.effectiveDate)x.financingDays=Math.max(0,Math.round((parse(x.mortgageDate)-parse(x.effectiveDate))/864e5));
   if(!x.closingDate&&x.closingDays&&x.effectiveDate)x.closingDate=iso(addD(parse(x.effectiveDate),x.closingDays));
-  x.defaulted=[];if(x.optionDays==null){x.optionDays=P.inspDays;x.defaulted.push('optionDays');x.notes.push(P.insp+' not found, so the form default of '+P.inspDays+' days is used.')}
-  if(x.financingDays==null&&P.finDays){x.financingDays=P.finDays;x.defaulted.push('financingDays');x.notes.push(P.finLabel+' not found, so '+P.finDays+' days is used. Change it in Terms if the contract says otherwise.')}
+  x.defaulted=[];
+  if(x.optionDays==null)x.notes.push(P.insp+' not found. Enter it in Terms; no number is assumed.');
+  if(x.financingDays==null&&P.finDays)x.notes.push(P.finLabel+' not found. Enter the financing days in Terms, or 0 for a cash deal.');
   if(st==='OT')x.notes.push('This form is not one of the 10 state forms ShahiTop knows by heart, so terms were found by general wording. Check each value.');
   return x;
 }

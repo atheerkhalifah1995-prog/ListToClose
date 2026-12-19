@@ -7,12 +7,13 @@ const num=v=>{const n=parseFloat(String(v??'').replace(/[^\d.-]/g,''));return is
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+Number(n||0));return x};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=new Date();today.setHours(0,0,0,0);
-const parse=s=>{const p=String(s||'').split('-').map(Number);return p.length===3&&p[0]?new Date(p[0],p[1]-1,p[2]):new Date(today)};
-const md=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
-const wd=d=>d.toLocaleDateString('en-US',{weekday:'short'});
-const fmt=d=>wd(d)+', '+md(d);
-const days=d=>Math.round((d-today)/864e5);
-const rel=d=>{const n=days(d);return n===0?'today':n===1?'tomorrow':n===-1?'yesterday':n>0?'in '+n+' days':-n+' days ago'};
+/* A date string is valid only if it survives a round trip: 2027-02-31 is refused, never turned into March 3. Invalid or missing gives null, never today. */
+const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));if(!m)return null;const d=new Date(+m[1],+m[2]-1,+m[3]);return iso(d)===m[0]?d:null};
+const md=d=>d?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):'not set';
+const wd=d=>d?d.toLocaleDateString('en-US',{weekday:'short'}):'';
+const fmt=d=>d?wd(d)+', '+md(d):'not set';
+const days=d=>d?Math.round((d-today)/864e5):null;
+const rel=d=>{if(!d)return 'date missing';const n=days(d);return n===0?'today':n===1?'tomorrow':n===-1?'yesterday':n>0?'in '+n+' days':-n+' days ago'};
 const uid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 const toast=(m,kind)=>{const t=$('#toast');t.textContent=m;t.className='on'+(kind?' '+kind:'');clearTimeout(toast.h);toast.h=setTimeout(()=>t.className='',2800)};
 const dl=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000)};
@@ -39,6 +40,13 @@ const blankState=user=>({user,profile:null,sub:{plan:'free'},presentations:[],li
 const PCOLS=['id','address','city','client_name','beds','baths','sqft','year_built','lot','list_price','highlights','description','payoff','photo_order'];
 const DCOLS=['id','state','listing_id','source','address','city','price','buyer','seller','effective_date','option_days','option_fee','earnest_money','financing_days','survey_days','closing_date','steps_done','parties','extraction','source_file','closed_at'];
 let STATECOL=true; // deals.state column; falls back to extraction.state until the migration runs
+let NULLTERMS=true; // deals may store unknown terms as empty; until the 20261219 migration runs the database needs a stand-in value
+const TERMKEYS=['effective_date','closing_date','option_days','financing_days','survey_days'];
+/* Unknown terms are listed in extraction.unset, so a stand-in value the database needed is never read back as a real term */
+function dealRow(d){const r=pick(d,STATECOL?DCOLS:DCOLS.filter(c=>c!=='state'));const unset=TERMKEYS.filter(k=>d[k]===null||d[k]===undefined||d[k]==='');
+  r.extraction=Object.assign({},d.extraction||{},{state:d.state||'TX',unset});
+  if(!NULLTERMS){const e=r.effective_date||r.closing_date||iso(today),c=r.closing_date||e;r.effective_date=e;r.closing_date=c<e?e:c;['option_days','financing_days','survey_days'].forEach(k=>{if(r[k]===null||r[k]===undefined)r[k]=0})}
+  return r}
 const pick=(o,cols)=>{const r={};cols.forEach(c=>{if(o[c]!==undefined)r[c]=o[c]});return r};
 const TABLES=[
   ['presentations',()=>S.presentations.map(p=>pick(p,PCOLS))],
@@ -48,7 +56,7 @@ const TABLES=[
   ['listing_tasks',()=>S.listings.flatMap(l=>l.tasks.map((t,i)=>({id:t.id,listing_id:l.id,title:t.title,done:!!t.done,position:i})))],
   ['showings',()=>S.listings.flatMap(l=>l.showings.map(s=>({id:s.id,listing_id:l.id,shown_on:s.shown_on,agent_name:s.agent_name||'',interest:+s.interest||3,feedback:s.feedback||''})))],
   ['offers',()=>S.listings.flatMap(l=>l.offers.map(o=>({id:o.id,listing_id:l.id,buyer_name:o.buyer_name||'',price:+o.price,financing:o.financing,concessions:+o.concessions||0,earnest_money:+o.earnest_money||0,option_days:+o.option_days||0,option_fee:+o.option_fee||0,closing_date:o.closing_date||null,accepted_at:o.accepted_at||null})))],
-  ['deals',()=>S.deals.map(d=>{const r=pick(d,STATECOL?DCOLS:DCOLS.filter(c=>c!=='state'));r.extraction=Object.assign({},d.extraction||{},{state:d.state||'TX'});return r})],
+  ['deals',()=>S.deals.map(dealRow)],
   ['deal_tasks',()=>S.deals.flatMap(d=>d.tasks.map((t,i)=>({id:t.id,deal_id:d.id,phase:t.phase,title:t.title,done:!!t.done,position:i})))],
   ['documents',()=>S.deals.flatMap(d=>d.documents.map(x=>({id:x.id,deal_id:d.id,file_name:x.file_name,mime_type:x.mime_type||'application/octet-stream',size_bytes:x.size_bytes||0,storage_path:x.storage_path})))]
 ];
@@ -58,17 +66,30 @@ function setSync(t,kind){const el=$('#syncState');if(el){el.textContent=t;el.dat
 function save(){if(!S)return;setSync('Saving…','busy');clearTimeout(syncTimer);syncTimer=setTimeout(sync,500)}
 function snapshot(){TABLES.forEach(([t,f])=>{LAST[t]=new Map(f().map(r=>[r.id,JSON.stringify(r)]))});profileLast=JSON.stringify(profileRow())}
 const profileRow=()=>pick(S.profile||{},['full_name','brokerage','phone','license_no','accent','bio','headshot_path','logo_path','stats','net_defaults','acquisition','marketing_opt_out']);
+/* Rows the database refused (for example a value outside its limits) are set aside, shown as not saved,
+   and tried again only after they change. One bad row never blocks the rest. */
+const REFUSED=new Map();
+async function upsertRows(t,rows){
+  let {error}=await sb.from(t).upsert(rows);
+  if(error&&t==='deals'&&STATECOL&&/state/i.test(error.message||'')){STATECOL=false;return upsertRows(t,S.deals.filter(d=>rows.some(r=>r.id===d.id)).map(dealRow))}
+  if(error&&t==='deals'&&NULLTERMS&&String(error.code)==='23502'){NULLTERMS=false;return upsertRows(t,S.deals.filter(d=>rows.some(r=>r.id===d.id)).map(dealRow))}
+  if(!error)return[];
+  if(!error.code||rows.length===1){if(!error.code)throw error;return rows.map(r=>({t,id:r.id,json:JSON.stringify(r),message:error.message}))}
+  const bad=[];for(const r of rows)bad.push(...await upsertRows(t,[r]));return bad;
+}
 async function sync(){
   if(!S)return;if(syncing){syncAgain=true;return}syncing=true;
   try{
-    const cur={};TABLES.forEach(([t,f])=>cur[t]=f());
-    for(const [t] of TABLES){const prev=LAST[t]||new Map();const ch=cur[t].filter(r=>prev.get(r.id)!==JSON.stringify(r));
-      if(ch.length){let {error}=await sb.from(t).upsert(ch);if(error&&t==='deals'&&STATECOL&&/state/i.test(error.message||'')){STATECOL=false;({error}=await sb.from(t).upsert(ch.map(r=>{const c=Object.assign({},r);delete c.state;return c})))}if(error)throw error}}
+    const cur={};TABLES.forEach(([t,f])=>cur[t]=f());const refused=[];
+    for(const [t] of TABLES){const prev=LAST[t]||new Map();const ch=cur[t].filter(r=>{const j=JSON.stringify(r);return prev.get(r.id)!==j&&REFUSED.get(t+':'+r.id)!==j});
+      if(ch.length){const bad=await upsertRows(t,ch);bad.forEach(b=>REFUSED.set(t+':'+b.id,b.json));refused.push(...bad);
+        ch.forEach(r=>{if(!bad.some(b=>b.id===r.id))REFUSED.delete(t+':'+r.id)})}}
     for(const [t] of [...TABLES].reverse()){const ids=new Set(cur[t].map(r=>r.id));const gone=[...(LAST[t]||new Map()).keys()].filter(id=>!ids.has(id));
       if(gone.length){const {error}=await sb.from(t).delete().in('id',gone);if(error)throw error}}
     const pr=JSON.stringify(profileRow());if(pr!==profileLast){const {error}=await sb.from('profiles').update(profileRow()).eq('id',S.user.id);if(error)throw error}
-    TABLES.forEach(([t])=>{LAST[t]=new Map(cur[t].map(r=>[r.id,JSON.stringify(r)]))});profileLast=pr;
-    setSync('All changes saved','ok');
+    TABLES.forEach(([t])=>{const m=new Map();cur[t].forEach(r=>{if(!refused.some(b=>b.t===t&&b.id===r.id))m.set(r.id,JSON.stringify(r));else if(LAST[t]&&LAST[t].has(r.id))m.set(r.id,LAST[t].get(r.id))});LAST[t]=m});profileLast=pr;
+    const nRef=[...REFUSED.keys()].length;
+    if(nRef){setSync('Not saved: '+nRef+' change'+(nRef>1?'s were':' was')+' refused','err');if(refused.length)toast('Not saved: '+refused[0].message,'err')}else setSync('All changes saved','ok');
   }catch(e){console.error(e);setSync('Not saved · retrying','err');clearTimeout(syncTimer);syncTimer=setTimeout(sync,5000)}
   finally{syncing=false;if(syncAgain){syncAgain=false;sync()}}
 }
@@ -76,7 +97,9 @@ async function logAct(message){if(!S)return;const a={id:uid(),message:String(mes
 
 /* ---------- load everything for the signed-in user ---------- */
 async function loadAll(user){
-  const q=t=>sb.from(t).select('*');
+  // every table is read in pages of 1,000 rows, so nothing goes missing past the first page; activity loads only the latest 40
+  const q=async t=>{if(t==='activity')return sb.from(t).select('*').order('created_at',{ascending:false}).limit(40);
+    const all=[];for(let from=0;;from+=1000){const r=await sb.from(t).select('*').range(from,from+999);if(r.error)return r;all.push(...(r.data||[]));if(!r.data||r.data.length<1000)return{data:all,error:null}}};
   const names=['profiles','subscriptions','presentations','comps','photos','listings','listing_tasks','showings','offers','deals','deal_tasks','documents','activity','exports'];
   const res=await Promise.all(names.map(q));const R={};res.forEach((r,i)=>{if(r.error)throw r.error;R[names[i]]=r.data||[]});
   const st=blankState(user);
@@ -88,7 +111,7 @@ async function loadAll(user){
   const LT=by(R.listing_tasks,'listing_id'),SH=by(R.showings,'listing_id'),OF=by(R.offers,'listing_id');
   st.listings=R.listings.sort((a,b)=>b.created_at>a.created_at?1:-1).map(l=>Object.assign(l,{tasks:(LT[l.id]||[]).sort((a,b)=>a.position-b.position),showings:(SH[l.id]||[]).sort((a,b)=>b.shown_on>a.shown_on?1:-1),offers:OF[l.id]||[]}));
   const DT=by(R.deal_tasks,'deal_id'),DO=by(R.documents,'deal_id');
-  st.deals=R.deals.sort((a,b)=>a.closing_date>b.closing_date?1:-1).map(d=>Object.assign(d,{state:d.state||(d.extraction&&d.extraction.state)||'TX',parties:d.parties||{},steps_done:d.steps_done||['eff'],tasks:(DT[d.id]||[]).sort((a,b)=>a.position-b.position),documents:DO[d.id]||[]}));
+  st.deals=R.deals.map(d=>{(((d.extraction||{}).unset)||[]).forEach(k=>{if(TERMKEYS.includes(k))d[k]=null});return d}).sort((a,b)=>(a.closing_date||'9999')>(b.closing_date||'9999')?1:-1).map(d=>Object.assign(d,{state:d.state||(d.extraction&&d.extraction.state)||'TX',parties:d.parties||{},steps_done:d.steps_done||['eff'],tasks:(DT[d.id]||[]).sort((a,b)=>a.position-b.position),documents:DO[d.id]||[]}));
   st.activity=R.activity.sort((a,b)=>b.created_at>a.created_at?1:-1).slice(0,40);
   st.exports=R.exports;
   try{Object.assign(st.ui,JSON.parse(localStorage.getItem('shahitop:ui:'+user.id)||'{}'))}catch(_){}
