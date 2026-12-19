@@ -29,7 +29,14 @@ $('#emailForm').addEventListener('submit',async e=>{e.preventDefault();const ema
   const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
   b.disabled=false;b.textContent='Continue with email';
   if(error){$('#authErr').textContent=/rate|seconds/i.test(error.message)?'Please wait a minute before asking for another email.':'We could not send the email. Try again.';return}
-  CODE_EMAIL=email;$('#sentTo').textContent=email;$('#emailForm').hidden=true;$('#codeForm').hidden=false;$('#authCode').focus()});
+  CODE_EMAIL=email;$('#sentTo').textContent=email;$('#emailForm').hidden=true;$('#codeForm').hidden=false;$('#authCode').focus();resendWait()});
+/* a new sign-in email can be asked for after a short wait */
+function resendWait(){const b=$('#authResend');let n=30;b.disabled=true;clearInterval(resendWait.h);b.textContent='Send a new email in '+n+' s';
+  resendWait.h=setInterval(()=>{n--;if(n<=0){clearInterval(resendWait.h);b.disabled=false;b.textContent='Send a new email'}else b.textContent='Send a new email in '+n+' s'},1000)}
+$('#authResend').addEventListener('click',async()=>{const b=$('#authResend');if(b.disabled||!CODE_EMAIL)return;b.disabled=true;b.textContent='Sending…';$('#codeErr').textContent='';
+  const {error}=await sb.auth.signInWithOtp({email:CODE_EMAIL,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
+  if(error){$('#codeErr').textContent=/rate|seconds/i.test(error.message)?'Please wait a minute before asking for another email.':'We could not send the email. Try again.';b.disabled=false;b.textContent='Send a new email';return}
+  $('#codeErr').textContent='A new email is on its way.';resendWait()});
 $('#codeForm').addEventListener('submit',async e=>{e.preventDefault();const token=$('#authCode').value.replace(/\D/g,'');if(token.length!==6){$('#codeErr').textContent='Enter the 6 digits from the email.';return}
   const {error}=await sb.auth.verifyOtp({email:CODE_EMAIL,token,type:'email'});if(error)$('#codeErr').textContent='That code is not valid or has expired.'});
 $('#authBack').addEventListener('click',()=>{$('#codeForm').hidden=true;$('#emailForm').hidden=false;$('#authEmail').focus()});
@@ -58,8 +65,9 @@ function renderShell(){
 function renderHome(){
   const h=new Date().getHours(),n=(S.profile.full_name||'').split(' ')[0];
   $('#hello').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(n?', '+n:'');
-  const all=S.deals.flatMap(D=>items(D).filter(i=>st(D,i)!=='done').map(i=>({D,i}))),wk=all.filter(x=>days(x.i.d)<=7).sort((a,b)=>a.i.d-b.i.d),late=all.filter(x=>st(x.D,x.i)==='late').length;
-  $('#helloSub').textContent=wk.length?`${wk.length} deadline${wk.length>1?'s':''} in the next 7 days${late?' · '+late+' overdue':''}.`:S.deals.length?'Nothing due this week.':'Start by dropping a signed contract or a few house photos.';
+  const all=S.deals.filter(isConfirmed).flatMap(D=>items(D).filter(i=>i.d&&st(D,i)!=='done').map(i=>({D,i}))),wk=all.filter(x=>days(x.i.d)<=7).sort((a,b)=>a.i.d-b.i.d),late=all.filter(x=>st(x.D,x.i)==='late').length;
+  const unconf=S.deals.filter(d=>!isClosed(d)&&!isConfirmed(d)).length;
+  $('#helloSub').textContent=(unconf?unconf+' deal'+(unconf>1?'s':'')+' waiting for you to confirm the terms. ':'')+(wk.length?`${wk.length} deadline${wk.length>1?'s':''} in the next 7 days${late?' · '+late+' overdue':''}.`:S.deals.length?'Nothing due this week.':'Start by dropping a signed contract or a few house photos.');
   $('#kpis').innerHTML=[[S.deals.filter(d=>!isClosed(d)).length,'Active deals'],[wk.length,'Deadlines this week',wk.length>0],[S.listings.filter(l=>l.status==='active').length,'Active listings'],[S.presentations.length,'Presentations']].map(k=>`<div class="kpi${k[2]?' hot':''}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
   $('#week').innerHTML=wk.length?wk.slice(0,8).map(x=>`<li><time class="${st(x.D,x.i)==='late'?'danger':''}">${esc(md(x.i.d))}</time><a href="#deals" data-open-deal="${x.D.id}">${esc(x.i.name)}</a><span class="note">${esc(x.D.address.split(' ').slice(0,3).join(' '))}</span></li>`).join(''):'<li><span></span><span class="note">No deadlines in the next 7 days.</span><span></span></li>';
   $('#activity').innerHTML=S.activity.length?S.activity.slice(0,7).map(a=>`<li><time>${esc(new Date(a.created_at).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</time><span>${esc(a.message)}</span><span></span></li>`).join(''):'<li><span></span><span class="note">Your activity shows up here.</span><span></span></li>';
@@ -77,20 +85,33 @@ async function handleContract(file){
   if(busyContract)return;busyContract=true;homeDrop.classList.add('busy');const t=$('#dropTitle'),old=t.textContent;
   try{
     const x=await readContract(file,m=>t.textContent=m);
-    const found=['price','effectiveDate','optionDays','earnestMoney','financingDays','closingDate'].filter(k=>x[k]!=null&&!(x.defaulted||[]).includes(k)).length;const stc=STATES[String(x.state||'').toUpperCase()]?String(x.state).toUpperCase():(detectState(', '+(x.city||''))||'OT');
+    const {t:tm,src}=termsFromRead(x);const found=['price','effective_date','option_days','earnest_money','financing_days','closing_date'].filter(k=>k==='price'||k==='earnest_money'?tm[k]>0:tm[k]!==null).length;
+    const stc=STATES[String(x.state||'').toUpperCase()]?String(x.state).toUpperCase():(detectState(', '+(x.city||''))||'OT');
     if(!found)throw{message:'No contract terms found in '+file.name+'.'};
-    const D=newDeal({state:STATES[stc]?stc:'OT',address:clean(x.address)||'New deal',city:clean(x.city)||'',price:isNum(x.price)?x.price:0,buyer:clean(x.buyer)||'',seller:clean(x.seller)||'',
-      effective_date:isDate(x.effectiveDate)?x.effectiveDate:iso(today),option_days:isNum(x.optionDays)?Math.round(x.optionDays):7,option_fee:isNum(x.optionFee)?x.optionFee:0,earnest_money:isNum(x.earnestMoney)?x.earnestMoney:0,
-      financing_days:isNum(x.financingDays)?Math.round(x.financingDays):21,survey_days:isNum(x.surveyDays)?Math.round(x.surveyDays):5,closing_date:isDate(x.closingDate)?x.closingDate:iso(addD(today,30)),source:'upload',source_file:file.name,extraction:x});
-    S.deals.unshift(D);S.ui.deal=D.id;saveUI();save();
+    const D=newDeal(Object.assign({state:STATES[stc]?stc:'OT',address:clean(x.address)||'New deal',city:clean(x.city)||'',buyer:clean(x.buyer)||'',seller:clean(x.seller)||'',source:'upload',source_file:file.name},tm,{extraction:Object.assign({},x,{src})}));
+    S.deals.unshift(D);S.ui.deal=D.id;S.ui.dealTab='timeline';saveUI();save();
     t.textContent='Saving the contract file…';await addDoc(D,file);
-    logAct('Contract read · '+D.address+' · '+STATES[D.state].name+' · '+found+' of 6 key terms');toast(STATES[D.state].name+' contract · '+found+' of 6 key terms read. Deadlines scheduled.');go('deals');
+    const miss=missingTerms(D).length;
+    logAct('Contract read · '+D.address+' · '+STATES[D.state].name+' · '+found+' of 6 key terms');toast(miss?'Draft: review '+miss+' missing term'+(miss>1?'s':'')+' before any deadline is shown.':'Draft: check the terms against the contract, then confirm them.');go('deals');
   }catch(e){toast((e&&e.message)||'Could not read this file.','err')}
   finally{busyContract=false;homeDrop.classList.remove('busy');t.textContent=old}
 }
 async function addDoc(D,file){const id=uid(),path=`${S.user.id}/${D.id}/${id}-${safeName(file.name)}`;
   try{await putFile('documents',path,file,file.type);D.documents.push({id,file_name:file.name.slice(0,255),mime_type:file.type||'application/octet-stream',size_bytes:file.size,storage_path:path,created_at:new Date().toISOString()});save()}
   catch(e){toast('The file could not be uploaded: '+(e.message||'storage error'),'err')}}
+/* Amendments: the new file is read, the changed terms are shown, and nothing changes until the agent approves */
+const AMEND_KEYS=[['effective_date','Effective date'],['closing_date','Closing date'],['option_days','Option or inspection days'],['financing_days','Financing days'],['survey_days','Survey days'],['price','Price'],['option_fee','Option fee'],['earnest_money','Earnest money']];
+let AMEND=null;
+const amendVal=(k,v)=>v===null||v===undefined||v===''?'not set':/_date$/.test(k)?fmt(parse(v)):/_days$/.test(k)?v+' days':money(v);
+function renderAmend(){const box=$('#amendBox');if(!box)return;const D=curD();if(!AMEND||!D||AMEND.deal!==D.id){box.innerHTML='';return}
+  box.innerHTML=AMEND.changes.length?`<div class="card" style="margin:0 0 12px"><p style="margin-top:0"><b>${esc(AMEND.file)}: ${AMEND.changes.length} changed term${AMEND.changes.length>1?'s':''}</b></p><ul class="list">${AMEND.changes.map(c=>`<li><span>${esc(c.label)}</span><span>${esc(amendVal(c.k,c.from))} → <b>${esc(amendVal(c.k,c.to))}</b></span><span></span></li>`).join('')}</ul><p class="note">Approving updates the terms and asks you to confirm them again.</p><div class="row"><button type="button" class="pri sm" data-act="amendApply">Apply these changes</button><button type="button" class="ghost sm" data-act="amendDrop">Ignore</button></div></div>`
+  :`<p class="note">${esc(AMEND.file)}: no changed terms were found. Read it yourself to be sure.</p>`}
+$('#amendIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';const D=curD();if(!f||!D)return;
+  try{toast('Reading '+f.name+'…');const x=await readContract(f,()=>{});const {t:tm}=termsFromRead(x);
+    const changes=AMEND_KEYS.filter(([k])=>tm[k]!==null&&tm[k]!==undefined&&!((k==='price'||k==='option_fee'||k==='earnest_money')&&!tm[k])&&String(tm[k])!==String(D[k]??'')).map(([k,label])=>({k,label,from:D[k],to:tm[k]}));
+    const bad=changes.find(c=>checkTerm(Object.assign({},D,Object.fromEntries(changes.map(z=>[z.k,z.to]))),c.k,c.to));if(bad)throw{message:'The amendment gives a '+bad.label.toLowerCase()+' that does not fit the other terms. Nothing was changed.'};
+    AMEND={deal:D.id,file:f.name,changes};await addDoc(D,f);renderAmend();renderDeals()}
+  catch(err){toast((err&&err.message)||'Could not read this file.','err')}});
 $('#contractIn').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f){if(location.hash!=='#home')go('home');handleContract(f)}});
 
 /* ================= presentations ================= */
@@ -132,13 +153,11 @@ const curSlide=()=>{const d=$('#deck');return Math.round(d.scrollLeft/Math.max(1
 const markDot=()=>{const c=curSlide();$$('#dots button').forEach((b,i)=>b.classList.toggle('on',i===c))};
 $('#deck').addEventListener('scroll',()=>{clearTimeout(markDot.h);markDot.h=setTimeout(markDot,80)});
 $('#deck').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goSlide(curSlide()+1)}if(e.key==='ArrowLeft'){e.preventDefault();goSlide(Math.max(0,curSlide()-1))}});
-function freeBadges(){const used=freeUsedOn(),p=curPres(),k=p?normKey(fullAddr(p)):'';
-  const t=isPaid()?'Unlimited plan':!used?'Your first presentation is free':used===k?'Free presentation: this property':'Free presentation used';
+function freeBadges(){const used=freeUsedOn(),p=curPres();
+  const t=isPaid()?'Unlimited plan':!used?'Your first presentation is free':freeUsedFor(p)?'Free presentation: this property':'Free presentation used';
   ['#freeBadge','#freeBadge2'].forEach(s=>{const b=$(s);if(b)b.textContent=t})}
 $('#pdfBtn').addEventListener('click',()=>exportPDF());
 $('#printBtn').addEventListener('click',()=>printDeck());
-function parseComps(txt){return txt.split(/\n+/).map(l=>l.split(/\t|,(?=\s*[\d$])/).map(x=>x.trim())).filter(c=>c.length>=3).map(c=>({id:uid(),address:c[0].replace(/^"|"$/g,''),sqft:num(c[1]),sold_price:num(c[2]),days_on_market:c[3]!=null?num(c[3]):null})).filter(c=>c.address&&c.sqft&&c.sold_price)}
-
 /* ================= listings ================= */
 const curL=()=>S.listings.find(l=>l.id===S.ui.listing)||S.listings[0]||null;
 const netOf=o=>{const nd=S.profile.net_defaults||{},L=curL(),p=L&&S.presentations.find(x=>x.id===L.presentation_id),pr=+o.price||0;return pr-pr*(+nd.comm||0)/100-pr*(+nd.cc||0)/100-(+o.concessions||0)-(p?+p.payoff||0:0)};
@@ -165,7 +184,7 @@ $('#ofForm').addEventListener('submit',()=>{const L=curL();if(!L)return;const v=
 
 /* ================= deals ================= */
 const curD=()=>S.deals.find(d=>d.id===S.ui.deal)||S.deals[0]||null;
-const dDate=(D,id)=>{const it=items(D).find(i=>i.id===id);return it?fmt(it.d):''};
+const dDate=(D,id)=>{if(!isConfirmed(D))return '[confirm the terms first]';const it=byId(items(D),id);return it&&it.d?fmt(it.d):'[not set]'};
 function emails(D){const P=D.parties||{},u=UV(),ph=S.profile.phone||'',first=String(D.buyer||'there').split(/[ &,]/)[0],sig=`\n\n${u.name}${u.brok?'\n'+u.brok:''}${ph?'\n'+ph:''}\n${u.email}`;
   return[
   {n:'Contract executed: all parties',to:[P.buyerEmail,P.otherAgent,P.lenderEmail,P.titleEmail].filter(Boolean).join(','),s:`Executed contract: ${D.address}`,b:`Hello everyone,\n\nThe contract for ${fullAddr(D)} is fully executed. Key dates:\n\n• Effective date: ${dDate(D,'eff')}\n• Earnest money (${money(D.earnest_money)}) due: ${dDate(D,'em')}\n• ${stateOf(D).inspEnd}: ${dDate(D,'opt')}\n${+D.financing_days>0?'• '+stateOf(D).finLabel+': '+dDate(D,'fin')+'\n':''}• Closing: ${dDate(D,'cls')}\n\nPlease reply with any corrections.${sig}`},
@@ -177,31 +196,47 @@ function emails(D){const P=D.parties||{},u=UV(),ph=S.profile.phone||'',first=Str
   {n:'Congratulations and review request',to:P.buyerEmail||'',s:`Congratulations on ${D.address}!`,b:`Hi ${first},\n\nCongratulations on your new home! It was a pleasure working with you. If you have a minute, a short review would mean a lot.${sig}`}]}
 function fillEmail(){const D=curD();if(!D)return;const E=emails(D)[+($('#emSel').value||0)];$('#emTo').value=E.to;$('#emSub').value=E.s;$('#emBody').value=E.b;mailLink()}
 function mailLink(){$('#emOpen').href='mailto:'+encodeURIComponent($('#emTo').value).replace(/%2C/g,',')+'?subject='+encodeURIComponent($('#emSub').value)+'&body='+encodeURIComponent($('#emBody').value)}
+const SRC={read:'read from the contract · check it',typed:'typed by you',offer:'from the accepted offer',amendment:'from an amendment you approved'};
+function reviewHTML(D,miss){const P=stateOf(D);
+  const row=(k,label)=>{const m=termMissing(D,k),src=termSrc(D,k);const v=m?'<b class="danger">Missing</b>':/_date$/.test(k)?esc(fmt(parse(D[k]))):esc(D[k]+' days');
+    return `<li><span>${esc(label)}</span><span>${v}</span><span class="note">${m?'enter it in Terms':esc(SRC[src]||'entered')}</span></li>`};
+  return `<div class="card" style="margin:0 0 12px"><p style="margin-top:0"><b>Draft: ${miss.length?'review '+miss.length+' missing term'+(miss.length>1?'s':''):'confirm the terms'}.</b> No deadline is shown, exported or shared until you check these against the signed contract.</p>
+  <ul class="list">${REQUIRED_TERMS.map(([k,l])=>row(k,l(P))).join('')}</ul>
+  <p class="note">Open Terms to fill in or correct a value.${P.title?' Title deadlines also need the date the title company received the contract.':''}</p>
+  <div class="row"><button type="button" class="sm" data-dt="terms">Open Terms</button><button type="button" class="pri sm" data-act="confirmTerms"${miss.length?' disabled':''}>I checked these against the contract</button></div></div>`}
 function renderDeals(){
   const D=curD();$('#dlNone').hidden=!!D;$('#dlWrap').hidden=!D;if(!D)return;
-  $('#dlPick').innerHTML=S.deals.map(d=>{const o=items(d).filter(i=>st(d,i)!=='done'),late=o.some(i=>st(d,i)==='late');return `<button type="button" data-pick-deal="${d.id}" aria-current="${d.id===D.id}"><b>${esc(d.address)}</b><span>${isClosed(d)?'Closed':late?'Overdue step':'Closing '+esc(md(parse(d.closing_date)))}</span></button>`}).join('');
+  $('#dlPick').innerHTML=S.deals.map(d=>{const ok=isConfirmed(d),o=items(d).filter(i=>st(d,i)!=='done'),late=ok&&o.some(i=>st(d,i)==='late');return `<button type="button" data-pick-deal="${d.id}" aria-current="${d.id===D.id}"><b>${esc(d.address)}</b><span>${isClosed(d)?'Closed':!ok?'Draft: confirm terms':late?'Overdue step':'Closing '+esc(md(parse(d.closing_date)))}</span></button>`}).join('');
   const L=items(D),done=L.filter(i=>st(D,i)==='done').length,open=L.filter(i=>st(D,i)!=='done'),late=L.filter(i=>st(D,i)==='late').length;
   const SP=stateOf(D);$('#dlTitle').textContent=D.address;$('#lOpt').textContent=SP.insp+(SP.inspBiz?' (business days)':' days');$('#wFee').hidden=!SP.fee;if(SP.fee)$('#lFee').textContent=SP.fee+' $';$('#wSurvey').hidden=!SP.survey;$('#dlMeta').textContent=[SP.name,D.city,D.price?money(D.price):'',D.buyer?'Buyer '+D.buyer:'',D.seller?'Seller '+D.seller:''].filter(Boolean).join(' · ');
-  $('#dlProg i').style.width=(done/L.length*100)+'%';$('#dlNext').innerHTML=`${done} of ${L.length} steps done${late?` · <b class="danger">${late} overdue</b>`:''}${open[0]?' · next: '+esc(open[0].name)+' '+rel(open[0].d):''}`;
+  const OK=isConfirmed(D),miss=missingTerms(D);$('#wTitle').hidden=!SP.title;
+  $('#dlProg i').style.width=(done/L.length*100)+'%';$('#dlNext').innerHTML=OK?`${done} of ${L.length} steps done${late?` · <b class="danger">${late} overdue</b>`:''}${open[0]&&open[0].d?' · next: '+esc(open[0].name)+' '+rel(open[0].d):''}`:`<b class="danger">Draft: ${miss.length?'review '+miss.length+' missing term'+(miss.length>1?'s':''):'confirm the terms'}</b> before any deadline is shown, exported or shared.`;
   const tab=S.ui.dealTab||'timeline';$$('[data-dt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.dt===tab));$$('[data-dp]').forEach(d=>d.hidden=d.dataset.dp!==tab);
-  $('#tl').innerHTML=L.map(i=>{const s=st(D,i);return `<li class="${s}"><div class="dt"><b>${md(i.d)}</b><span>${wd(i.d)} · ${rel(i.d)}</span></div><span class="dot"></span><div><p class="nm">${esc(i.name)}</p><p class="ref">${esc(i.ref)} · ${esc(i.who)}${i.moved?' · moved past weekend/holiday':''}</p></div><div class="rt"><span class="pill ${s==='done'?'ok':s==='soon'?'warn':s==='late'?'late':''}">${LAB[s]}</span><input type="checkbox" class="ck" data-step="${i.id}" ${D.steps_done.includes(i.id)?'checked':''} aria-label="Mark done: ${esc(i.name)}"></div></li>`}).join('');
+  $('#review').innerHTML=OK?`<p class="note" style="margin:0 0 10px"><b>Draft: check every date against the contract.</b> Terms confirmed by ${esc(D.extraction.confirmed_by||'you')} on ${esc(new Date(D.extraction.confirmed_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}))}. <button type="button" class="ghost sm" data-act="unconfirm">Review again</button></p>`:reviewHTML(D,miss);
+  $('#tl').hidden=!OK;$('#tl').innerHTML=OK?L.map(i=>{const s=st(D,i);const when=i.d?`<b>${md(i.d)}</b><span>${wd(i.d)} · ${rel(i.d)}</span>`:'<b>—</b><span>no date</span>';
+    const moved=i.moved?` · contract date ${esc(fmt(i.contract))}; ${esc(i.rule)}, so it is due ${esc(fmt(i.d))}`:'';
+    return `<li class="${s}"><div class="dt">${when}</div><span class="dot"></span><div><p class="nm">${esc(i.name)}</p><p class="ref">${esc(i.need||i.ref)} · ${esc(i.who)}${moved}</p></div><div class="rt"><span class="pill ${s==='done'?'ok':s==='soon'?'warn':s==='late'||s==='missing'?'late':''}">${LAB[s]}</span><input type="checkbox" class="ck" data-step="${i.id}" ${D.steps_done.includes(i.id)?'checked':''} aria-label="Mark done: ${esc(i.name)}"></div></li>`}).join(''):'';
   $$('[data-df]').forEach(el=>{if(document.activeElement!==el)el.value=D[el.dataset.df]??''});
+  renderAmend();
   const x=D.extraction;$('#xres').innerHTML=x&&x.by?`<p class="note" style="margin-top:0">Read from <b>${esc(D.source_file||'contract')}</b> by the ${esc(x.by||'reader')}. Check every value against the contract.</p>${Array.isArray(x.notes)&&x.notes.length?`<ul class="note">${x.notes.slice(0,8).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}`:'';
   const ph=[...new Set(D.tasks.map(t=>t.phase))],tdn=D.tasks.filter(t=>t.done).length;$('#taskCount').textContent=tdn+' of '+D.tasks.length+' done';
   $('#taskList').innerHTML=ph.map(p=>`<p class="phase">${esc(p)}</p>`+D.tasks.filter(t=>t.phase===p).map(t=>`<label class="task${t.done?' done':''}"><input type="checkbox" data-tk="${t.id}"${t.done?' checked':''}><span>${esc(t.title)}</span><button type="button" class="ghost sm" data-rmtask="${t.id}" aria-label="Remove task">×</button></label>`).join('')).join('');
   $('#docList').innerHTML=D.documents.length?D.documents.map(d=>`<li><span class="note">${esc(new Date(d.created_at||Date.now()).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</span><span><b>${esc(d.file_name)}</b> <span class="note">${Math.max(1,Math.round(d.size_bytes/1024))} KB</span></span><span class="row"><button type="button" class="sm" data-getdoc="${d.id}">Download</button><button type="button" class="ghost sm" data-rmdoc="${d.id}" aria-label="Delete ${esc(d.file_name)}">×</button></span></li>`).join(''):'<li><span></span><span class="note">No documents yet.</span><span></span></li>';
   $$('[data-pa]').forEach(el=>{if(document.activeElement!==el)el.value=D.parties[el.dataset.pa]||''});
   const cur=+($('#emSel').value||0);$('#emSel').innerHTML=emails(D).map((E,i)=>`<option value="${i}"${i===cur?' selected':''}>${esc(E.n)}</option>`).join('');fillEmail();
-  $('#phone').innerHTML=`<p class="note" style="margin:0">Your home purchase</p><b style="font:800 20px/1.2 Archivo,sans-serif">${esc(D.address)}</b><div class="prog"><i style="width:${done/L.length*100}%"></i></div><p class="note" style="margin:0">${done} of ${L.length} steps done</p><ul>${open.slice(0,4).map(i=>`<li><span>${esc(i.name)}</span><span class="note">${md(i.d)}</span></li>`).join('')||'<li>All done 🎉</li>'}</ul><p class="note" style="margin:10px 0 0">${esc(UV().name)}${S.profile.phone?' · '+esc(S.profile.phone):''}</p>`;
+  $('#phone').innerHTML=!OK?'<p class="note" style="margin:0">The client page is available once the terms are confirmed.</p>':`<p class="note" style="margin:0">Your home purchase</p><b style="font:800 20px/1.2 Archivo,sans-serif">${esc(D.address)}</b><div class="prog"><i style="width:${done/L.length*100}%"></i></div><p class="note" style="margin:0">${done} of ${L.length} steps done</p><ul>${open.slice(0,4).map(i=>`<li><span>${esc(i.name)}</span><span class="note">${md(i.d)}</span></li>`).join('')||'<li>All done 🎉</li>'}</ul><p class="note" style="margin:10px 0 0">${esc(UV().name)}${S.profile.phone?' · '+esc(S.profile.phone):''}</p>`;
 }
 const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
-function downloadICS(){const D=curD();if(!D)return;const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');const dd=d=>iso(d).replace(/-/g,'');
-  const ev=items(D).map(i=>['BEGIN:VEVENT','UID:'+i.id+'-'+D.id+'@shahitop','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+dd(i.d),'DTEND;VALUE=DATE:'+dd(addD(i.d,1)),'SUMMARY:'+icsEsc(i.name+' · '+D.address),'DESCRIPTION:'+icsEsc(i.ref+' · '+i.who),'BEGIN:VALARM','TRIGGER:-P2D','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(i.name),'END:VALARM','END:VEVENT'].join('\r\n'));
+function downloadICS(){const D=curD();if(!D)return;if(!isConfirmed(D)){toast('Confirm the terms first. No calendar file is made from a draft.','err');return}
+  const P=stateOf(D),stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');const dd=d=>iso(d).replace(/-/g,'');
+  const ev=items(D).filter(i=>i.d).map(i=>{const timed=i.id==='opt'&&P.optTime,hm=timed?P.optTime.replace(':','')+'00':'';
+    const when=timed?['DTSTART:'+dd(i.d)+'T'+hm,'DTEND:'+dd(i.d)+'T'+hm]:['DTSTART;VALUE=DATE:'+dd(i.d),'DTEND;VALUE=DATE:'+dd(addD(i.d,1))];
+    return ['BEGIN:VEVENT','UID:'+i.id+'-'+D.id+'@shahitop','DTSTAMP:'+stamp,...when,'SUMMARY:'+icsEsc(i.name+' · '+D.address),'DESCRIPTION:'+icsEsc('Draft: check against the contract. '+i.ref+' · '+i.who+(i.moved?' · contract date '+fmt(i.contract):'')),'BEGIN:VALARM','TRIGGER:-P2D','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(i.name),'END:VALARM','END:VEVENT'].join('\r\n')});
   dl(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ShahiTop//EN','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n')],{type:'text/calendar'}),'Deadlines - '+safeName(D.address)+'.ics');toast('Calendar downloaded')}
-function downloadClientPage(){const D=curD();if(!D)return;const L=items(D),dn=L.filter(i=>st(D,i)==='done').length,u=UV(),ph=S.profile.phone||'',ac=S.profile.accent||'#e8492c';
+function downloadClientPage(){const D=curD();if(!D)return;if(!isConfirmed(D)){toast('Confirm the terms first. No client page is made from a draft.','err');return}const L=items(D).filter(i=>i.d),cls=byId(L,'cls'),dn=L.filter(i=>st(D,i)==='done').length,u=UV(),ph=S.profile.phone||'',ac=S.profile.accent||'#e8492c';
   const rows=L.map(i=>{const s=st(D,i);return `<li class="${s}"><span class="d">${esc(md(i.d))}</span><span>${esc(i.name)}</span><span class="s">${s==='done'?'Done':'Upcoming'}</span></li>`}).join('');
   const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(D.address)} · your home purchase</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#12131a;background:#f6f5f2}main{max-width:560px;margin:0 auto;padding:28px 18px}.card{background:#fff;border-radius:20px;padding:22px;margin-bottom:14px}h1{font-size:28px;line-height:1.1;margin:4px 0 2px}.bar{height:12px;background:#ece6dc;border-radius:99px;overflow:hidden;margin:14px 0 6px}.bar i{display:block;height:100%;width:${Math.round(dn/L.length*100)}%;background:#16835a}ul{list-style:none;padding:0;margin:0}li{display:grid;grid-template-columns:4.5em 1fr auto;gap:10px;padding:10px 0;border-top:1px solid #ece6dc}.d{font-weight:700}.s{font-size:13px;color:#676470}li.done span{color:#8a857c}li.done .s{color:#16835a;font-weight:700}a{display:inline-block;margin:6px 8px 0 0;background:${ac};color:#fff;text-decoration:none;padding:12px 18px;border-radius:99px;font-weight:600}</style></head><body><main>
-<div class="card"><p style="margin:0;color:#676470">Your home purchase</p><h1>${esc(D.address)}</h1><p style="margin:0;color:#676470">${esc(D.city)}</p><div class="bar"><i></i></div><p style="margin:0">${dn} of ${L.length} steps done · closing ${esc(fmt(L[L.length-1].d))}</p></div>
+<div class="card"><p style="margin:0;color:#676470">Your home purchase</p><h1>${esc(D.address)}</h1><p style="margin:0;color:#676470">${esc(D.city)}</p><div class="bar"><i></i></div><p style="margin:0">${dn} of ${L.length} steps done · closing ${esc(cls?fmt(cls.d):'not set')}</p><p style="margin:6px 0 0;font-size:13px;color:#676470">Draft: your agent checks every date against the signed contract.</p></div>
 <div class="card"><ul>${rows}</ul></div><div class="card"><b>${esc(u.name)}</b><br><span style="color:#676470">${esc(u.brok)}</span><br>${ph?`<a href="tel:${esc(ph.replace(/[^\d+]/g,''))}">Call ${esc(ph)}</a>`:''}<a href="mailto:${esc(u.email)}">Email</a><p style="font-size:13px;color:#8a857c;margin:12px 0 0">Updated ${esc(new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}))}</p></div></main></body></html>`;
   dl(new Blob([html],{type:'text/html'}),safeName(D.address)+' - status.html');toast('Client page downloaded')}
 $('#taskForm').addEventListener('submit',()=>{const D=curD(),v=$('#taskNew').value.trim();if(!D||!v)return;D.tasks.push({id:uid(),phase:'My tasks',title:v.slice(0,200),done:false});$('#taskNew').value='';save();renderDeals()});
@@ -229,14 +264,19 @@ $('#sHead').addEventListener('change',e=>{const f=e.target.files[0];e.target.val
 $('#sLogo').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)uploadBrand('logo',f)});
 
 /* ================= dialogs ================= */
-const openModal=id=>{$('#'+id).hidden=false;const f=$('#'+id).querySelector('input,button.pri');if(f)f.focus()};
-const closeModals=()=>$$('.modal').forEach(m=>m.hidden=true);
+/* dialogs keep keyboard focus inside while open, and give it back to where it was when they close */
+let MODAL_RETURN=null;
+const openModal=id=>{if(!$$('.modal').some(m=>!m.hidden))MODAL_RETURN=document.activeElement;$('#'+id).hidden=false;const f=$('#'+id).querySelector('input,button.pri');if(f)f.focus()};
+const closeModals=()=>{const was=$$('.modal').some(m=>!m.hidden);$$('.modal').forEach(m=>m.hidden=true);if(was&&MODAL_RETURN&&MODAL_RETURN.focus){try{MODAL_RETURN.focus()}catch(_){}}MODAL_RETURN=null};
+document.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const m=$$('.modal').find(x=>!x.hidden);if(!m)return;
+  const f=[...m.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);if(!f.length)return;
+  const first=f[0],last=f[f.length-1];if(!m.contains(document.activeElement)){e.preventDefault();first.focus()}else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModals();$('#newMenu').hidden=true}});
 $$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.hidden=true}));
 function paywall(addr){$('#pwText').textContent=`Your free presentation is for ${freeUsedOn()||'another property'}. You can edit and download it as often as you like. A presentation or marketing kit for ${addr||'another home'} needs the Solo plan.`;openModal('paywall')}
 let QP_NEXT=null;function openProfileQuick(next){QP_NEXT=next;$('#qpName').value=S.profile.full_name||'';$('#qpBrok').value=S.profile.brokerage||'';$('#qpPhone').value=S.profile.phone||'';openModal('quickProfile')}
 $('#qpForm').addEventListener('submit',()=>{const n=$('#qpName').value.trim();if(!n){$('#qpName').focus();return}Object.assign(S.profile,{full_name:n.slice(0,120),brokerage:$('#qpBrok').value.trim().slice(0,160),phone:$('#qpPhone').value.trim().slice(0,40)});save();closeModals();renderShell();renderDeck();if(QP_NEXT)QP_NEXT()});
-$('#pasteForm').addEventListener('submit',()=>{const p=curPres(),rows=parseComps($('#pasteBox').value);if(!rows.length){toast('No comps found. Use: address, sq ft, sold price, days','err');return}p.comps.push(...rows);$('#pasteBox').value='';closeModals();save();renderPres();toast(rows.length+' comps added')});
+$('#pasteForm').addEventListener('submit',()=>{const p=curPres(),rows=parseComps($('#pasteBox').value),bad=rows.bad||[];if(!rows.length){toast(bad.length?'Not added: '+bad.length+' row'+(bad.length>1?'s look':' looks')+' wrong (under 200 sq ft or under $10,000). Check the columns.':'No comps found. Use: address, sq ft, sold price, days','err');return}p.comps.push(...rows);$('#pasteBox').value='';closeModals();save();renderPres();toast(rows.length+' comps added'+(bad.length?' · '+bad.length+' skipped as out of range: '+bad.slice(0,2).join(', '):'')+'. Check them in the table.')});
 let CONFIRM=null;function confirmDel(text,fn,typed){CONFIRM=fn;$('#cfText').textContent=text;$('#cfLabel').hidden=!typed;$('#cfInput').value='';$('#cfYes').dataset.typed=typed?'1':'';openModal('confirmBox')}
 $('#cfYes').addEventListener('click',async()=>{if($('#cfYes').dataset.typed&&$('#cfInput').value!=='DELETE'){$('#cfInput').focus();return}const f=CONFIRM;CONFIRM=null;closeModals();if(f)await f()});
 
@@ -259,12 +299,24 @@ document.addEventListener('click',async e=>{
   else if(a==='dlDelete'){const D=curD();confirmDel('Delete the deal '+D.address+' with its tasks and documents?',async()=>{sb.storage.from('documents').remove(D.documents.map(d=>d.storage_path)).then(()=>{},()=>{});S.deals=S.deals.filter(x=>x.id!==D.id);S.ui.deal=null;saveUI();save();renderDeals();toast('Deal deleted')})}
   else if(a==='sellerReport'){const L=curL();const sc=L.showings.map(s=>+s.interest);const txt=`Weekly update: ${L.address}\n\nShowings: ${L.showings.length} (last 7 days: ${L.showings.filter(s=>days(parse(s.shown_on))>=-7).length})\nAverage buyer interest: ${sc.length?(sc.reduce((x,y)=>x+y,0)/sc.length).toFixed(1):'—'} / 5\nOffers: ${L.offers.length}\n\nFeedback:\n${L.showings.map(s=>`- ${md(parse(s.shown_on))} · ${s.agent_name||'Buyer agent'} (${s.interest}/5): ${s.feedback||'no comment'}`).join('\n')||'- None yet'}\n\n${UV().name}${S.profile.phone?' · '+S.profile.phone:''}`;try{await navigator.clipboard.writeText(txt);toast('Seller report copied')}catch(_){toast('Copy was blocked by the browser','err')}}
   else if(a==='emCopy'){try{await navigator.clipboard.writeText($('#emSub').value+'\n\n'+$('#emBody').value);toast('Email copied')}catch(_){$('#emBody').select()}}
+  else if(a==='confirmTerms'){const D=curD();if(!D||missingTerms(D).length)return;D.extraction=Object.assign({},D.extraction,{confirmed_at:new Date().toISOString(),confirmed_by:S.user.email});save();logAct('Terms confirmed · '+D.address);renderDeals();renderShell();toast('Terms confirmed. Every date is still a draft: check it against the contract.')}
+  else if(a==='unconfirm'){const D=curD();if(!D)return;const x=Object.assign({},D.extraction);delete x.confirmed_at;delete x.confirmed_by;D.extraction=x;save();renderDeals()}
+  else if(a==='amendApply'){const D=curD();if(!AMEND||!D||AMEND.deal!==D.id)return;const src=Object.assign({},D.extraction&&D.extraction.src);AMEND.changes.forEach(c=>{D[c.k]=c.to;src[c.k]='amendment'});const x=Object.assign({},D.extraction,{src});delete x.confirmed_at;delete x.confirmed_by;D.extraction=x;
+    logAct('Amendment applied · '+D.address+' · '+AMEND.changes.map(c=>c.label).join(', '));AMEND=null;save();renderAmend();renderDeals();toast('Terms updated. Check them and confirm again.')}
+  else if(a==='amendDrop'){AMEND=null;renderAmend()}
   else if(a==='ics')downloadICS();
   else if(a==='clientPage')downloadClientPage();
   else if(a==='reserveSolo'){const {error}=await sb.from('waitlist').insert({email:S.user.email,source:'solo-upgrade'});closeModals();toast(error&&!/duplicate|unique/i.test(error.message)?'Could not reserve. Try again.':'Reserved. We will email you when Solo opens.')}
   else if(a==='closeModal')closeModals();
   else if(a==='signOut'){await sb.auth.signOut();S=null;show('auth')}
-  else if(a==='exportData'){const strip=o=>JSON.parse(JSON.stringify(o));dl(new Blob([JSON.stringify({exported_at:new Date().toISOString(),account:{email:S.user.email},profile:strip(S.profile),plan:S.sub,presentations:strip(S.presentations),listings:strip(S.listings),deals:strip(S.deals),activity:S.activity},null,2)],{type:'application/json'}),'shahitop-data.json');toast('Your data was downloaded')}
+  else if(a==='exportData'){/* one archive: the data as JSON plus every document and photo file */
+    const strip=o=>JSON.parse(JSON.stringify(o)),enc=new TextEncoder(),files=[],missing=[];toast('Preparing your archive…');
+    const add=async(bucket,path,name)=>{const {data,error}=await sb.storage.from(bucket).download(path);if(error||!data){missing.push(name);return}files.push({name,data:new Uint8Array(await data.arrayBuffer())})};
+    for(const D of S.deals)for(const d of D.documents)await add('documents',d.storage_path,'documents/'+safeName(D.address)+'/'+safeName(d.file_name));
+    for(const p of S.presentations)for(const [i,f] of p.photos.entries())await add('media',f.storage_path,'photos/'+safeName(p.address||'presentation')+'/'+(i+1)+'.jpg');
+    for(const k of ['headshot_path','logo_path'])if(S.profile[k])await add('media',S.profile[k],'brand/'+S.profile[k].split('/').pop());
+    files.unshift({name:'shahitop-data.json',data:enc.encode(JSON.stringify({exported_at:new Date().toISOString(),account:{email:S.user.email},profile:strip(S.profile),plan:S.sub,presentations:strip(S.presentations),listings:strip(S.listings),deals:strip(S.deals),activity:S.activity,files_not_included:missing},null,2))});
+    dl(makeZip(files),'shahitop-data.zip');toast(missing.length?'Downloaded. '+missing.length+' file'+(missing.length>1?'s':'')+' could not be included; the list is in shahitop-data.json.':'Your data and files were downloaded',missing.length?'err':undefined)}
   else if(a==='deleteAccount')confirmDel('This permanently deletes your account, presentations, photos, listings, deals and documents.',async()=>{const {error}=await sb.functions.invoke('delete-account',{body:{confirm:'DELETE'}});if(error){toast('Could not delete the account. Email support.','err');return}await sb.auth.signOut();S=null;show('auth');toast('Your account was deleted')},true);
   if(t.dataset.openPres){S.ui.pres=t.dataset.openPres;S.ui.editing=true;saveUI();await loadPhotoURLs(curPres());renderPres()}
   if(t.dataset.openDeal){S.ui.deal=t.dataset.openDeal;S.ui.dealTab='timeline';saveUI()}
@@ -279,9 +331,12 @@ document.addEventListener('click',async e=>{
   if(t.dataset.accent){S.profile.accent=t.dataset.accent;save();renderSettings()}
   if(t.dataset.rmshow){const L=curL();L.showings=L.showings.filter(s=>s.id!==t.dataset.rmshow);save();renderListings()}
   if(t.dataset.rmoffer){const L=curL();L.offers=L.offers.filter(o=>o.id!==t.dataset.rmoffer);save();renderListings()}
-  if(t.dataset.accept){const L=curL(),o=L.offers.find(x=>x.id===t.dataset.accept);if(!o)return;o.accepted_at=new Date().toISOString();
-    const D=newDeal({state:detectState(', '+(L.city||''))||(S.deals[0]&&S.deals[0].state)||'TX',listing_id:L.id,source:'offer',address:L.address,city:L.city,price:+o.price,buyer:o.buyer_name,seller:'',effective_date:iso(today),option_days:+o.option_days||0,option_fee:+o.option_fee||0,earnest_money:+o.earnest_money||0,financing_days:o.financing==='cash'?0:21,closing_date:o.closing_date||iso(addD(today,30))});
-    S.deals.unshift(D);S.ui.deal=D.id;L.status='under_contract';saveUI();save();logAct('Offer accepted · '+L.address+' · '+money(o.price));toast('Offer accepted. Every deadline is scheduled.');go('deals')}
+  if(t.dataset.accept){const L=curL(),o=L.offers.find(x=>x.id===t.dataset.accept);if(!o)return;
+    if(L.offers.some(x=>x.accepted_at)||S.deals.some(d=>d.listing_id===L.id&&!isClosed(d))){toast('This listing already has an accepted offer and an open deal.','err');return}
+    o.accepted_at=new Date().toISOString();
+    const D=newDeal({state:detectState(', '+(L.city||''))||(S.deals[0]&&S.deals[0].state)||'TX',listing_id:L.id,source:'offer',address:L.address,city:L.city,price:+o.price,buyer:o.buyer_name,seller:'',option_days:o.option_days===''||o.option_days==null?null:+o.option_days,option_fee:+o.option_fee||0,earnest_money:+o.earnest_money||0,financing_days:o.financing==='cash'?0:null,closing_date:isDate(o.closing_date)?o.closing_date:null,
+      extraction:{src:Object.assign({},o.option_days!=null&&o.option_days!==''?{option_days:'offer'}:{},isDate(o.closing_date)?{closing_date:'offer'}:{},o.financing==='cash'?{financing_days:'offer'}:{})}});
+    S.deals.unshift(D);S.ui.deal=D.id;S.ui.dealTab='timeline';L.status='under_contract';saveUI();save();logAct('Offer accepted · '+L.address+' · '+money(o.price));toast('Offer accepted. Enter the effective date and confirm the terms to see the deadlines.');go('deals')}
   if(t.dataset.rmtask){const D=curD();D.tasks=D.tasks.filter(x=>x.id!==t.dataset.rmtask);save();renderDeals()}
   if(t.dataset.getdoc){const D=curD(),d=D.documents.find(x=>x.id===t.dataset.getdoc);const {data,error}=await sb.storage.from('documents').download(d.storage_path);if(error||!data){toast('Download failed','err');return}dl(data,d.file_name)}
   if(t.dataset.rmdoc){const D=curD(),d=D.documents.find(x=>x.id===t.dataset.rmdoc);sb.storage.from('documents').remove([d.storage_path]).then(()=>{},()=>{});D.documents=D.documents.filter(x=>x.id!==d.id);save();renderDeals()}
@@ -291,8 +346,13 @@ document.addEventListener('input',e=>{if(!S)return;const t=e.target;
     p.updated_at=new Date().toISOString();save();clearTimeout(renderDeck.h);renderDeck.h=setTimeout(()=>{renderDeck();freeBadges()},250)}
   else if(t.dataset.nd){S.profile.net_defaults=Object.assign({},S.profile.net_defaults,{[t.dataset.nd]:num(t.value)??0});save();clearTimeout(renderDeck.h);renderDeck.h=setTimeout(renderDeck,250)}
   else if(t.dataset.ci){const c=curPres().comps[+t.dataset.ci];c[t.dataset.cf]=t.dataset.cf==='address'?t.value:num(t.value);save();clearTimeout(renderDeck.h);renderDeck.h=setTimeout(renderDeck,300)}
-  else if(t.dataset.df){const D=curD(),k=t.dataset.df;if(t.type==='date'&&!t.value)return;D[k]=t.type==='number'?(num(t.value)??0):t.value;if(k==='closing_date'&&parse(D.closing_date)<parse(D.effective_date))return;save();clearTimeout(renderDeals.h);renderDeals.h=setTimeout(renderDeals,400)}
-  else if(t.dataset.pa){const D=curD();D.parties=Object.assign({},D.parties,{[t.dataset.pa]:t.value.trim()});save();clearTimeout(fillEmail.h);fillEmail.h=setTimeout(fillEmail,300)}
+  else if(t.dataset.df){const D=curD(),k=t.dataset.df;const v=t.type==='number'||t.type==='date'?(t.value===''?null:t.type==='number'?num(t.value):t.value):t.value;
+    if(t.type==='date'&&t.value===''&&t.validity&&t.validity.badInput)return; // still typing
+    const err=checkTerm(D,k,v);t.setCustomValidity(err||'');if(err){t.reportValidity();return}
+    if(['option_fee','earnest_money','price'].includes(k)&&v===null)D[k]=0;else D[k]=v;
+    if(['effective_date','closing_date','option_days','financing_days','survey_days'].includes(k))D.extraction=Object.assign({},D.extraction,{src:Object.assign({},D.extraction&&D.extraction.src,{[k]:'typed'})});
+    save();clearTimeout(renderDeals.h);renderDeals.h=setTimeout(renderDeals,400)}
+  else if(t.dataset.pa){const D=curD(),k=t.dataset.pa;const err=checkTerm(D,k,t.value.trim());t.setCustomValidity(err||'');if(err){t.reportValidity();return}D.parties=Object.assign({},D.parties,{[k]:t.value.trim()});save();clearTimeout(fillEmail.h);fillEmail.h=setTimeout(fillEmail,300);if(['title_received','commitment_received','objection_days'].includes(k)){clearTimeout(renderDeals.h);renderDeals.h=setTimeout(renderDeals,400)}}
   else if(['emTo','emSub','emBody'].includes(t.id))mailLink();
   else if(t.dataset.sp){S.profile[t.dataset.sp]=t.value;save();renderShell()}
   else if(t.id==='sOptIn'){S.profile.marketing_opt_out=!t.checked;save()}
@@ -300,7 +360,7 @@ document.addEventListener('input',e=>{if(!S)return;const t=e.target;
 });
 document.addEventListener('change',async e=>{if(!S)return;const t=e.target;
   if(t.dataset.step){const D=curD(),id=t.dataset.step;D.steps_done=t.checked?[...new Set([...D.steps_done,id])]:D.steps_done.filter(x=>x!==id);
-    if(id==='cls'){D.closed_at=t.checked?new Date().toISOString():null;if(t.checked){const L=S.listings.find(l=>l.id===D.listing_id);if(L)L.status='sold'}}
+    if(id==='cls'){D.closed_at=t.checked?new Date().toISOString():null;const L=S.listings.find(l=>l.id===D.listing_id);if(L){if(t.checked)L.status='sold';else if(L.status==='sold')L.status='under_contract'}}
     save();renderDeals();renderShell();if(t.checked){const it=items(D).find(i=>i.id===id);logAct((it?it.name:'Step')+' · '+D.address);toast(id==='cls'?'Closed! Congratulations.':'Done')}}
   if(t.dataset.tk){const D=curD(),k=D.tasks.find(x=>x.id===t.dataset.tk);k.done=t.checked;save();renderDeals()}
   if(t.dataset.prep){const L=curL(),x=L.tasks.find(y=>y.id===t.dataset.prep);x.done=t.checked;if(x.title==='Go live on the MLS'&&t.checked&&L.status==='preparing'){L.status='active';toast(L.address+' is now Active');logAct(L.address+' went live')}save();renderListings();renderShell()}

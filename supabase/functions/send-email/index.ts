@@ -32,12 +32,16 @@ Deno.serve(async (req) => {
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
   const self = new URL(req.url);
 
-  // One-click unsubscribe link from email footers
-  if (req.method === "GET") {
-    const u = self.searchParams.get("u") ?? "", t = self.searchParams.get("t") ?? "";
-    const ok = /^[0-9a-f-]{36}$/.test(u) && t === (await sign(u));
-    if (ok) await admin.from("profiles").update({ marketing_opt_out: true }).eq("id", u);
-    return new Response(`<!DOCTYPE html><meta name="viewport" content="width=device-width"><body style="font:17px system-ui;text-align:center;padding:60px 20px;color:#12131a">${ok ? "You are unsubscribed from ShahiTop marketing emails." : "This unsubscribe link is not valid."}</body>`, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+  // One-click unsubscribe link from email footers. The link is built from the email address, so waitlist
+  // addresses get one too. A failure is reported as a failure.
+  if (req.method === "GET" || (req.method === "POST" && self.searchParams.has("e"))) {
+    const e = (self.searchParams.get("e") ?? "").trim().toLowerCase(), t = self.searchParams.get("t") ?? "";
+    const page = (msg: string, status = 200) => new Response(`<!DOCTYPE html><meta name="viewport" content="width=device-width"><body style="font:17px system-ui;text-align:center;padding:60px 20px;color:#12131a">${msg}</body>`, { status, headers: { "Content-Type": "text/html; charset=utf-8" } });
+    if (!/@/.test(e) || t !== (await sign(e))) return page("This unsubscribe link is not valid.", 400);
+    const a = await admin.from("profiles").update({ marketing_opt_out: true }).ilike("email", e);
+    const w = await admin.from("waitlist").update({ unsubscribed_at: new Date().toISOString() }).ilike("email", e);
+    if (a.error || w.error) return page("We could not unsubscribe you just now. Please try the link again, or reply to the email and we will do it by hand.", 500);
+    return page("You are unsubscribed from ShahiTop marketing emails.");
   }
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
@@ -67,7 +71,7 @@ Deno.serve(async (req) => {
     const { data } = await q;
     list = (data ?? []).filter((p) => transactional || !p.marketing_opt_out).map((p) => ({ user_id: p.id, email: p.email, full_name: p.full_name, brokerage: p.brokerage }));
   } else if (b.segment === "waitlist") {
-    const { data } = await admin.from("waitlist").select("email");
+    const { data } = await admin.from("waitlist").select("email").is("unsubscribed_at", null);
     list = (data ?? []).map((w) => ({ user_id: null, email: w.email }));
   } else if (b.segment) {
     const { data, error } = await admin.rpc("admin_segment", { p_segment: b.segment });
@@ -85,10 +89,13 @@ Deno.serve(async (req) => {
   for (let i = 0; i < list.length; i += 100) {
     const chunk = list.slice(i, i + 100);
     const msgs = await Promise.all(chunk.map(async (r) => {
-      const unsub = r.user_id && !transactional ? `${fnUrl}?u=${r.user_id}&t=${await sign(r.user_id)}` : null;
-      return { from, to: [r.email], subject: fill(subject, r), html: html(fill(body, r), unsub), text: fill(body, r) + `\n\n${ADDRESS}` + (unsub ? `\nUnsubscribe: ${unsub}` : ""), ...(unsub ? { headers: { "List-Unsubscribe": `<${unsub}>` } } : {}) };
+      const addr = r.email.trim().toLowerCase();
+      const unsub = !transactional ? `${fnUrl}?e=${encodeURIComponent(addr)}&t=${await sign(addr)}` : null;
+      return { from, to: [r.email], subject: fill(subject, r), html: html(fill(body, r), unsub), text: fill(body, r) + `\n\n${ADDRESS}` + (unsub ? `\nUnsubscribe: ${unsub}` : ""), ...(unsub ? { headers: { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } } : {}) };
     }));
-    const res = await fetch("https://api.resend.com/emails/batch", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify(msgs) });
+    // one key per batch, so a retry after a timeout cannot send the same batch twice
+    const idem = `${camp?.id ?? "test-" + who.user.id + "-" + Date.now()}-${i}`;
+    const res = await fetch("https://api.resend.com/emails/batch", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "Idempotency-Key": idem }, body: JSON.stringify(msgs) });
     const out = await res.json().catch(() => ({}));
     const ids: { id: string }[] = Array.isArray(out?.data) ? out.data : [];
     const rows = chunk.map((r, k) => ({ campaign_id: camp?.id ?? null, user_id: r.user_id, to_email: r.email, subject: fill(subject, r), status: res.ok ? "sent" : "failed", provider_id: ids[k]?.id ?? null, error: res.ok ? null : String(out?.message ?? res.status).slice(0, 300) }));

@@ -72,3 +72,19 @@ npx supabase secrets set RESEND_API_KEY=<من Resend> EMAIL_FROM="ShahiTop <hell
 2. ثبّت: `npx supabase functions deploy stripe-webhook --no-verify-jwt`
 3. في Stripe → Developers → Webhooks أضف رابط الدالة واختر الأحداث: checkout.session.completed, customer.subscription.*, invoice.paid, invoice.payment_failed, charge.refunded
 4. ضع الأسرار: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_SOLO`, `STRIPE_PRICE_TEAM`.
+
+## 8) تحديث 19 ديسمبر 2026: مواعيد العقود (بعد دمج هذا التحديث)
+يعمل التطبيق قبل هذه الخطوات وبعدها. هذه الخطوات تكمل الإصلاح على الخادم.
+1. في Supabase → SQL Editor: افتح الملف `supabase/migrations/20261219000000_terms_email_reads.sql` من المستودع، وانسخ محتواه كما هو، ثم Run. يجعل الشروط غير المعروفة فارغة بدل قيمة افتراضية، ويقفل تعديل الإيميل في الملف الشخصي، ويحسب قراءة العقد قبل استدعاء الذكاء الاصطناعي.
+2. أعد نشر الدالتين:
+```bash
+npx supabase functions deploy read-contract
+npx supabase functions deploy stripe-webhook --no-verify-jwt
+```
+3. عند بناء صفحة الدفع لاحقاً: مرّر `client_reference_id` و `subscription_data.metadata.user_id` بمعرّف المستخدم نفسه. الدفعة لا تُربط بأي حساب عن طريق الإيميل.
+
+## 9) فحص منطق المواعيد قبل أي نشر
+```bash
+node tests/deadlines.test.mjs
+```
+يطبع جدولاً: المدخل، المتوقع، الفعلي، نجح أو فشل. يعمل تلقائياً على GitHub مع كل تغيير (ملف `.github/workflows/checks.yml`).

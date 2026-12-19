@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ShahiTop · Listing presentations, contract deadlines and marketing for real estate agents</title>
-<meta name="description" content="ShahiTop is the workspace for US real estate agents: build a listing presentation in minutes, turn a signed contract into every deadline automatically, and get the marketing kit for each listing. Your first presentation is free.">
+<meta name="description" content="ShahiTop is the workspace for US real estate agents: build a listing presentation in minutes, turn a signed contract into draft deadlines you confirm, and get the marketing kit for each listing. Your first presentation is free.">
 <link rel="canonical" href="https://atheerkhalifah1995-prog.github.io/ListToClose/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0f1b2d">
@@ -24,17 +24,17 @@
 <link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1204e">
+<link rel="stylesheet" href="site.css?v=1219a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://atheerkhalifah1995-prog.github.io/ListToClose/#org","name":"ShahiTop, Inc.","alternateName":"ShahiTop","url":"https://atheerkhalifah1995-prog.github.io/ListToClose/","logo":"https://atheerkhalifah1995-prog.github.io/ListToClose/icon-512.png","email":"atheerkhalifah1995@gmail.com","foundingDate":"2021-05-05","address":{"@type":"PostalAddress","streetAddress":"651 N Broad St, Suite 206","addressLocality":"Middletown","addressRegion":"DE","postalCode":"19709","addressCountry":"US"}},
+{"@type":"Organization","@id":"https://atheerkhalifah1995-prog.github.io/ListToClose/#org","name":"ShahiTop, Inc.","alternateName":"ShahiTop","url":"https://atheerkhalifah1995-prog.github.io/ListToClose/","logo":"https://atheerkhalifah1995-prog.github.io/ListToClose/icon-512.png","email":"atheerkhalifah1995@gmail.com","address":{"@type":"PostalAddress","streetAddress":"651 N Broad St, Suite 206","addressLocality":"Middletown","addressRegion":"DE","postalCode":"19709","addressCountry":"US"}},
 {"@type":"WebSite","@id":"https://atheerkhalifah1995-prog.github.io/ListToClose/#site","url":"https://atheerkhalifah1995-prog.github.io/ListToClose/","name":"ShahiTop","publisher":{"@id":"https://atheerkhalifah1995-prog.github.io/ListToClose/#org"},"inLanguage":"en-US"},
 {"@type":"SoftwareApplication","name":"ShahiTop","applicationCategory":"BusinessApplication","applicationSubCategory":"Real estate agent software","operatingSystem":"Web browser","url":"https://atheerkhalifah1995-prog.github.io/ListToClose/app/","description":"Web app for US real estate agents to build listing presentations, read purchase contracts into deadline timelines, manage listings, showings and offers, and produce listing marketing.","featureList":["Listing presentation builder with comps, pricing and seller net sheet, exported as PDF","AI purchase contract reading that schedules every deadline, with weekend and holiday roll-forward","Transaction checklist, documents, email templates and calendar export","Listing prep, showing feedback and offer comparison with net to seller","Listing marketing kit: description, social posts, flyer, property website and reel video","Client status page"],"publisher":{"@id":"https://atheerkhalifah1995-prog.github.io/ListToClose/#org"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","description":"First listing presentation and marketing kit free for one property, plus deal tracking."},{"@type":"Offer","name":"Solo","price":"39","priceCurrency":"USD","description":"Unlimited presentations and marketing kits. Monthly subscription."}]},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is ShahiTop?","acceptedAnswer":{"@type":"Answer","text":"ShahiTop is a web app for US real estate agents. It builds listing presentations, reads signed purchase contracts into a full deadline timeline, tracks listings, showings and offers, and produces the marketing for each listing."}},
 {"@type":"Question","name":"Is the first listing presentation really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every account can export a complete listing presentation and marketing kit for its first property at no cost, with no card required. You can re-edit and re-download that property's presentation as often as you like."}},
-{"@type":"Question","name":"Which contracts can ShahiTop read?","acceptedAnswer":{"@type":"Answer","text":"The AI reader handles residential purchase contracts from any US state, including scanned PDFs and photos. It extracts the price, effective date, option or inspection period, earnest money, financing period and closing date, then schedules every deadline using that state's rules. The standard forms of Texas, California, Florida, New York, Georgia, North Carolina, Arizona, Illinois, Pennsylvania and Washington are built in. Always confirm the dates against the signed contract."}},
-{"@type":"Question","name":"How are deadlines calculated?","acceptedAnswer":{"@type":"Answer","text":"Each deadline is counted from the effective date using the periods in the contract. Deadlines that land on a weekend or federal holiday roll to the next business day, and each one is labeled with who is responsible."}},
+{"@type":"Question","name":"Which contracts can ShahiTop read?","acceptedAnswer":{"@type":"Answer","text":"The AI reader reads residential purchase contracts, including scanned PDFs and photos, and pulls out the price, effective date, option or inspection period, earnest money, financing period and closing date. Anything it cannot find is left empty and shown as missing, and no deadline is shown until you check the terms against the signed contract and confirm them. Profiles for the standard forms of Texas, California, Florida, New York, Georgia, North Carolina, Arizona, Illinois, Pennsylvania and Washington are built in and are still being checked by licensed brokers, so treat every date as a draft."}},
+{"@type":"Question","name":"How are deadlines calculated?","acceptedAnswer":{"@type":"Answer","text":"Each deadline is counted from the dates and periods in the contract. A date moves past a weekend or holiday only where the form says so for that kind of deadline, for example earnest money and option fee delivery in Texas. The option period and the closing date never move, and Texas title deadlines start when the title company receives the contract. Each deadline shows who is responsible and is a draft to check against the signed contract."}},
 {"@type":"Question","name":"Who can see my data?","acceptedAnswer":{"@type":"Answer","text":"Only you. Every row and file is protected by row-level security tied to your account. You can export all of your data or delete your account at any time from Settings."}},
 {"@type":"Question","name":"Is ShahiTop legal advice?","acceptedAnswer":{"@type":"Answer","text":"No. ShahiTop is a productivity tool. It does not give legal, tax or financial advice, and the signed contract always controls."}}]}
 ]}
@@ -44,7 +44,8 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav nav-ink" id="nav"><div class="wrap">
   <a class="logo" href="./" aria-label="ShahiTop home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e8492c"/><path d="M7 17.5 16 9l9 8.5" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="m12 20 3 3 6-6" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>ShahiTop</a>
-  <nav aria-label="Main"><ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="app/">Sign in</a></li></ul></nav>
+  <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainMenu">Menu</button>
+  <nav aria-label="Main"><ul id="mainMenu"><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="app/">Sign in</a></li></ul></nav>
   <a class="btn pri sm" href="app/">Start free</a>
 </div></header>
 
@@ -53,12 +54,12 @@
   <div class="hero2-copy">
     <p class="pill-free"><b>Free</b> Your first listing presentation is on us</p>
     <h1 id="h1">Win the listing.<br>Close on time.</h1>
-    <p class="lead2">Drop in a signed purchase contract and every deadline lands on your calendar. Build the listing presentation, the marketing and the client updates from the same file.</p>
+    <p class="lead2">Drop in a signed purchase contract and get every deadline as a draft to check, then download it to your calendar. Build the listing presentation, the marketing and the client updates from the same file.</p>
     <div class="ctas2"><a class="btn pri lg" href="app/">Create your free presentation</a><a class="btn ghost-ink lg" href="#how">See how it works</a></div>
     <ul class="assure"><li>No card required</li><li>Works in any browser</li><li>Only you can see your deals</li></ul>
   </div>
 
-  <div class="stage" id="stage" aria-label="A signed contract turning into a deadline timeline">
+  <div class="stage" id="stage" aria-label="Sample data: a signed contract turning into a deadline timeline">
     <figure class="shot-back"><img src="assets/app-deal.webp" width="1600" height="1000" alt="" fetchpriority="high"></figure>
 
     <article class="paper" aria-hidden="true">
@@ -114,7 +115,7 @@
        <h3>Good morning, Jordan</h3><p class="d-sub" id="dSub">3 deadlines in the next 7 days.</p>
        <div class="d-drop" id="dDrop">
         <span class="d-up"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></span>
-        <div><b id="dDropT">Drop a signed contract or house photos</b><span id="dDropS">A contract PDF becomes a deal with every deadline. Photos start a presentation.</span></div>
+        <div><b id="dDropT">Drop a signed contract or house photos</b><span id="dDropS">A contract PDF becomes a deal with draft deadlines. Photos start a presentation.</span></div>
         <span class="d-btn">Upload contract</span><span class="d-btn pri">New presentation</span>
         <div class="d-scan"></div>
        </div>
@@ -127,7 +128,7 @@
        <div class="d-cols">
         <div class="d-card"><div class="d-ch"><b>Next 7 days</b><u>All deals</u></div>
          <ul class="d-list" id="dWeek">
-          <li class="new"><time>Dec 7</time><span>Earnest money &amp; option fee to title</span><em>2418 Cedar Elm</em></li>
+          <li class="new"><time>Dec 4</time><span>Earnest money &amp; option fee to title</span><em>2418 Cedar Elm</em></li>
           <li><time>Dec 8</time><span>Survey delivered to buyer</span><em>77 Palm Shore</em></li>
           <li><time>Dec 9</time><span>Inspection period ends</span><em>77 Palm Shore</em></li>
           <li class="new"><time>Dec 11</time><span>Option period ends, 5:00 pm</span><em>2418 Cedar Elm</em></li>
@@ -146,7 +147,7 @@
      </div>
     </div>
     <div class="d-file" id="dFile"><svg width="34" height="42" viewBox="0 0 34 42"><path d="M3 1h20l10 10v28a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#fff" stroke="#cfd6e2"/><path d="M23 1v10h10" fill="#eef1f6" stroke="#cfd6e2"/><rect x="5" y="25" width="20" height="9" rx="2" fill="#e8492c"/><text x="15" y="32" font-size="7" font-family="Inter,Arial" font-weight="700" fill="#fff" text-anchor="middle">PDF</text><path d="M6 10h12M6 15h18M6 20h15" stroke="#d7dce6" stroke-width="2"/></svg><span>Signed contract.pdf</span></div>
-    <div class="d-toast" id="dToast">Texas contract · 6 of 6 key terms read. Deadlines scheduled.</div>
+    <div class="d-toast" id="dToast">Texas contract · 6 of 6 key terms read. Draft: check and confirm the terms.</div>
    </div>
   </div>
   <p class="dash-cap">This is the first screen an agent sees after signing in: what is due this week, what just happened, and one place to drop the next file.</p>
@@ -155,9 +156,9 @@
 <section id="how"><div class="wrap">
   <div class="sh c rv"><p class="kick">How it works</p><h2>Three moves from pitch to closing</h2><p>Each step feeds the next, so you never type the same address twice.</p></div>
   <div class="steps">
-    <div class="step rv"><h3>Pitch the seller</h3><p>Drop the house photos, type the address, paste your comps. ShahiTop prices it, builds the net sheet and exports a branded PDF.</p></div>
+    <div class="step rv"><h3>Pitch the seller</h3><p>Drop the house photos, type the address, paste your comps. ShahiTop suggests a starting price from your comps, builds the net sheet and exports a branded PDF.</p></div>
     <div class="step rv"><h3>Run the listing</h3><p>One click turns the won presentation into a listing with a prep checklist, showing feedback, and offers ranked by net to seller.</p></div>
-    <div class="step rv"><h3>Close on time</h3><p>Accept an offer or drop the signed contract. Every deadline is scheduled, with tasks, emails and a status page for your client.</p></div>
+    <div class="step rv"><h3>Close on time</h3><p>Accept an offer or drop the signed contract. Every deadline is drafted for you to confirm, with tasks, email drafts and a status page you can download for your client.</p></div>
   </div>
 </div></section>
 
@@ -167,9 +168,9 @@
     <ul class="ticks"><li>Suggested price from your comps, with a low to high range</li><li>Seller net sheet with commission, closing costs and payoff</li><li>Export a 16:9 PDF or print it, ready for the listing appointment</li></ul></div>
     <div class="rv"><img class="shot" src="assets/slide-price.webp" width="1448" height="816" loading="lazy" alt="Pricing strategy slide showing a suggested list price, price range and comparable sales"></div></div>
 
-  <div class="feat rev"><div class="tx rv"><p class="kick">Contract to close</p><h3>Drop the contract. Every deadline is set.</h3>
+  <div class="feat rev"><div class="tx rv"><p class="kick">Contract to close</p><h3>Drop the contract. Check the terms. Every deadline is drafted.</h3>
     <p>The AI reader pulls the price, parties, effective date, option period, earnest money, financing and closing date from the signed PDF, even a scan or phone photo.</p>
-    <ul class="ticks"><li>Built-in forms for TX, CA, FL, NY, GA, NC, AZ, IL, PA and WA</li><li>Deadlines follow each state's rules and roll past weekends and holidays</li><li>22-step checklist, document vault and seven ready-to-send emails</li><li>Calendar file with reminders two days before each deadline</li></ul></div>
+    <ul class="ticks"><li>Built-in profiles for TX, CA, FL, NY, GA, NC, AZ, IL, PA and WA forms, still being checked</li><li>A date moves past a weekend or holiday only where the form says so</li><li>22-step checklist, document vault and seven email drafts</li><li>Download every deadline as a calendar file, with a reminder two days before</li></ul></div>
     <div class="rv"><img class="shot" src="assets/app-deal.webp" width="1600" height="1000" loading="lazy" alt="Deal timeline with each contract deadline, its status and who is responsible"></div></div>
 
   <div class="feat"><div class="tx rv"><p class="kick">Listings and offers</p><h3>See which offer really nets the most</h3>
@@ -178,12 +179,12 @@
     <div class="rv"><img class="shot" src="assets/app-offers.webp" width="1600" height="1000" loading="lazy" alt="Offer comparison table with price, financing, concessions and net to seller"></div></div>
 
   <div class="feat rev"><div class="tx rv"><p class="kick">Marketing kit</p><h3>Launch every listing in an afternoon</h3>
-    <p>From the same photos and facts: a listing description, Just Listed, Open House and Sold posts for feed and stories, a print-ready flyer, a one-page property website and a vertical reel.</p>
+    <p>From the same photos and facts: a starter listing description you can edit, Just Listed, Open House and Sold posts for feed and stories, a print-ready flyer, a one-page property website and a vertical reel.</p>
     <ul class="ticks"><li>Your name, brokerage and colors on every piece</li><li>PNG, PDF, HTML and video files you own</li><li>Included free for your first property</li></ul></div>
     <div class="rv"><img class="shot" src="assets/app-marketing.webp" width="1600" height="1000" loading="lazy" alt="Marketing kit with listing description, social posts, flyer and property website"></div></div>
 
   <div class="feat"><div class="tx rv"><p class="kick">Your clients</p><h3>Clients see progress without calling you</h3>
-    <p>Share a clean status page with every step and date, and your phone and email one tap away. Fewer "any update?" texts, more referrals.</p>
+    <p>Download a status page to send your client, with every step and date, and your phone and email one tap away. Fewer "any update?" texts, more referrals.</p>
     <ul class="ticks"><li>Works on any phone, no app or login for your client</li><li>Updated whenever you check off a step</li></ul></div>
     <div class="rv"><img class="phone" src="assets/app-mobile.webp" width="780" height="1688" loading="lazy" alt="ShahiTop on a phone showing a deal's client status page"></div></div>
 </div></section>
@@ -199,12 +200,12 @@
 
 <section><div class="wrap">
   <div class="sh c rv"><p class="kick">One login instead of five</p><h2>Everything an agent juggles, in one place</h2></div>
-  <div class="scroll rv"><table class="cmp"><thead><tr><th scope="col">What you need</th><th scope="col">ShahiTop</th><th scope="col">Typical separate tools</th></tr></thead><tbody>
+  <p class="scroll-hint">Swipe the table sideways to see every column.</p><div class="scroll rv"><table class="cmp"><thead><tr><th scope="col">What you need</th><th scope="col">ShahiTop</th><th scope="col">Typical separate tools</th></tr></thead><tbody>
     <tr><td>Listing presentation with comps, pricing and net sheet</td><td class="y">Included</td><td class="n">Slide template you fill by hand</td></tr>
-    <tr><td>Contract read into deadlines automatically</td><td class="y">Any US state, scans too</td><td class="n">Manual date entry</td></tr>
+    <tr><td>Contract read into draft deadlines you confirm</td><td class="y">Text PDFs and scans</td><td class="n">Manual date entry</td></tr>
     <tr><td>Showings, feedback and offer net comparison</td><td class="y">Included</td><td class="n">Spreadsheet</td></tr>
     <tr><td>Listing marketing: posts, flyer, website, reel</td><td class="y">Generated per listing</td><td class="n">Separate design app</td></tr>
-    <tr><td>Client status page and calendar reminders</td><td class="y">Included</td><td class="n">Group texts</td></tr>
+    <tr><td>Client status page and calendar file to download</td><td class="y">Included</td><td class="n">Group texts</td></tr>
     <tr><td>Price to start</td><td class="y">Free first presentation</td><td class="n">Several subscriptions</td></tr>
   </tbody></table></div>
 </div></section>
@@ -217,7 +218,7 @@
     <div class="plan hi rv"><h3>Solo <span class="tag">Opening soon</span></h3><div class="pr">$39<small> / month</small></div><p style="color:var(--mute);margin:0">For the working listing agent</p>
       <ul class="ticks"><li>Unlimited presentations and marketing kits</li><li>Unlimited deals and AI contract reads</li><li>Your brand on every export</li><li>Priority email support</li></ul><a class="btn pri" href="app/">Start free, reserve Solo inside</a></div>
     <div class="plan rv"><h3>Team</h3><div class="pr">Let's talk</div><p style="color:var(--mute);margin:0">For teams and brokerages</p>
-      <ul class="ticks"><li>Everything in Solo for each agent</li><li>Shared brand kit</li><li>Onboarding for your team</li></ul><a class="btn" href="mailto:atheerkhalifah1995@gmail.com?subject=ShahiTop%20for%20our%20team">Contact us</a></div>
+      <ul class="ticks"><li>Everything in Solo for each agent</li><li>Shared brand kit (planned)</li><li>Onboarding for your team</li></ul><a class="btn" href="mailto:atheerkhalifah1995@gmail.com?subject=ShahiTop%20for%20our%20team">Contact us</a></div>
   </div>
 </div></section>
 
@@ -226,8 +227,8 @@
   <div class="faq rv">
     <details><summary>What is ShahiTop?</summary><p>ShahiTop is a web app for US real estate agents. It builds listing presentations, reads signed purchase contracts into a full deadline timeline, tracks listings, showings and offers, and produces the marketing for each listing.</p></details>
     <details><summary>Is the first listing presentation really free?</summary><p>Yes. Every account can export a complete listing presentation and marketing kit for its first property at no cost, with no card required. You can re-edit and re-download that property's presentation as often as you like.</p></details>
-    <details><summary>Which contracts can ShahiTop read?</summary><p>The AI reader handles residential purchase contracts from any US state, including scanned PDFs and photos. It extracts the price, effective date, option or inspection period, earnest money, financing period and closing date, then schedules every deadline using that state's rules. The standard forms of Texas, California, Florida, New York, Georgia, North Carolina, Arizona, Illinois, Pennsylvania and Washington are built in. Always confirm the dates against the signed contract.</p></details>
-    <details><summary>How are deadlines calculated?</summary><p>Each deadline is counted from the effective date using the periods in the contract. Deadlines that land on a weekend or federal holiday roll to the next business day, and each one is labeled with who is responsible.</p></details>
+    <details><summary>Which contracts can ShahiTop read?</summary><p>The AI reader reads residential purchase contracts, including scanned PDFs and photos, and pulls out the price, effective date, option or inspection period, earnest money, financing period and closing date. Anything it cannot find is left empty and shown as missing, and no deadline is shown until you check the terms against the signed contract and confirm them. Profiles for the standard forms of Texas, California, Florida, New York, Georgia, North Carolina, Arizona, Illinois, Pennsylvania and Washington are built in and are still being checked by licensed brokers, so treat every date as a draft.</p></details>
+    <details><summary>How are deadlines calculated?</summary><p>Each deadline is counted from the dates and periods in the contract. A date moves past a weekend or holiday only where the form says so for that kind of deadline, for example earnest money and option fee delivery in Texas. The option period and the closing date never move, and Texas title deadlines start when the title company receives the contract. Each deadline shows who is responsible and is a draft to check against the signed contract.</p></details>
     <details><summary>Who can see my data?</summary><p>Only you. Every row and file is protected by row-level security tied to your account. You can export all of your data or delete your account at any time from Settings.</p></details>
     <details><summary>Is ShahiTop legal advice?</summary><p>No. ShahiTop is a productivity tool. It does not give legal, tax or financial advice, and the signed contract always controls.</p></details>
   </div>
@@ -249,7 +250,7 @@
 </div></footer>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
-const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>8),{passive:true});
+const nav=document.getElementById('nav');{const mb=document.getElementById('menuBtn'),mm=document.getElementById('mainMenu');mb.addEventListener('click',()=>{const o=mb.getAttribute('aria-expanded')!=='true';mb.setAttribute('aria-expanded',String(o));mm.classList.toggle('open',o)});mm.addEventListener('click',e=>{if(e.target.closest('a')){mb.setAttribute('aria-expanded','false');mm.classList.remove('open')}})}addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>8),{passive:true});
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
 document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -270,7 +271,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const T=[];const later=(ms,f)=>T.push(setTimeout(f,ms));
  const reset=()=>{T.splice(0).forEach(clearTimeout);news.forEach(li=>{li.classList.add('hidden');li.classList.remove('glow')});kp.forEach(b=>b.textContent=b.dataset.from);
   $d('#dSub').textContent='3 deadlines in the next 7 days.';navD.textContent='1';navD.classList.remove('bump');drop.classList.remove('over','reading');toast.classList.remove('on');
-  $d('#dDropT').textContent='Drop a signed contract or house photos';$d('#dDropS').textContent='A contract PDF becomes a deal with every deadline. Photos start a presentation.';
+  $d('#dDropT').textContent='Drop a signed contract or house photos';$d('#dDropS').textContent='A contract PDF becomes a deal with draft deadlines. Photos start a presentation.';
   file.style.transition='none';file.style.opacity=0;file.style.transform='translate(900px,40px) rotate(12deg)';sync.classList.remove('busy');sync.lastChild.textContent='All changes saved'};
  const count=b=>{const a=+b.dataset.from,z=+b.dataset.to;if(a===z)return;b.parentNode.classList.add('flash');let i=a;const st=setInterval(()=>{i++;b.textContent=i;if(i>=z){clearInterval(st);setTimeout(()=>b.parentNode.classList.remove('flash'),700)}},180)};
  const play=()=>{reset();if(reduce){news.forEach(li=>li.classList.remove('hidden'));kp.forEach(b=>b.textContent=b.dataset.to);return}
@@ -279,7 +280,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   later(1500,()=>{drop.classList.add('over');file.style.transform=`translate(${tx}px,${ty}px) rotate(0) scale(.9)`});
   later(2200,()=>{file.style.opacity=0;drop.classList.add('reading');$d('#dDropT').textContent='Reading Signed contract.pdf…';$d('#dDropS').textContent='Finding the price, parties, option period, earnest money and closing date';sync.classList.add('busy');sync.lastChild.textContent='Saving…'});
   later(4600,()=>{drop.classList.remove('over','reading');toast.classList.add('on');navD.textContent='2';navD.classList.add('bump');kp.forEach(count);$d('#dSub').textContent='5 deadlines in the next 7 days.';
-    $d('#dDropT').textContent='Drop a signed contract or house photos';$d('#dDropS').textContent='A contract PDF becomes a deal with every deadline. Photos start a presentation.'});
+    $d('#dDropT').textContent='Drop a signed contract or house photos';$d('#dDropS').textContent='A contract PDF becomes a deal with draft deadlines. Photos start a presentation.'});
   news.forEach((li,i)=>later(5000+i*380,()=>{li.classList.remove('hidden');li.classList.add('glow')}));
   later(6600,()=>{sync.classList.remove('busy');sync.lastChild.textContent='All changes saved'});
   later(8200,()=>{toast.classList.remove('on');news.forEach(li=>li.classList.remove('glow'))});

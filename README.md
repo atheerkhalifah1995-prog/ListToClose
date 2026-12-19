@@ -16,5 +16,7 @@ Listing presentations, contract deadlines and marketing for US real estate agent
 | `supabase/functions/read-contract` | AI contract reader (Anthropic API, server-side key) |
 | `supabase/functions/delete-account` | Deletes a user's files and account |
 | `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt` | Search and AI crawler files |
+| `tests/deadlines.test.mjs` | Behaviour checks for contract reading and deadlines (`node tests/deadlines.test.mjs`) |
+| `CLAUDE.md`, `.claude/skills/` | Working rules and two skills (`date-check`, `claims-check`) for Claude Code |
 
 Setup steps are in [SETUP.md](SETUP.md).

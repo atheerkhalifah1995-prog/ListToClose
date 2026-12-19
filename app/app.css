@@ -45,7 +45,7 @@ label.f>input,label.f>select,label.f>textarea{margin-top:5px}
 #boot{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:100}
 .spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-.auth{min-height:100%;display:grid;grid-template-columns:1.05fr 1fr}
+.auth{min-height:100%;min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1.05fr 1fr}
 .auth .art{background:var(--side);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
 .auth .art h2{font-size:clamp(28px,3vw,42px);line-height:1.05;max-width:12em}
 .auth .art p{color:#b9b7c3;max-width:28em}
@@ -211,3 +211,5 @@ table.data tr.best td{background:color-mix(in srgb,var(--ok) 9%,#fff);font-weigh
 #toast.on{transform:translateX(-50%) translateY(0)}#toast.err{background:var(--late)}
 @media(max-width:900px){#toast{bottom:90px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* deal timeline on a phone: date, name and status stacked, nothing overlaps (checked at 390 px) */
+@media(max-width:560px){.tl li{grid-template-columns:14px minmax(0,1fr);gap:4px 12px}.tl li .dt{grid-column:2;display:flex;gap:8px;align-items:baseline}.tl li .dot{grid-row:1/span 3;grid-column:1}.tl li>div:not(.dt):not(.rt){grid-column:2}.tl li .rt{grid-column:2;justify-self:start;display:flex;gap:10px;align-items:center}.tl .nm{word-break:normal;overflow-wrap:anywhere}}
