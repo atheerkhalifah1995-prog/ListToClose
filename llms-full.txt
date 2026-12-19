@@ -12,29 +12,29 @@ App: https://atheerkhalifah1995-prog.github.io/ListToClose/app/
 
 ## How a user works
 1. Sign in with an email and a 6-digit code. There is no password.
-2. On the Home screen, drop a file. A contract PDF becomes a deal with every deadline. House photos start a new listing presentation.
+2. On the Home screen, drop a file. A contract PDF becomes a deal with draft deadlines; the agent checks and confirms the terms. House photos start a new listing presentation.
 3. Presentation: type the full address once, add beds, baths, square feet and year built, paste comparable sales from the MLS, and export a PDF. The agent's name, brokerage and phone are asked once, at the first export.
 4. When the listing is won, one click creates a listing with a prep checklist. Going live on the MLS moves its status to Active.
 5. Showings are logged with buyer-agent feedback and an interest score from 1 to 5. A weekly seller report can be copied in one click.
-6. Offers are compared side by side, including financing, concessions, earnest money, option terms and net to seller after commission, closing costs and loan payoff. Accepting an offer opens a deal with dates filled in and marks the listing Under contract.
+6. Offers are compared side by side, including financing, concessions, earnest money, option terms and net to seller after commission, closing costs and loan payoff. Accepting an offer opens a deal with the offer's terms filled in (the agent adds the effective date and confirms) and marks the listing Under contract.
 7. In the deal, the agent checks off steps as they happen. Closing the deal marks the listing Sold.
 
 ## Listing presentation
 Ten slides in the agent's brand color: cover with the home photo; agent introduction with sales statistics; the home's facts and price per square foot; photo tour (up to two gallery slides); market snapshot table of comparable sales; pricing strategy with suggested list price and a low to high range; marketing plan; timeline from signing to sold; seller net sheet; next steps with contact details. The suggested price is the average price per square foot of the comps multiplied by the home's square feet, unless the agent enters a list price. Export formats: 16:9 PDF and print.
 
 ## Contract reading and deadlines
-- The AI reader (Anthropic Claude via the ShahiTop server) reads residential purchase contracts from any US state, from text PDFs, scanned PDFs or images.
+- The AI reader (Anthropic Claude via the ShahiTop server) reads residential purchase contracts from text PDFs, scanned PDFs or images. Every page is read, or the file is refused with a message. Anything not found is left empty and shown as missing.
 - Extracted fields: address, city, price, buyer, seller, effective date, option or inspection period days and fee, earnest money, financing approval days, survey days, closing date, plus notes.
 - A built-in reader in the browser also knows the standard forms of the 10 largest markets: Texas (TREC), California (C.A.R. RPA), Florida (FR/BAR), New York, Georgia (F201), North Carolina (Form 2-T), Arizona (AAR), Illinois (Multi-Board 7.0), Pennsylvania (PAR ASR) and Washington (NWMLS Form 21).
-- The deadline timeline follows each state's form: option period in Texas, contingency removals in California, inspection and loan approval periods in Florida, due diligence in Georgia and North Carolina, attorney review in Illinois and New York, and so on.
-- Deadlines generated: contract effective, earnest money and option fee to title, survey delivered, option period end, title commitment, appraisal target, title objections, buyer approval (financing), final walkthrough and closing. Dates landing on weekends or US federal holidays roll to the next business day and are labeled.
+- The deadline timeline uses a profile of each state's form (still being checked by licensed brokers): option period in Texas, contingency removals in California, inspection and loan approval periods in Florida, due diligence in Georgia and North Carolina, attorney review in Illinois and New York, and so on.
+- Deadlines generated: contract effective, earnest money and option fee to title, survey delivered, option period end, title commitment, appraisal target, title objections, buyer approval (financing), final walkthrough and closing. A date moves past a weekend or holiday only where the form says so for that deadline (in Texas: earnest money and option fee delivery), and both the contract date and the adjusted date are shown. The option period and the closing date never move. Texas title deadlines start when the title company receives the contract. No deadline is shown, exported or shared until the agent confirms the effective date, closing date and option or inspection period. Every date is a draft to check against the signed contract.
 - Daily fair-use limit: 25 AI contract reads per account.
 
 ## Transaction tools
-22 default tasks grouped by phase, custom tasks, a private document vault (up to 50 MB per file), parties (buyer email, other agent, lender, title company), seven email templates (contract executed, earnest money reminder with wire-fraud warning, option period ending, lender check-in, title commitment and survey, closing details, congratulations and review request), calendar export with reminders two days before each deadline, and a downloadable client status page.
+22 default tasks grouped by phase, custom tasks, a private document vault (up to 50 MB per file), parties (buyer email, other agent, lender, title company), seven email drafts that open in the agent's own mail program (contract executed, earnest money reminder with wire-fraud warning, option period ending, lender check-in, title commitment and survey, closing details, congratulations and review request), a downloadable calendar file with reminders two days before each deadline, and a downloadable client status page.
 
 ## Marketing kit
-For each property: listing description, social posts (Just Listed in feed and story sizes, Open House, Sold) as PNG, a US Letter flyer as PDF, a one-page property website as HTML, and a vertical 1080x1920 reel video. All carry the agent's name, brokerage and brand color.
+For each property: a starter listing description to edit, social posts (Just Listed in feed and story sizes, Open House, Sold) as PNG, a US Letter flyer as PDF, a one-page property website as HTML, and a vertical 1080x1920 reel video. All carry the agent's name, brokerage and brand color.
 
 ## Pricing
 - Free: one complete listing presentation and marketing kit for one property, which can be re-edited and re-exported; deal tracking with contract reading; listings, showings and offers. Enforced on the server, one free property per account.
