@@ -42,7 +42,7 @@ For each property: a starter listing description to edit, social posts (Just Lis
 - Team: contact sales.
 
 ## Security and privacy
-Data is stored in Supabase (PostgreSQL) with row-level security on every table and storage folder, so each user can only read their own rows and files. Sign-in uses one-time email codes. Users can download all their data as JSON and delete their account, which removes their rows and files. Contract content is sent to Anthropic only to extract terms and is not used for model training. ShahiTop does not sell personal information or use advertising trackers.
+Data is stored in Supabase (PostgreSQL) with row-level security on every table and storage folder, so each user can only read their own rows and files. Sign-in uses one-time email codes. Users can download all their data and files as one .zip archive and delete their account, which removes their rows and files. Contract content is sent to Anthropic only to extract terms and is not used for model training. ShahiTop does not sell personal information or use advertising trackers.
 
 ## Limitations
 ShahiTop is not a law firm or brokerage and does not provide legal, tax or financial advice. Extracted terms and deadlines must be checked against the signed contract. The Solo paid plan is not yet open. The app is in English and designed for US practice.
